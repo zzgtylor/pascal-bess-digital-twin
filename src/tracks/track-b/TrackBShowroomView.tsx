@@ -261,7 +261,7 @@ export function TrackBShowroomView({
             <StudioMediaArtwork
               asset={activeStudioAsset}
               lang={lang}
-              preferVideo={Boolean(activeStudioAsset.videoUrl)}
+              preferVideo={false}
               showHudOverlay={false}
               className="h-full w-full"
             />
