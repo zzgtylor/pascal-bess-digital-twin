@@ -773,23 +773,55 @@ async function main() {
     const buildPath = path.join(OUT_DIR, 'bess-station-build.json')
     fs.writeFileSync(buildPath, sceneJsonStr)
 
+    const exportedObj = typeof exported === 'string' ? JSON.parse(exported) : JSON.parse(exported?.json ?? '{}')
+    const graphNodes = Object.values(exportedObj?.nodes ?? {})
+    for (const eq of placedEquipment) {
+      if (!eq.nodeId) {
+        const match = graphNodes.find((n) => n?.name === eq.name)
+        if (match?.id) eq.nodeId = match.id
+      }
+    }
+
+    const proceduralBoxes = placedEquipment
+      .filter((e) => e.kind === 'bess_cabin' || e.kind === 'pcs_skid')
+      .map((e) => ({
+        code: e.code,
+        minX: e.position[0] - e.dimensions[0] / 2,
+        maxX: e.position[0] + e.dimensions[0] / 2,
+        minZ: e.position[2] - e.dimensions[2] / 2,
+        maxZ: e.position[2] + e.dimensions[2] / 2,
+      }))
+    const proceduralOverlaps = []
+    for (let i = 0; i < proceduralBoxes.length; i++) {
+      for (let j = i + 1; j < proceduralBoxes.length; j++) {
+        const a = proceduralBoxes[i]
+        const b = proceduralBoxes[j]
+        if (a.minX < b.maxX && a.maxX > b.minX && a.minZ < b.maxZ && a.maxZ > b.minZ) {
+          proceduralOverlaps.push([a.code, b.code])
+        }
+      }
+    }
+
     const manifest = {
       generatedAt: new Date().toISOString(),
       generator: 'scripts/build-bess-mcp.mjs',
       mcpTransport: 'npx @pascal-app/cli mcp connect (stdio JSON-RPC 2.0)',
       pascalVersion: '1.1.6',
-      project: proj ?? saved,
+      project: { ...(proj ?? saved), exportedNodeCount: graphNodes.length },
       projectStatus: status,
       toolCallCount: toolCalls.length,
       toolCalls,
       compliance: {
         standard: 'GB 51048-2014 (Rev) / NFPA 855 Grid-Scale Li-ion BESS Layout',
-        compoundAreaSqM: 52 * 40,
+        siteLotAreaSqM: 60 * 46,
+        fencedCompoundAreaSqM: 52 * 38,
         ringFireLaneWidthM: 4.5,
         interCabinEndToEndClearanceM: +(5.6 - -4.5 - 6.06).toFixed(2),
         interCabinSideToSideClearanceM: +(12.5 - 5.8 - 2.44).toFixed(2),
         interZoneFireBreakM: +(5.8 - -5.8 - 2.44).toFixed(2),
         cabinToTransformerClearanceM: +(17.8 - 5.6 - 6.06 / 2 - 6.2 / 2).toFixed(2),
+        proceduralItemAabbChecked: proceduralBoxes.length,
+        proceduralItemAabbOverlaps: proceduralOverlaps.length,
       },
       verification,
       collisions,

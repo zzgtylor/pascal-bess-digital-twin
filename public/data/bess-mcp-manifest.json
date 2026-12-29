@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-29T11:55:53.189Z",
+  "generatedAt": "2026-12-29T12:30:55.780Z",
   "generator": "scripts/build-bess-mcp.mjs",
   "mcpTransport": "npx @pascal-app/cli mcp connect (stdio JSON-RPC 2.0)",
   "pascalVersion": "1.1.6",
   "project": {
-    "id": "663a4a63cee9",
-    "projectId": "663a4a63cee9",
+    "id": "06519aa6c55e",
+    "projectId": "06519aa6c55e",
     "name": "50MW / 100MWh Grid-Scale BESS Digital Twin",
-    "editorUrl": "/editor/663a4a63cee9",
-    "url": "/editor/663a4a63cee9",
+    "editorUrl": "/editor/06519aa6c55e",
+    "url": "/editor/06519aa6c55e",
     "ownerId": null,
     "thumbnailUrl": null,
     "publishedVersion": 1,
@@ -17,124 +17,145 @@
     "browserVisibleVersion": 1,
     "version": 1,
     "isEmpty": false,
-    "sizeBytes": 21396,
-    "nodeCount": 35,
-    "graphHash": "aea26b795e5605e63f4c285805122b3634ceb78479a4d11322c45423ccd0f888",
-    "createdAt": "2026-12-29T11:55:51.393Z",
-    "updatedAt": "2026-12-29T11:55:51.394Z",
+    "sizeBytes": 78415,
+    "nodeCount": 51,
+    "graphHash": "debb45a4c63647044704c2c4458af3352a19d9ffb473ec5b221fecc314ae8b3f",
+    "createdAt": "2026-12-29T12:30:52.587Z",
+    "updatedAt": "2026-12-29T12:30:52.615Z",
     "nextStep": "The project is now bound to this MCP session. Open editorUrl now; semantic tools will update the browser-visible draft. Call save_scene with saveMode: \"checkpoint\" only when you want a meaningful version.",
     "levelIds": [
-      "level_cpegvow7g2lsr1z4",
-      "level_rq2yw8hrieauto67"
+      "level_dac1crcjugz81db0",
+      "level_uo3zi43zzzci8o0d"
     ],
-    "defaultLevelId": "level_cpegvow7g2lsr1z4"
+    "defaultLevelId": "level_dac1crcjugz81db0",
+    "exportedNodeCount": 51
   },
   "projectStatus": null,
   "toolCallCount": 39,
   "toolCalls": [
     {
       "tool": "create_project",
-      "durationMs": 33
+      "durationMs": 237
     },
     {
       "tool": "clear_scene",
-      "durationMs": 52
+      "durationMs": 129
     },
     {
       "tool": "list_levels",
-      "durationMs": 21
+      "durationMs": 50
     },
     {
       "tool": "get_scene",
-      "durationMs": 5
+      "durationMs": 25
     },
     {
       "tool": "apply_patch",
-      "durationMs": 20
+      "durationMs": 69
     },
     {
       "tool": "design_brief",
-      "durationMs": 15
+      "durationMs": 92
     },
     {
       "tool": "validate_design",
-      "durationMs": 47
+      "durationMs": 111
     },
     {
       "tool": "validate_design",
-      "durationMs": 13
+      "durationMs": 57
     },
     {
       "tool": "validate_design",
-      "durationMs": 7
+      "durationMs": 17
     },
     {
       "tool": "add_fence",
-      "durationMs": 13
+      "durationMs": 17
     },
     {
       "tool": "create_room",
-      "durationMs": 15
+      "durationMs": 81
     },
     {
       "tool": "create_room",
-      "durationMs": 51
+      "durationMs": 155
     },
     {
       "tool": "create_room",
-      "durationMs": 96
+      "durationMs": 140
     },
     {
       "tool": "create_roof",
-      "durationMs": 18
+      "durationMs": 69
     },
     {
       "tool": "paint",
-      "durationMs": 20
+      "durationMs": 76
     },
     {
       "tool": "set_zone_intent",
-      "durationMs": 33
+      "durationMs": 84
     },
     {
       "tool": "set_zone_intent",
-      "durationMs": 23
+      "durationMs": 198
     },
     {
       "tool": "set_zone_intent",
-      "durationMs": 37
+      "durationMs": 380
     },
     {
       "tool": "place_design",
-      "durationMs": 86
+      "durationMs": 166
     },
     {
       "tool": "place_design",
-      "durationMs": 38
+      "durationMs": 120
     },
     {
       "tool": "place_design",
-      "durationMs": 132
+      "durationMs": 78
     },
     {
       "tool": "place_design",
-      "durationMs": 104
+      "durationMs": 73
     },
     {
       "tool": "place_design",
-      "durationMs": 116
+      "durationMs": 67
     },
     {
       "tool": "place_design",
-      "durationMs": 90
+      "durationMs": 88
     },
     {
       "tool": "place_design",
-      "durationMs": 137
+      "durationMs": 58
     },
     {
       "tool": "place_design",
-      "durationMs": 30
+      "durationMs": 47
+    },
+    {
+      "tool": "place_design",
+      "durationMs": 32
+    },
+    {
+      "tool": "place_design",
+      "durationMs": 52
+    },
+    {
+      "tool": "place_design",
+      "durationMs": 51
+    },
+    {
+      "tool": "place_design",
+      "durationMs": 43
+    },
+    {
+      "tool": "place_design",
+      "durationMs": 28
     },
     {
       "tool": "place_design",
@@ -142,61 +163,44 @@
     },
     {
       "tool": "place_design",
-      "durationMs": 40
+      "durationMs": 34
     },
     {
       "tool": "place_design",
-      "durationMs": 62
-    },
-    {
-      "tool": "place_design",
-      "durationMs": 38
-    },
-    {
-      "tool": "place_design",
-      "durationMs": 64
-    },
-    {
-      "tool": "place_design",
-      "durationMs": 24
-    },
-    {
-      "tool": "place_design",
-      "durationMs": 39
-    },
-    {
-      "tool": "place_design",
-      "durationMs": 35
+      "durationMs": 27
     },
     {
       "tool": "verify_scene",
-      "durationMs": 98
+      "durationMs": 90
     },
     {
       "tool": "check_collisions",
-      "durationMs": 13
+      "durationMs": 30
     },
     {
       "tool": "export_json",
-      "durationMs": 35
+      "durationMs": 83
     },
     {
       "tool": "list_scenes",
-      "durationMs": 18
+      "durationMs": 56
     },
     {
       "tool": "save_scene",
-      "durationMs": 51
+      "durationMs": 45
     }
   ],
   "compliance": {
     "standard": "GB 51048-2014 (Rev) / NFPA 855 Grid-Scale Li-ion BESS Layout",
-    "compoundAreaSqM": 2080,
+    "siteLotAreaSqM": 2760,
+    "fencedCompoundAreaSqM": 1976,
     "ringFireLaneWidthM": 4.5,
     "interCabinEndToEndClearanceM": 4.04,
     "interCabinSideToSideClearanceM": 4.26,
     "interZoneFireBreakM": 9.16,
-    "cabinToTransformerClearanceM": 6.07
+    "cabinToTransformerClearanceM": 6.07,
+    "proceduralItemAabbChecked": 12,
+    "proceduralItemAabbOverlaps": 0
   },
   "verification": {
     "ok": true,
@@ -205,12 +209,12 @@
     "occupiedStoryCount": 1,
     "supportLevelCount": 1,
     "roofLevelIds": [
-      "level_85sojbvedmemwe6f"
+      "level_b1wpmdjr77xsusrh"
     ],
     "activeLevelId": null,
     "levels": [
       {
-        "levelId": "level_65to5f2mpvspytxy",
+        "levelId": "level_38l1tbmddgdgkynl",
         "levelName": "Ground floor",
         "floorIndex": 0,
         "role": "occupied",
@@ -234,7 +238,7 @@
         "spaces": 3
       },
       {
-        "levelId": "level_85sojbvedmemwe6f",
+        "levelId": "level_b1wpmdjr77xsusrh",
         "levelName": "Roof",
         "floorIndex": 1,
         "role": "roof",
@@ -266,13 +270,13 @@
     "checkpoints": [
       "start"
     ],
-    "activeSceneId": "663a4a63cee9"
+    "activeSceneId": "06519aa6c55e"
   },
   "collisions": {
     "status": "checked",
     "units": "meters",
     "method": "rotation-aware-plan-aabb",
-    "assessmentGraphHash": "02f7c3a1e0cdaf18f51a851661ee2de7509407913f2185f5a4a3c47f0280ded8",
+    "assessmentGraphHash": "a1b38bbaf2c204797a60b1a28cb372e9c36f1b45656d770406fdce0a0bf0adb9",
     "minimumClearanceMeters": 0,
     "floorOnly": false,
     "candidateItemId": null,
@@ -307,17 +311,17 @@
     "collisions": []
   },
   "fenceId": [
-    "fence_r6zcwbqb1yrj11jy",
-    "fence_ctbctp72jopak55i",
-    "fence_efhkfsl39qvvsexk",
-    "fence_32t1otoddwr47h0q"
+    "fence_vj07nodzk8vjuukd",
+    "fence_s5btavufkipf28ml",
+    "fence_ga8mkrmgvvuk82kq",
+    "fence_e9mnzvtoiqkwgmri"
   ],
-  "yardZoneId": "zone_o10v28w67bjfb3mx",
+  "yardZoneId": "zone_juzt3at512v05y6b",
   "equipment": [
     {
       "code": "BESS-A1",
       "kind": "bess_cabin",
-      "nodeId": null,
+      "nodeId": "procedural-item_yjzt2xkhm56bn33x",
       "name": "BESS-A1 (Zone A · Cluster 1-12 · 5.015MWh)",
       "fireZone": "Fire Zone A (North 50MWh)",
       "position": [
@@ -334,7 +338,7 @@
     {
       "code": "BESS-A2",
       "kind": "bess_cabin",
-      "nodeId": null,
+      "nodeId": "procedural-item_39q7xz680keaz74t",
       "name": "BESS-A2 (Zone A · Cluster 13-24 · 5.015MWh)",
       "fireZone": "Fire Zone A (North 50MWh)",
       "position": [
@@ -351,7 +355,7 @@
     {
       "code": "BESS-A3",
       "kind": "bess_cabin",
-      "nodeId": null,
+      "nodeId": "procedural-item_0zi1fevo1y2itau5",
       "name": "BESS-A3 (Zone A · Cluster 25-36 · 5.015MWh)",
       "fireZone": "Fire Zone A (North 50MWh)",
       "position": [
@@ -368,7 +372,7 @@
     {
       "code": "BESS-A4",
       "kind": "bess_cabin",
-      "nodeId": null,
+      "nodeId": "procedural-item_ek2igaitocsamqeh",
       "name": "BESS-A4 (Zone A · Cluster 37-48 · 5.015MWh)",
       "fireZone": "Fire Zone A (North 50MWh)",
       "position": [
@@ -385,7 +389,7 @@
     {
       "code": "BESS-B1",
       "kind": "bess_cabin",
-      "nodeId": null,
+      "nodeId": "procedural-item_v97tyq82hkqnqddo",
       "name": "BESS-B1 (Zone B · Cluster 49-60 · 5.015MWh)",
       "fireZone": "Fire Zone B (South 50MWh)",
       "position": [
@@ -402,7 +406,7 @@
     {
       "code": "BESS-B2",
       "kind": "bess_cabin",
-      "nodeId": null,
+      "nodeId": "procedural-item_wspzjl2opdo72csi",
       "name": "BESS-B2 (Zone B · Cluster 61-72 · 5.015MWh)",
       "fireZone": "Fire Zone B (South 50MWh)",
       "position": [
@@ -419,7 +423,7 @@
     {
       "code": "BESS-B3",
       "kind": "bess_cabin",
-      "nodeId": null,
+      "nodeId": "procedural-item_r1sd9aqrx2arl5gb",
       "name": "BESS-B3 (Zone B · Cluster 73-84 · 5.015MWh)",
       "fireZone": "Fire Zone B (South 50MWh)",
       "position": [
@@ -436,7 +440,7 @@
     {
       "code": "BESS-B4",
       "kind": "bess_cabin",
-      "nodeId": null,
+      "nodeId": "procedural-item_qgq6hfa6oorgdyhg",
       "name": "BESS-B4 (Zone B · Cluster 85-96 · 5.015MWh)",
       "fireZone": "Fire Zone B (South 50MWh)",
       "position": [
@@ -453,7 +457,7 @@
     {
       "code": "PCS-TX-A1",
       "kind": "pcs_skid",
-      "nodeId": null,
+      "nodeId": "procedural-item_27tnp3hyts7bjbla",
       "name": "PCS-TX-A1 (12.5MW Dual-PCS + 35kV Step-Up)",
       "fireZone": "Fire Zone A (North 50MWh)",
       "position": [
@@ -470,7 +474,7 @@
     {
       "code": "PCS-TX-A2",
       "kind": "pcs_skid",
-      "nodeId": null,
+      "nodeId": "procedural-item_z0c1cx9ogt5wdrdd",
       "name": "PCS-TX-A2 (12.5MW Dual-PCS + 35kV Step-Up)",
       "fireZone": "Fire Zone A (North 50MWh)",
       "position": [
@@ -487,7 +491,7 @@
     {
       "code": "PCS-TX-B1",
       "kind": "pcs_skid",
-      "nodeId": null,
+      "nodeId": "procedural-item_zjaw4853v9m4ased",
       "name": "PCS-TX-B1 (12.5MW Dual-PCS + 35kV Step-Up)",
       "fireZone": "Fire Zone B (South 50MWh)",
       "position": [
@@ -504,7 +508,7 @@
     {
       "code": "PCS-TX-B2",
       "kind": "pcs_skid",
-      "nodeId": null,
+      "nodeId": "procedural-item_hujchzq50hxh9tof",
       "name": "PCS-TX-B2 (12.5MW Dual-PCS + 35kV Step-Up)",
       "fireZone": "Fire Zone B (South 50MWh)",
       "position": [
@@ -521,7 +525,7 @@
     {
       "code": "GIS-35KV",
       "kind": "gis_building",
-      "nodeId": "zone_2ftfwe8tcq5csin6",
+      "nodeId": "zone_x199f09pum85zq95",
       "name": "35kV GIS & SCADA Control Building",
       "fireZone": "MV Substation & Control Zone",
       "position": [
@@ -538,7 +542,7 @@
     {
       "code": "FIRE-PUMP",
       "kind": "fire_station",
-      "nodeId": "zone_d3d39sxe41gklubc",
+      "nodeId": "zone_86bvouef3891ksxn",
       "name": "Perfluorohexanone & Fire Water Mist Pump House",
       "fireZone": "Safety & Fire Protection Zone",
       "position": [

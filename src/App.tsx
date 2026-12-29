@@ -159,6 +159,13 @@ export function App() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <a
+              href="/models/bess-station.glb"
+              download="bess-50mw-100mwh-pascal.glb"
+              className="hidden md:inline-flex px-2 py-1 rounded border border-slate-800 bg-slate-900 text-[11px] font-mono text-emerald-300 hover:border-emerald-500/60"
+            >
+              下载 GLB (3.5MB)
+            </a>
             <button
               type="button"
               onClick={() => setKiosk(true)}

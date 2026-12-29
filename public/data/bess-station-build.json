@@ -1,8 +1,8 @@
 {
   "nodes": {
-    "site_9ix6m76pchsd0ddn": {
+    "site_ff46md9louch83h9": {
       "object": "node",
-      "id": "site_9ix6m76pchsd0ddn",
+      "id": "site_ff46md9louch83h9",
       "type": "site",
       "parentId": null,
       "visible": true,
@@ -29,19 +29,19 @@
         ]
       },
       "children": [
-        "building_fpi7aaxl15210fj7"
+        "building_l82kizt49b0s7ftk"
       ]
     },
-    "building_fpi7aaxl15210fj7": {
+    "building_l82kizt49b0s7ftk": {
       "object": "node",
-      "id": "building_fpi7aaxl15210fj7",
+      "id": "building_l82kizt49b0s7ftk",
       "type": "building",
-      "parentId": "site_9ix6m76pchsd0ddn",
+      "parentId": "site_ff46md9louch83h9",
       "visible": true,
       "metadata": {},
       "children": [
-        "level_65to5f2mpvspytxy",
-        "level_85sojbvedmemwe6f"
+        "level_38l1tbmddgdgkynl",
+        "level_b1wpmdjr77xsusrh"
       ],
       "position": [
         0,
@@ -54,63 +54,63 @@
         0
       ]
     },
-    "level_65to5f2mpvspytxy": {
+    "level_38l1tbmddgdgkynl": {
       "object": "node",
-      "id": "level_65to5f2mpvspytxy",
+      "id": "level_38l1tbmddgdgkynl",
       "type": "level",
-      "parentId": "building_fpi7aaxl15210fj7",
+      "parentId": "building_l82kizt49b0s7ftk",
       "visible": true,
       "metadata": {},
       "children": [
-        "fence_r6zcwbqb1yrj11jy",
-        "fence_ctbctp72jopak55i",
-        "fence_efhkfsl39qvvsexk",
-        "fence_32t1otoddwr47h0q",
-        "separator_1lrmy9bics38821q",
-        "separator_odh9w2jj074c5thk",
-        "separator_t38dj7jt6blaohpe",
-        "separator_mkmvz0075z5r024j",
-        "zone_o10v28w67bjfb3mx",
-        "slab_0003qel1wm69sxaj",
-        "wall_a3ribq901mlgnwzc",
-        "wall_2bitzs73prfxntai",
-        "wall_t36x541r3p1v97el",
-        "wall_fcgufh9rlyg2x8qd",
-        "zone_2ftfwe8tcq5csin6",
-        "ceiling_m5d45afb8rdeux7m",
-        "wall_tnhuxqph9jn487o5",
-        "wall_rho03xabwucgro55",
-        "wall_idg1ltyig5u0gb87",
-        "wall_tq46ror8xwf7nlra",
-        "zone_d3d39sxe41gklubc",
-        "ceiling_hh4bhlgk21fqmp0b",
-        "procedural-item_1rkp6pwm2yjkr89i",
-        "procedural-item_t8i6hsq8jdhs0orl",
-        "procedural-item_m3ti7f1p91n7m4qo",
-        "procedural-item_ze6tlwsqicy62ig5",
-        "procedural-item_exa6gqg0sqc1ul49",
-        "procedural-item_f9tq5y9yv11wtynv",
-        "procedural-item_8bme2e50eo57maoy",
-        "procedural-item_sx7z9k0bhoirkvo4",
-        "procedural-item_wm5oup9z1hhowsf0",
-        "procedural-item_y9r6cgc2cvi2sdmc",
-        "procedural-item_r9m6be6iewvbay55",
-        "procedural-item_uzj5llku78xauh7e",
-        "procedural-item_xejfoe7085vus39v",
-        "procedural-item_kza4677q0uxw3sm4",
-        "procedural-item_5l14db5r65e0r39c",
-        "procedural-item_dxyos4jf0epxuhks"
+        "fence_vj07nodzk8vjuukd",
+        "fence_s5btavufkipf28ml",
+        "fence_ga8mkrmgvvuk82kq",
+        "fence_e9mnzvtoiqkwgmri",
+        "separator_x46inu520qq410xy",
+        "separator_hk1pu0b8ymuf81eg",
+        "separator_kj1cdnn998nzj7qd",
+        "separator_w4wctrjrqevfftjo",
+        "zone_juzt3at512v05y6b",
+        "slab_0002x5hd34nbmpgs",
+        "wall_dtqplhem7gj9tfg7",
+        "wall_f9dsa2t3yhutcbq6",
+        "wall_6a4wegijjqnvyim0",
+        "wall_j21hskxradt47zfp",
+        "zone_x199f09pum85zq95",
+        "ceiling_9nqxuaaedhhhqf0h",
+        "wall_azgdl1ryfou5nqw9",
+        "wall_5344qa3qbm64k8h9",
+        "wall_2yuy91xlpnm48ozo",
+        "wall_oqbsyluglpuv5hwa",
+        "zone_86bvouef3891ksxn",
+        "ceiling_12w216ix2ur69u4b",
+        "procedural-item_yjzt2xkhm56bn33x",
+        "procedural-item_39q7xz680keaz74t",
+        "procedural-item_0zi1fevo1y2itau5",
+        "procedural-item_ek2igaitocsamqeh",
+        "procedural-item_v97tyq82hkqnqddo",
+        "procedural-item_wspzjl2opdo72csi",
+        "procedural-item_r1sd9aqrx2arl5gb",
+        "procedural-item_qgq6hfa6oorgdyhg",
+        "procedural-item_27tnp3hyts7bjbla",
+        "procedural-item_z0c1cx9ogt5wdrdd",
+        "procedural-item_zjaw4853v9m4ased",
+        "procedural-item_hujchzq50hxh9tof",
+        "procedural-item_tqwzmah0jv2hjvcw",
+        "procedural-item_pg3ax8rfy1kx8osm",
+        "procedural-item_umx5agjox24gcmw2",
+        "procedural-item_j9jyhxz76gxddn8f"
       ],
       "level": 0,
       "baseElevation": 0,
       "height": 2.5
     },
-    "fence_r6zcwbqb1yrj11jy": {
+    "fence_vj07nodzk8vjuukd": {
       "object": "node",
-      "id": "fence_r6zcwbqb1yrj11jy",
+      "id": "fence_vj07nodzk8vjuukd",
       "type": "fence",
       "name": "Fence 1",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "children": [],
@@ -153,12 +153,12 @@
       "color": "#ffffff",
       "style": "slat"
     },
-    "fence_ctbctp72jopak55i": {
+    "fence_s5btavufkipf28ml": {
       "object": "node",
-      "id": "fence_ctbctp72jopak55i",
+      "id": "fence_s5btavufkipf28ml",
       "type": "fence",
       "name": "Fence 2",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "children": [],
@@ -201,12 +201,12 @@
       "color": "#ffffff",
       "style": "slat"
     },
-    "fence_efhkfsl39qvvsexk": {
+    "fence_ga8mkrmgvvuk82kq": {
       "object": "node",
-      "id": "fence_efhkfsl39qvvsexk",
+      "id": "fence_ga8mkrmgvvuk82kq",
       "type": "fence",
       "name": "Fence 3",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "children": [],
@@ -249,12 +249,12 @@
       "color": "#ffffff",
       "style": "slat"
     },
-    "fence_32t1otoddwr47h0q": {
+    "fence_e9mnzvtoiqkwgmri": {
       "object": "node",
-      "id": "fence_32t1otoddwr47h0q",
+      "id": "fence_e9mnzvtoiqkwgmri",
       "type": "fence",
       "name": "Fence 4",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "children": [],
@@ -297,11 +297,11 @@
       "color": "#ffffff",
       "style": "slat"
     },
-    "separator_1lrmy9bics38821q": {
+    "separator_x46inu520qq410xy": {
       "object": "node",
-      "id": "separator_1lrmy9bics38821q",
+      "id": "separator_x46inu520qq410xy",
       "type": "separator",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "start": [
@@ -313,11 +313,11 @@
         -17.5
       ]
     },
-    "separator_odh9w2jj074c5thk": {
+    "separator_hk1pu0b8ymuf81eg": {
       "object": "node",
-      "id": "separator_odh9w2jj074c5thk",
+      "id": "separator_hk1pu0b8ymuf81eg",
       "type": "separator",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "start": [
@@ -329,11 +329,11 @@
         17.5
       ]
     },
-    "separator_t38dj7jt6blaohpe": {
+    "separator_kj1cdnn998nzj7qd": {
       "object": "node",
-      "id": "separator_t38dj7jt6blaohpe",
+      "id": "separator_kj1cdnn998nzj7qd",
       "type": "separator",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "start": [
@@ -345,11 +345,11 @@
         17.5
       ]
     },
-    "separator_mkmvz0075z5r024j": {
+    "separator_w4wctrjrqevfftjo": {
       "object": "node",
-      "id": "separator_mkmvz0075z5r024j",
+      "id": "separator_w4wctrjrqevfftjo",
       "type": "separator",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "start": [
@@ -361,12 +361,12 @@
         -17.5
       ]
     },
-    "zone_o10v28w67bjfb3mx": {
+    "zone_juzt3at512v05y6b": {
       "object": "node",
-      "id": "zone_o10v28w67bjfb3mx",
+      "id": "zone_juzt3at512v05y6b",
       "type": "zone",
       "name": "4.5m Ring Fire Lane & Dielectric Gravel Yard",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "polygon": [
@@ -427,20 +427,20 @@
       ],
       "autoFromWalls": true,
       "boundaryWallIds": [
-        "wall_2bitzs73prfxntai",
-        "wall_a3ribq901mlgnwzc",
-        "wall_fcgufh9rlyg2x8qd",
-        "wall_idg1ltyig5u0gb87",
-        "wall_rho03xabwucgro55",
-        "wall_t36x541r3p1v97el",
-        "wall_tnhuxqph9jn487o5",
-        "wall_tq46ror8xwf7nlra"
+        "wall_2yuy91xlpnm48ozo",
+        "wall_5344qa3qbm64k8h9",
+        "wall_6a4wegijjqnvyim0",
+        "wall_azgdl1ryfou5nqw9",
+        "wall_dtqplhem7gj9tfg7",
+        "wall_f9dsa2t3yhutcbq6",
+        "wall_j21hskxradt47zfp",
+        "wall_oqbsyluglpuv5hwa"
       ],
       "boundarySeparatorIds": [
-        "separator_1lrmy9bics38821q",
-        "separator_mkmvz0075z5r024j",
-        "separator_odh9w2jj074c5thk",
-        "separator_t38dj7jt6blaohpe"
+        "separator_hk1pu0b8ymuf81eg",
+        "separator_kj1cdnn998nzj7qd",
+        "separator_w4wctrjrqevfftjo",
+        "separator_x46inu520qq410xy"
       ],
       "seed": [
         0,
@@ -468,12 +468,12 @@
       "clearDimensionPolicy": "none",
       "color": "#334155"
     },
-    "slab_0003qel1wm69sxaj": {
+    "slab_0002x5hd34nbmpgs": {
       "object": "node",
-      "id": "slab_0003qel1wm69sxaj",
+      "id": "slab_0002x5hd34nbmpgs",
       "type": "slab",
       "name": "Floor plate",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "polygon": [
@@ -505,26 +505,26 @@
       "boundary": "auto",
       "plateRole": "base",
       "zoneIds": [
-        "zone_2ftfwe8tcq5csin6",
-        "zone_d3d39sxe41gklubc",
-        "zone_o10v28w67bjfb3mx"
+        "zone_86bvouef3891ksxn",
+        "zone_juzt3at512v05y6b",
+        "zone_x199f09pum85zq95"
       ],
       "autoFromWalls": true
     },
-    "wall_a3ribq901mlgnwzc": {
+    "wall_dtqplhem7gj9tfg7": {
       "object": "node",
-      "id": "wall_a3ribq901mlgnwzc",
+      "id": "wall_dtqplhem7gj9tfg7",
       "type": "wall",
       "name": "Wall 1",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "children": [
-        "window_maideuo0vv42qdng"
+        "window_mi0cv9nx4fjhpnf0"
       ],
       "slots": {
-        "a": "scene:mat_whzzrqm6hdf2lyfy",
-        "b": "scene:mat_whzzrqm6hdf2lyfy"
+        "a": "scene:mat_bkirr1jqf5gzi3zr",
+        "b": "scene:mat_bkirr1jqf5gzi3zr"
       },
       "thickness": 0.28,
       "height": 4.2,
@@ -539,21 +539,21 @@
       "frontSide": "interior",
       "backSide": "exterior"
     },
-    "wall_2bitzs73prfxntai": {
+    "wall_f9dsa2t3yhutcbq6": {
       "object": "node",
-      "id": "wall_2bitzs73prfxntai",
+      "id": "wall_f9dsa2t3yhutcbq6",
       "type": "wall",
       "name": "Wall 2",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "children": [
-        "door_6fp0pyx6bqno6nu1",
-        "window_20ykityswbo2a2vn"
+        "door_51ms4pivbundev4y",
+        "window_obnl1g6t4xbsbgqi"
       ],
       "slots": {
-        "a": "scene:mat_whzzrqm6hdf2lyfy",
-        "b": "scene:mat_whzzrqm6hdf2lyfy"
+        "a": "scene:mat_bkirr1jqf5gzi3zr",
+        "b": "scene:mat_bkirr1jqf5gzi3zr"
       },
       "thickness": 0.28,
       "height": 4.2,
@@ -568,20 +568,20 @@
       "frontSide": "interior",
       "backSide": "exterior"
     },
-    "wall_t36x541r3p1v97el": {
+    "wall_6a4wegijjqnvyim0": {
       "object": "node",
-      "id": "wall_t36x541r3p1v97el",
+      "id": "wall_6a4wegijjqnvyim0",
       "type": "wall",
       "name": "Wall 3",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "children": [
-        "door_m7j3gsomr88mhclb"
+        "door_8ybrlyx3oyt6fi69"
       ],
       "slots": {
-        "a": "scene:mat_whzzrqm6hdf2lyfy",
-        "b": "scene:mat_whzzrqm6hdf2lyfy"
+        "a": "scene:mat_bkirr1jqf5gzi3zr",
+        "b": "scene:mat_bkirr1jqf5gzi3zr"
       },
       "thickness": 0.28,
       "height": 4.2,
@@ -596,18 +596,18 @@
       "frontSide": "interior",
       "backSide": "exterior"
     },
-    "wall_fcgufh9rlyg2x8qd": {
+    "wall_j21hskxradt47zfp": {
       "object": "node",
-      "id": "wall_fcgufh9rlyg2x8qd",
+      "id": "wall_j21hskxradt47zfp",
       "type": "wall",
       "name": "Wall 4",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "children": [],
       "slots": {
-        "a": "scene:mat_whzzrqm6hdf2lyfy",
-        "b": "scene:mat_whzzrqm6hdf2lyfy"
+        "a": "scene:mat_bkirr1jqf5gzi3zr",
+        "b": "scene:mat_bkirr1jqf5gzi3zr"
       },
       "thickness": 0.28,
       "height": 4.2,
@@ -622,12 +622,12 @@
       "frontSide": "interior",
       "backSide": "exterior"
     },
-    "zone_2ftfwe8tcq5csin6": {
+    "zone_x199f09pum85zq95": {
       "object": "node",
-      "id": "zone_2ftfwe8tcq5csin6",
+      "id": "zone_x199f09pum85zq95",
       "type": "zone",
       "name": "35kV GIS & SCADA Control Building",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "polygon": [
@@ -651,10 +651,10 @@
       "holes": [],
       "autoFromWalls": true,
       "boundaryWallIds": [
-        "wall_2bitzs73prfxntai",
-        "wall_a3ribq901mlgnwzc",
-        "wall_fcgufh9rlyg2x8qd",
-        "wall_t36x541r3p1v97el"
+        "wall_6a4wegijjqnvyim0",
+        "wall_dtqplhem7gj9tfg7",
+        "wall_f9dsa2t3yhutcbq6",
+        "wall_j21hskxradt47zfp"
       ],
       "boundarySeparatorIds": [],
       "seed": [
@@ -682,12 +682,12 @@
       "clearDimensionPolicy": "none",
       "color": "#0284c7"
     },
-    "door_6fp0pyx6bqno6nu1": {
+    "door_51ms4pivbundev4y": {
       "object": "node",
-      "id": "door_6fp0pyx6bqno6nu1",
+      "id": "door_51ms4pivbundev4y",
       "type": "door",
       "name": "Door 1",
-      "parentId": "wall_2bitzs73prfxntai",
+      "parentId": "wall_f9dsa2t3yhutcbq6",
       "visible": true,
       "metadata": {},
       "position": [
@@ -702,7 +702,7 @@
       ],
       "side": "back",
       "floorThresholdVersion": 1,
-      "wallId": "wall_2bitzs73prfxntai",
+      "wallId": "wall_f9dsa2t3yhutcbq6",
       "width": 0.9,
       "height": 2.1,
       "constructionType": "framed",
@@ -767,12 +767,12 @@
       "panicBarRods": false,
       "panicBarHeight": 1
     },
-    "door_m7j3gsomr88mhclb": {
+    "door_8ybrlyx3oyt6fi69": {
       "object": "node",
-      "id": "door_m7j3gsomr88mhclb",
+      "id": "door_8ybrlyx3oyt6fi69",
       "type": "door",
       "name": "Door 2",
-      "parentId": "wall_t36x541r3p1v97el",
+      "parentId": "wall_6a4wegijjqnvyim0",
       "visible": true,
       "metadata": {},
       "position": [
@@ -787,7 +787,7 @@
       ],
       "side": "back",
       "floorThresholdVersion": 1,
-      "wallId": "wall_t36x541r3p1v97el",
+      "wallId": "wall_6a4wegijjqnvyim0",
       "width": 0.9,
       "height": 2.1,
       "constructionType": "framed",
@@ -852,12 +852,12 @@
       "panicBarRods": false,
       "panicBarHeight": 1
     },
-    "window_20ykityswbo2a2vn": {
+    "window_obnl1g6t4xbsbgqi": {
       "object": "node",
-      "id": "window_20ykityswbo2a2vn",
+      "id": "window_obnl1g6t4xbsbgqi",
       "type": "window",
       "name": "Window 1",
-      "parentId": "wall_2bitzs73prfxntai",
+      "parentId": "wall_f9dsa2t3yhutcbq6",
       "visible": true,
       "metadata": {},
       "position": [
@@ -871,7 +871,7 @@
         0
       ],
       "floorThresholdVersion": 1,
-      "wallId": "wall_2bitzs73prfxntai",
+      "wallId": "wall_f9dsa2t3yhutcbq6",
       "width": 1.5,
       "height": 1.5,
       "constructionType": "framed",
@@ -908,12 +908,12 @@
       "casingFaceA": true,
       "casingFaceB": true
     },
-    "window_maideuo0vv42qdng": {
+    "window_mi0cv9nx4fjhpnf0": {
       "object": "node",
-      "id": "window_maideuo0vv42qdng",
+      "id": "window_mi0cv9nx4fjhpnf0",
       "type": "window",
       "name": "Window 2",
-      "parentId": "wall_a3ribq901mlgnwzc",
+      "parentId": "wall_dtqplhem7gj9tfg7",
       "visible": true,
       "metadata": {},
       "position": [
@@ -927,7 +927,7 @@
         0
       ],
       "floorThresholdVersion": 1,
-      "wallId": "wall_a3ribq901mlgnwzc",
+      "wallId": "wall_dtqplhem7gj9tfg7",
       "width": 1.5,
       "height": 1.5,
       "constructionType": "framed",
@@ -964,12 +964,12 @@
       "casingFaceA": true,
       "casingFaceB": true
     },
-    "ceiling_m5d45afb8rdeux7m": {
+    "ceiling_9nqxuaaedhhhqf0h": {
       "object": "node",
-      "id": "ceiling_m5d45afb8rdeux7m",
+      "id": "ceiling_9nqxuaaedhhhqf0h",
       "type": "ceiling",
       "name": "35kV GIS & SCADA Control Building Ceiling",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "children": [],
@@ -994,21 +994,21 @@
       "holes": [],
       "holeMetadata": [],
       "boundary": "auto",
-      "zoneId": "zone_2ftfwe8tcq5csin6",
+      "zoneId": "zone_x199f09pum85zq95",
       "autoFromWalls": true
     },
-    "wall_tnhuxqph9jn487o5": {
+    "wall_azgdl1ryfou5nqw9": {
       "object": "node",
-      "id": "wall_tnhuxqph9jn487o5",
+      "id": "wall_azgdl1ryfou5nqw9",
       "type": "wall",
       "name": "Wall 5",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "children": [],
       "slots": {
-        "a": "scene:mat_whzzrqm6hdf2lyfy",
-        "b": "scene:mat_whzzrqm6hdf2lyfy"
+        "a": "scene:mat_bkirr1jqf5gzi3zr",
+        "b": "scene:mat_bkirr1jqf5gzi3zr"
       },
       "thickness": 0.25,
       "height": 3.6,
@@ -1023,20 +1023,20 @@
       "frontSide": "interior",
       "backSide": "exterior"
     },
-    "wall_rho03xabwucgro55": {
+    "wall_5344qa3qbm64k8h9": {
       "object": "node",
-      "id": "wall_rho03xabwucgro55",
+      "id": "wall_5344qa3qbm64k8h9",
       "type": "wall",
       "name": "Wall 6",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "children": [
-        "door_ld6ug5tit5zlmoim"
+        "door_i0o5jy3up955wiqa"
       ],
       "slots": {
-        "a": "scene:mat_whzzrqm6hdf2lyfy",
-        "b": "scene:mat_whzzrqm6hdf2lyfy"
+        "a": "scene:mat_bkirr1jqf5gzi3zr",
+        "b": "scene:mat_bkirr1jqf5gzi3zr"
       },
       "thickness": 0.25,
       "height": 3.6,
@@ -1051,20 +1051,20 @@
       "frontSide": "interior",
       "backSide": "exterior"
     },
-    "wall_idg1ltyig5u0gb87": {
+    "wall_2yuy91xlpnm48ozo": {
       "object": "node",
-      "id": "wall_idg1ltyig5u0gb87",
+      "id": "wall_2yuy91xlpnm48ozo",
       "type": "wall",
       "name": "Wall 7",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "children": [
-        "window_hhoaekoctjjk3d5v"
+        "window_sjnhbr9yvua79rcv"
       ],
       "slots": {
-        "a": "scene:mat_whzzrqm6hdf2lyfy",
-        "b": "scene:mat_whzzrqm6hdf2lyfy"
+        "a": "scene:mat_bkirr1jqf5gzi3zr",
+        "b": "scene:mat_bkirr1jqf5gzi3zr"
       },
       "thickness": 0.25,
       "height": 3.6,
@@ -1079,18 +1079,18 @@
       "frontSide": "interior",
       "backSide": "exterior"
     },
-    "wall_tq46ror8xwf7nlra": {
+    "wall_oqbsyluglpuv5hwa": {
       "object": "node",
-      "id": "wall_tq46ror8xwf7nlra",
+      "id": "wall_oqbsyluglpuv5hwa",
       "type": "wall",
       "name": "Wall 8",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "children": [],
       "slots": {
-        "a": "scene:mat_whzzrqm6hdf2lyfy",
-        "b": "scene:mat_whzzrqm6hdf2lyfy"
+        "a": "scene:mat_bkirr1jqf5gzi3zr",
+        "b": "scene:mat_bkirr1jqf5gzi3zr"
       },
       "thickness": 0.25,
       "height": 3.6,
@@ -1105,12 +1105,12 @@
       "frontSide": "interior",
       "backSide": "exterior"
     },
-    "zone_d3d39sxe41gklubc": {
+    "zone_86bvouef3891ksxn": {
       "object": "node",
-      "id": "zone_d3d39sxe41gklubc",
+      "id": "zone_86bvouef3891ksxn",
       "type": "zone",
       "name": "Perfluorohexanone & Fire Water Mist Pump House",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "polygon": [
@@ -1134,10 +1134,10 @@
       "holes": [],
       "autoFromWalls": true,
       "boundaryWallIds": [
-        "wall_idg1ltyig5u0gb87",
-        "wall_rho03xabwucgro55",
-        "wall_tnhuxqph9jn487o5",
-        "wall_tq46ror8xwf7nlra"
+        "wall_2yuy91xlpnm48ozo",
+        "wall_5344qa3qbm64k8h9",
+        "wall_azgdl1ryfou5nqw9",
+        "wall_oqbsyluglpuv5hwa"
       ],
       "boundarySeparatorIds": [],
       "seed": [
@@ -1165,12 +1165,12 @@
       "clearDimensionPolicy": "none",
       "color": "#dc2626"
     },
-    "door_ld6ug5tit5zlmoim": {
+    "door_i0o5jy3up955wiqa": {
       "object": "node",
-      "id": "door_ld6ug5tit5zlmoim",
+      "id": "door_i0o5jy3up955wiqa",
       "type": "door",
       "name": "Door 3",
-      "parentId": "wall_rho03xabwucgro55",
+      "parentId": "wall_5344qa3qbm64k8h9",
       "visible": true,
       "metadata": {},
       "position": [
@@ -1185,7 +1185,7 @@
       ],
       "side": "back",
       "floorThresholdVersion": 1,
-      "wallId": "wall_rho03xabwucgro55",
+      "wallId": "wall_5344qa3qbm64k8h9",
       "width": 0.9,
       "height": 2.1,
       "constructionType": "framed",
@@ -1250,12 +1250,12 @@
       "panicBarRods": false,
       "panicBarHeight": 1
     },
-    "window_hhoaekoctjjk3d5v": {
+    "window_sjnhbr9yvua79rcv": {
       "object": "node",
-      "id": "window_hhoaekoctjjk3d5v",
+      "id": "window_sjnhbr9yvua79rcv",
       "type": "window",
       "name": "Window 3",
-      "parentId": "wall_idg1ltyig5u0gb87",
+      "parentId": "wall_2yuy91xlpnm48ozo",
       "visible": true,
       "metadata": {},
       "position": [
@@ -1269,7 +1269,7 @@
         0
       ],
       "floorThresholdVersion": 1,
-      "wallId": "wall_idg1ltyig5u0gb87",
+      "wallId": "wall_2yuy91xlpnm48ozo",
       "width": 1.5,
       "height": 1.5,
       "constructionType": "framed",
@@ -1306,12 +1306,12 @@
       "casingFaceA": true,
       "casingFaceB": true
     },
-    "ceiling_hh4bhlgk21fqmp0b": {
+    "ceiling_12w216ix2ur69u4b": {
       "object": "node",
-      "id": "ceiling_hh4bhlgk21fqmp0b",
+      "id": "ceiling_12w216ix2ur69u4b",
       "type": "ceiling",
       "name": "Perfluorohexanone & Fire Water Mist Pump House Ceiling",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "children": [],
@@ -1336,32 +1336,32 @@
       "holes": [],
       "holeMetadata": [],
       "boundary": "auto",
-      "zoneId": "zone_d3d39sxe41gklubc",
+      "zoneId": "zone_86bvouef3891ksxn",
       "autoFromWalls": true
     },
-    "level_85sojbvedmemwe6f": {
+    "level_b1wpmdjr77xsusrh": {
       "object": "node",
-      "id": "level_85sojbvedmemwe6f",
+      "id": "level_b1wpmdjr77xsusrh",
       "type": "level",
       "name": "Roof",
-      "parentId": "building_fpi7aaxl15210fj7",
+      "parentId": "building_l82kizt49b0s7ftk",
       "visible": true,
       "metadata": {
         "role": "roof"
       },
       "children": [
-        "roof_suvzqm3xd9ah7uzn"
+        "roof_8uhc0qes8skfy2mb"
       ],
       "level": 1,
       "baseElevation": 0,
       "height": 1.75
     },
-    "roof_suvzqm3xd9ah7uzn": {
+    "roof_8uhc0qes8skfy2mb": {
       "object": "node",
-      "id": "roof_suvzqm3xd9ah7uzn",
+      "id": "roof_8uhc0qes8skfy2mb",
       "type": "roof",
       "name": "Station Utility Buildings Parapet Roof",
-      "parentId": "level_85sojbvedmemwe6f",
+      "parentId": "level_b1wpmdjr77xsusrh",
       "visible": true,
       "metadata": {},
       "position": [
@@ -1374,15 +1374,15 @@
         "kind": "walls"
       },
       "children": [
-        "rseg_udke4alz1mwc7xa3",
-        "rseg_b6xjhyu9kbrkmw5w"
+        "rseg_wl2si2dn8gwxzbyl",
+        "rseg_k3ih0ooirs7o39tx"
       ]
     },
-    "rseg_udke4alz1mwc7xa3": {
+    "rseg_wl2si2dn8gwxzbyl": {
       "object": "node",
-      "id": "rseg_udke4alz1mwc7xa3",
+      "id": "rseg_wl2si2dn8gwxzbyl",
       "type": "roof-segment",
-      "parentId": "roof_suvzqm3xd9ah7uzn",
+      "parentId": "roof_8uhc0qes8skfy2mb",
       "visible": true,
       "metadata": {},
       "position": [
@@ -1435,11 +1435,11 @@
       "dutchTopRakeThickness": 0.21,
       "children": []
     },
-    "rseg_b6xjhyu9kbrkmw5w": {
+    "rseg_k3ih0ooirs7o39tx": {
       "object": "node",
-      "id": "rseg_b6xjhyu9kbrkmw5w",
+      "id": "rseg_k3ih0ooirs7o39tx",
       "type": "roof-segment",
-      "parentId": "roof_suvzqm3xd9ah7uzn",
+      "parentId": "roof_8uhc0qes8skfy2mb",
       "visible": true,
       "metadata": {},
       "position": [
@@ -1492,12 +1492,12 @@
       "dutchTopRakeThickness": 0.21,
       "children": []
     },
-    "procedural-item_1rkp6pwm2yjkr89i": {
+    "procedural-item_yjzt2xkhm56bn33x": {
       "object": "node",
-      "id": "procedural-item_1rkp6pwm2yjkr89i",
+      "id": "procedural-item_yjzt2xkhm56bn33x",
       "type": "procedural-item",
       "name": "BESS-A1 (Zone A · Cluster 1-12 · 5.015MWh)",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "recipe": {
@@ -2081,12 +2081,12 @@
       "children": [],
       "attachments": {}
     },
-    "procedural-item_t8i6hsq8jdhs0orl": {
+    "procedural-item_39q7xz680keaz74t": {
       "object": "node",
-      "id": "procedural-item_t8i6hsq8jdhs0orl",
+      "id": "procedural-item_39q7xz680keaz74t",
       "type": "procedural-item",
       "name": "BESS-A2 (Zone A · Cluster 13-24 · 5.015MWh)",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "recipe": {
@@ -2670,12 +2670,12 @@
       "children": [],
       "attachments": {}
     },
-    "procedural-item_m3ti7f1p91n7m4qo": {
+    "procedural-item_0zi1fevo1y2itau5": {
       "object": "node",
-      "id": "procedural-item_m3ti7f1p91n7m4qo",
+      "id": "procedural-item_0zi1fevo1y2itau5",
       "type": "procedural-item",
       "name": "BESS-A3 (Zone A · Cluster 25-36 · 5.015MWh)",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "recipe": {
@@ -3259,12 +3259,12 @@
       "children": [],
       "attachments": {}
     },
-    "procedural-item_ze6tlwsqicy62ig5": {
+    "procedural-item_ek2igaitocsamqeh": {
       "object": "node",
-      "id": "procedural-item_ze6tlwsqicy62ig5",
+      "id": "procedural-item_ek2igaitocsamqeh",
       "type": "procedural-item",
       "name": "BESS-A4 (Zone A · Cluster 37-48 · 5.015MWh)",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "recipe": {
@@ -3848,12 +3848,12 @@
       "children": [],
       "attachments": {}
     },
-    "procedural-item_exa6gqg0sqc1ul49": {
+    "procedural-item_v97tyq82hkqnqddo": {
       "object": "node",
-      "id": "procedural-item_exa6gqg0sqc1ul49",
+      "id": "procedural-item_v97tyq82hkqnqddo",
       "type": "procedural-item",
       "name": "BESS-B1 (Zone B · Cluster 49-60 · 5.015MWh)",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "recipe": {
@@ -4437,12 +4437,12 @@
       "children": [],
       "attachments": {}
     },
-    "procedural-item_f9tq5y9yv11wtynv": {
+    "procedural-item_wspzjl2opdo72csi": {
       "object": "node",
-      "id": "procedural-item_f9tq5y9yv11wtynv",
+      "id": "procedural-item_wspzjl2opdo72csi",
       "type": "procedural-item",
       "name": "BESS-B2 (Zone B · Cluster 61-72 · 5.015MWh)",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "recipe": {
@@ -5026,12 +5026,12 @@
       "children": [],
       "attachments": {}
     },
-    "procedural-item_8bme2e50eo57maoy": {
+    "procedural-item_r1sd9aqrx2arl5gb": {
       "object": "node",
-      "id": "procedural-item_8bme2e50eo57maoy",
+      "id": "procedural-item_r1sd9aqrx2arl5gb",
       "type": "procedural-item",
       "name": "BESS-B3 (Zone B · Cluster 73-84 · 5.015MWh)",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "recipe": {
@@ -5615,12 +5615,12 @@
       "children": [],
       "attachments": {}
     },
-    "procedural-item_sx7z9k0bhoirkvo4": {
+    "procedural-item_qgq6hfa6oorgdyhg": {
       "object": "node",
-      "id": "procedural-item_sx7z9k0bhoirkvo4",
+      "id": "procedural-item_qgq6hfa6oorgdyhg",
       "type": "procedural-item",
       "name": "BESS-B4 (Zone B · Cluster 85-96 · 5.015MWh)",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "recipe": {
@@ -6204,12 +6204,12 @@
       "children": [],
       "attachments": {}
     },
-    "procedural-item_wm5oup9z1hhowsf0": {
+    "procedural-item_27tnp3hyts7bjbla": {
       "object": "node",
-      "id": "procedural-item_wm5oup9z1hhowsf0",
+      "id": "procedural-item_27tnp3hyts7bjbla",
       "type": "procedural-item",
       "name": "PCS-TX-A1 (12.5MW Dual-PCS + 35kV Step-Up)",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "recipe": {
@@ -6582,12 +6582,12 @@
       "children": [],
       "attachments": {}
     },
-    "procedural-item_y9r6cgc2cvi2sdmc": {
+    "procedural-item_z0c1cx9ogt5wdrdd": {
       "object": "node",
-      "id": "procedural-item_y9r6cgc2cvi2sdmc",
+      "id": "procedural-item_z0c1cx9ogt5wdrdd",
       "type": "procedural-item",
       "name": "PCS-TX-A2 (12.5MW Dual-PCS + 35kV Step-Up)",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "recipe": {
@@ -6960,12 +6960,12 @@
       "children": [],
       "attachments": {}
     },
-    "procedural-item_r9m6be6iewvbay55": {
+    "procedural-item_zjaw4853v9m4ased": {
       "object": "node",
-      "id": "procedural-item_r9m6be6iewvbay55",
+      "id": "procedural-item_zjaw4853v9m4ased",
       "type": "procedural-item",
       "name": "PCS-TX-B1 (12.5MW Dual-PCS + 35kV Step-Up)",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "recipe": {
@@ -7338,12 +7338,12 @@
       "children": [],
       "attachments": {}
     },
-    "procedural-item_uzj5llku78xauh7e": {
+    "procedural-item_hujchzq50hxh9tof": {
       "object": "node",
-      "id": "procedural-item_uzj5llku78xauh7e",
+      "id": "procedural-item_hujchzq50hxh9tof",
       "type": "procedural-item",
       "name": "PCS-TX-B2 (12.5MW Dual-PCS + 35kV Step-Up)",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "recipe": {
@@ -7716,12 +7716,12 @@
       "children": [],
       "attachments": {}
     },
-    "procedural-item_xejfoe7085vus39v": {
+    "procedural-item_tqwzmah0jv2hjvcw": {
       "object": "node",
-      "id": "procedural-item_xejfoe7085vus39v",
+      "id": "procedural-item_tqwzmah0jv2hjvcw",
       "type": "procedural-item",
       "name": "Perimeter Floodlight & Thermal CCTV Mast #1",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "recipe": {
@@ -7911,12 +7911,12 @@
       "children": [],
       "attachments": {}
     },
-    "procedural-item_kza4677q0uxw3sm4": {
+    "procedural-item_pg3ax8rfy1kx8osm": {
       "object": "node",
-      "id": "procedural-item_kza4677q0uxw3sm4",
+      "id": "procedural-item_pg3ax8rfy1kx8osm",
       "type": "procedural-item",
       "name": "Perimeter Floodlight & Thermal CCTV Mast #2",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "recipe": {
@@ -8106,12 +8106,12 @@
       "children": [],
       "attachments": {}
     },
-    "procedural-item_5l14db5r65e0r39c": {
+    "procedural-item_umx5agjox24gcmw2": {
       "object": "node",
-      "id": "procedural-item_5l14db5r65e0r39c",
+      "id": "procedural-item_umx5agjox24gcmw2",
       "type": "procedural-item",
       "name": "Perimeter Floodlight & Thermal CCTV Mast #3",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "recipe": {
@@ -8301,12 +8301,12 @@
       "children": [],
       "attachments": {}
     },
-    "procedural-item_dxyos4jf0epxuhks": {
+    "procedural-item_j9jyhxz76gxddn8f": {
       "object": "node",
-      "id": "procedural-item_dxyos4jf0epxuhks",
+      "id": "procedural-item_j9jyhxz76gxddn8f",
       "type": "procedural-item",
       "name": "Perimeter Floodlight & Thermal CCTV Mast #4",
-      "parentId": "level_65to5f2mpvspytxy",
+      "parentId": "level_38l1tbmddgdgkynl",
       "visible": true,
       "metadata": {},
       "recipe": {
@@ -8498,12 +8498,12 @@
     }
   },
   "rootNodeIds": [
-    "site_9ix6m76pchsd0ddn"
+    "site_ff46md9louch83h9"
   ],
   "collections": {},
   "materials": {
-    "mat_whzzrqm6hdf2lyfy": {
-      "id": "mat_whzzrqm6hdf2lyfy",
+    "mat_bkirr1jqf5gzi3zr": {
+      "id": "mat_bkirr1jqf5gzi3zr",
       "name": "Precast Fire-Rated Concrete Wall",
       "material": {
         "preset": "concrete",
