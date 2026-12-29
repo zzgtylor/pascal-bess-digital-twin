@@ -31,6 +31,10 @@ export interface SceneCanvas3DProps {
   showComplianceRulers?: boolean
   showPowerFlow?: boolean
   cameraWaypoint?: CameraWaypointId
+  cameraOverride?: {
+    position: [number, number, number]
+    target: [number, number, number]
+  } | null
   autoOrbit?: boolean
 }
 
@@ -121,9 +125,14 @@ function getClimateTheme(climate: ClimatePresetId, style: RenderStyleMode) {
 
 function CameraRig({
   waypoint,
+  cameraOverride,
   controlsRef,
 }: {
   waypoint: CameraWaypointId
+  cameraOverride?: {
+    position: [number, number, number]
+    target: [number, number, number]
+  } | null
   controlsRef: React.RefObject<OrbitControlsImpl | null>
 }) {
   const { camera } = useThree()
@@ -132,11 +141,11 @@ function CameraRig({
   const transitioning = useRef(false)
 
   useEffect(() => {
-    const wp = CAMERA_WAYPOINTS[waypoint]
-    desiredPos.current.set(...wp.position)
-    desiredTarget.current.set(...wp.target)
+    const activePose = cameraOverride ?? CAMERA_WAYPOINTS[waypoint]
+    desiredPos.current.set(...activePose.position)
+    desiredTarget.current.set(...activePose.target)
     transitioning.current = true
-  }, [waypoint])
+  }, [waypoint, cameraOverride])
 
   useFrame((_, delta) => {
     if (!transitioning.current) return
@@ -531,6 +540,7 @@ export function SceneCanvas3D({
   showComplianceRulers = false,
   showPowerFlow = true,
   cameraWaypoint = 'overview',
+  cameraOverride = null,
   autoOrbit = false,
 }: SceneCanvas3DProps) {
   const controlsRef = useRef<OrbitControlsImpl | null>(null)
@@ -716,7 +726,11 @@ export function SceneCanvas3D({
       )}
       {showComplianceRulers && <ComplianceRulersOverlay />}
 
-      <CameraRig waypoint={cameraWaypoint} controlsRef={controlsRef} />
+      <CameraRig
+        waypoint={cameraWaypoint}
+        cameraOverride={cameraOverride}
+        controlsRef={controlsRef}
+      />
       <OrbitControls
         ref={controlsRef}
         makeDefault
@@ -724,7 +738,7 @@ export function SceneCanvas3D({
         autoRotateSpeed={0.55}
         maxPolarAngle={Math.PI / 2 - 0.04}
         minDistance={6}
-        maxDistance={85}
+        maxDistance={115}
       />
       </Canvas>
     </div>

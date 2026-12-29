@@ -6,6 +6,7 @@ import {
   evaluateTrackASnapshot,
   getClearanceAuditRows,
   HOLDOUT_REQUIRED_SEC,
+  projectSnapshotForReplay,
   trackAReducer,
 } from './trackAEngine'
 
@@ -313,5 +314,45 @@ describe('Track A Engineering & Safety SOP Digital Twin Engine', () => {
 
     const rows = getClearanceAuditRows()
     expect(rows.every((r) => r.euclideanM === r.measuredM)).toBe(true)
+  })
+
+  it('projects full SLD, breaker, fire-system, and 3D equipment telemetry across IEC 61850 replay steps', () => {
+    const baseSnap = evaluateTrackASnapshot({
+      scenario: 'THERMAL_RUNAWAY',
+      tick: 0,
+      completedSopIds: [],
+      fieldPurgeActive: false,
+      holdoutElapsedSec: 0,
+    })
+
+    const at0ms = projectSnapshotForReplay(baseSnap, deriveReplayStepSnapshot('THERMAL_RUNAWAY', 0))
+    expect(at0ms.totalActivePowerMw).toBeCloseTo(46.8, 1)
+    expect(at0ms.gisBreakers.qf01Closed).toBe(true)
+    expect(at0ms.fireSystem.fk5112Released).toBe(false)
+    expect(at0ms.telemetryById['BESS-A2'].dcContactorClosed).toBe(true)
+    expect(at0ms.telemetryById['PCS-TX-A1'].powerKw).toBe(11700)
+    expect(at0ms.telemetryById['PCS-TX-A2'].acBreakerClosed).toBe(true)
+
+    const at18ms = projectSnapshotForReplay(baseSnap, deriveReplayStepSnapshot('THERMAL_RUNAWAY', 1))
+    expect(at18ms.totalActivePowerMw).toBeCloseTo(40.95, 2)
+    expect(at18ms.gisBreakers.qf01Closed).toBe(true)
+    expect(at18ms.telemetryById['BESS-A2'].dcContactorClosed).toBe(false)
+    expect(at18ms.telemetryById['BESS-A2'].powerKw).toBe(0)
+    expect(at18ms.telemetryById['PCS-TX-A1'].powerKw).toBe(5850)
+    expect(at18ms.telemetryById['PCS-TX-A2'].powerKw).toBe(11700)
+    expect(at18ms.fireSystem.fk5112Released).toBe(false)
+
+    const at82ms = projectSnapshotForReplay(baseSnap, deriveReplayStepSnapshot('THERMAL_RUNAWAY', 2))
+    expect(at82ms.totalActivePowerMw).toBeCloseTo(23.4, 1)
+    expect(at82ms.gisBreakers.qf01Closed).toBe(false)
+    expect(at82ms.telemetryById['PCS-TX-A1'].acBreakerClosed).toBe(false)
+    expect(at82ms.telemetryById['PCS-TX-A2'].acBreakerClosed).toBe(false)
+    expect(at82ms.fireSystem.fk5112Released).toBe(false)
+    expect(at82ms.fireSystem.waterMistActive).toBe(false)
+
+    const at650ms = projectSnapshotForReplay(baseSnap, deriveReplayStepSnapshot('THERMAL_RUNAWAY', 4))
+    expect(at650ms.gisBreakers.qf01Closed).toBe(false)
+    expect(at650ms.fireSystem.fk5112Released).toBe(true)
+    expect(at650ms.fireSystem.waterMistActive).toBe(true)
   })
 })

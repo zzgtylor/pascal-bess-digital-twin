@@ -30,7 +30,7 @@ export const STATION_CAPACITY_SUMMARY = {
   fireZoneMaxMwhGb51048: 50.0,
   nominalDispatchMw: 46.8,
   fullLoadDischargeHours: 2.14,
-  sldSubtitle: '8 × 12.5MWh Twin Blocks (100MWh · 2.14h) · 4 × 12.5MW PCS Skids',
+  sldSubtitle: '8 × 12.50MWh Twin Blocks (100MWh · 2.14h) · 4 × 12.5MW PCS Skids',
   headerArchitectureSubtitle:
     '8 × 12.50MWh Twin Liquid-Cooled Blocks = 100.00MWh (50.00MWh/Zone ≤ GB 51048 50MWh · 2.14h @ 46.8MW)',
 } as const
@@ -288,7 +288,7 @@ export interface FeederTopologyBranch {
 export const SLD_FEEDER_TOPOLOGY: FeederTopologyBranch[] = [
   {
     feederId: 'QF01',
-    feederTitleZh: '35kV 北一馈线 QF01 (Zone A · 4×12.5MWh = 50.00MWh)',
+    feederTitleZh: '35kV 北一馈线 QF01 (Zone A · 4×12.50MWh = 50.00MWh)',
     fireZoneLabel: 'ZONE-A',
     branches: [
       { pcsId: 'PCS-TX-A1', cabinIds: ['BESS-A1', 'BESS-A2'] },
@@ -297,7 +297,7 @@ export const SLD_FEEDER_TOPOLOGY: FeederTopologyBranch[] = [
   },
   {
     feederId: 'QF02',
-    feederTitleZh: '35kV 南二馈线 QF02 (Zone B · 4×12.5MWh = 50.00MWh)',
+    feederTitleZh: '35kV 南二馈线 QF02 (Zone B · 4×12.50MWh = 50.00MWh)',
     fireZoneLabel: 'ZONE-B',
     branches: [
       { pcsId: 'PCS-TX-B1', cabinIds: ['BESS-B1', 'BESS-B2'] },
@@ -857,6 +857,152 @@ export function evaluateTrackASnapshot(params: {
     allSopCompleted,
     completedSopCount,
     totalSopCount,
+    gisBreakers,
+    fireSystem,
+  }
+}
+
+export function projectSnapshotForReplay(
+  baseSnapshot: TrackAEvaluatedSnapshot,
+  replay: ReplayStepSnapshot | null
+): TrackAEvaluatedSnapshot {
+  if (!replay) {
+    return baseSnapshot
+  }
+
+  const telemetryById = {} as Record<EquipmentId, EquipmentTelemetry>
+  for (const spec of EQUIPMENT_LIST) {
+    telemetryById[spec.id] = { ...baseSnapshot.telemetryById[spec.id] }
+  }
+
+  if (replay.scenario === 'THERMAL_RUNAWAY') {
+    if (replay.qf01Closed) {
+      for (const healthyNorthId of ['BESS-A1', 'BESS-A3', 'BESS-A4'] as const) {
+        const unit = telemetryById[healthyNorthId]
+        telemetryById[healthyNorthId] = {
+          ...unit,
+          severity: 'normal',
+          powerKw: 5850,
+          currentA: +((5850 * 1000) / unit.voltageV).toFixed(1),
+          dcContactorClosed: true,
+          acBreakerClosed: true,
+          activeAlarmCode: null,
+          activeAlarmTextZh: null,
+          activeAlarmTextEn: null,
+        }
+      }
+      const pcsA2 = telemetryById['PCS-TX-A2']
+      telemetryById['PCS-TX-A2'] = {
+        ...pcsA2,
+        severity: 'normal',
+        powerKw: 11700,
+        currentA: +((11700 * 1000) / pcsA2.voltageV).toFixed(1),
+        acBreakerClosed: true,
+        activeAlarmCode: null,
+        activeAlarmTextZh: null,
+        activeAlarmTextEn: null,
+      }
+
+      const a2 = telemetryById['BESS-A2']
+      const a2PowerKw = replay.dcContactorClosed ? 5850 : 0
+      telemetryById['BESS-A2'] = {
+        ...a2,
+        powerKw: a2PowerKw,
+        currentA: a2PowerKw > 0 ? +((a2PowerKw * 1000) / a2.voltageV).toFixed(1) : 0,
+        dcContactorClosed: replay.dcContactorClosed,
+        acBreakerClosed: true,
+        fireAgentReleased: replay.fk5112Released,
+      }
+
+      const pcsA1 = telemetryById['PCS-TX-A1']
+      const pcsA1PowerKw = replay.dcContactorClosed ? 11700 : 5850
+      telemetryById['PCS-TX-A1'] = {
+        ...pcsA1,
+        severity: replay.dcContactorClosed ? 'warning' : 'alarm',
+        powerKw: pcsA1PowerKw,
+        currentA: +((pcsA1PowerKw * 1000) / pcsA1.voltageV).toFixed(1),
+        acBreakerClosed: true,
+      }
+    } else {
+      telemetryById['BESS-A2'] = {
+        ...telemetryById['BESS-A2'],
+        fireAgentReleased: replay.fk5112Released,
+      }
+    }
+
+    telemetryById['FIRE-PUMP'] = {
+      ...telemetryById['FIRE-PUMP'],
+      severity: replay.fk5112Released ? 'alarm' : 'normal',
+      fireAgentReleased: replay.fk5112Released,
+      activeAlarmCode: replay.fk5112Released ? telemetryById['FIRE-PUMP'].activeAlarmCode : null,
+    }
+  } else if (replay.scenario === 'INSULATION_LOW') {
+    const b2 = telemetryById['BESS-B2']
+    const pcsB1 = telemetryById['PCS-TX-B1']
+    if (replay.stepIndex === 0) {
+      telemetryById['BESS-B2'] = {
+        ...b2,
+        powerKw: 5850,
+        currentA: +((5850 * 1000) / b2.voltageV).toFixed(1),
+        dcContactorClosed: true,
+      }
+      telemetryById['PCS-TX-B1'] = {
+        ...pcsB1,
+        powerKw: 11700,
+        currentA: +((11700 * 1000) / pcsB1.voltageV).toFixed(1),
+      }
+    } else if (replay.stepIndex === 1) {
+      telemetryById['BESS-B2'] = {
+        ...b2,
+        powerKw: 0,
+        currentA: 0,
+        dcContactorClosed: true,
+      }
+      telemetryById['PCS-TX-B1'] = {
+        ...pcsB1,
+        powerKw: 5850,
+        currentA: +((5850 * 1000) / pcsB1.voltageV).toFixed(1),
+      }
+    }
+  } else if (replay.scenario === 'THERMAL_GRADIENT' && replay.stationActivePowerMw >= 46.5) {
+    const a3 = telemetryById['BESS-A3']
+    const pcsA2 = telemetryById['PCS-TX-A2']
+    telemetryById['BESS-A3'] = {
+      ...a3,
+      powerKw: 5850,
+      currentA: +((5850 * 1000) / a3.voltageV).toFixed(1),
+    }
+    telemetryById['PCS-TX-A2'] = {
+      ...pcsA2,
+      powerKw: 11700,
+      currentA: +((11700 * 1000) / pcsA2.voltageV).toFixed(1),
+    }
+  }
+
+  const gisBreakers: GisBreakerStatus = {
+    qf01Closed: replay.qf01Closed,
+    qf01StateLabel: replay.qf01Closed ? 'CLOSED · IN SERVICE' : 'OPEN · 86-LOCKOUT',
+    qf02Closed: replay.qf02Closed,
+    qf02StateLabel: replay.qf02Closed ? 'CLOSED · IN SERVICE' : 'OPEN · TRIP',
+    gooseHealthy: true,
+    northFeederMw: replay.northFeederMw,
+    southFeederMw: replay.southFeederMw,
+  }
+
+  const fireSystem: FireStationStatus = {
+    fk5112Released: replay.fk5112Released,
+    fk5112Label: replay.fk5112Released
+      ? 'DISCHARGED → BESS-A2'
+      : 'ARMED · 4.2 MPa STANDBY',
+    waterMistActive: replay.fk5112Released,
+    waterMistLabel: replay.fk5112Released ? 'SPRAYING · 12.2 MPa' : 'STANDBY · 12.0 MPa',
+    manifoldPressureMPa: replay.fk5112Released ? 12.2 : 4.2,
+  }
+
+  return {
+    ...baseSnapshot,
+    totalActivePowerMw: replay.stationActivePowerMw,
+    telemetryById,
     gisBreakers,
     fireSystem,
   }

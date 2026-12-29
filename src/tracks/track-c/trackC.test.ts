@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { computeStationSnapshot } from '../../domain/telemetryEngine'
 import {
+  AGENT_ENGINEERING_PROMPT,
   evaluateReelTimeline,
   formatReelTimecode,
   MCP_TRACE_STEPS,
@@ -102,5 +103,14 @@ describe('Track C 30-second viral reel timeline state machine', () => {
     expect(shouldAutoplayReel('?track=c')).toBe(false)
     expect(formatReelTimecode(9)).toBe('00:09 / 00:30')
     expect(formatReelTimecode(21.4)).toBe('00:21 / 00:30')
+  })
+
+  it('aligns Track C prompt and MCP trace steps to 8 × 12.50MWh = 100.00MWh (50.00MWh per fire zone)', () => {
+    const serialized = JSON.stringify({ AGENT_ENGINEERING_PROMPT, MCP_TRACE_STEPS })
+    expect(serialized).not.toContain('5.015')
+    expect(serialized).not.toContain('40.12')
+    expect(serialized).not.toMatch(/\b5MWh\b/)
+    expect(AGENT_ENGINEERING_PROMPT).toContain('12.50MWh')
+    expect(serialized).toContain('50.00MWh North + 50.00MWh South')
   })
 })

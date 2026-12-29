@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { parsePascalScene } from './domain/pascalSceneParser'
 import { DEFAULT_STUDIO_MEDIA } from './domain/stationData'
 import type {
@@ -6,9 +6,22 @@ import type {
   PortfolioTrackId,
   StudioMediaAsset,
 } from './domain/types'
-import { TrackAEngineeringView } from './tracks/track-a/TrackAEngineeringView'
-import { TrackBShowroomView } from './tracks/track-b/TrackBShowroomView'
-import { TrackCViralPipelineView } from './tracks/track-c/TrackCViralPipelineView'
+
+const TrackAEngineeringView = lazy(() =>
+  import('./tracks/track-a/TrackAEngineeringView').then((m) => ({
+    default: m.TrackAEngineeringView,
+  }))
+)
+const TrackBShowroomView = lazy(() =>
+  import('./tracks/track-b/TrackBShowroomView').then((m) => ({
+    default: m.TrackBShowroomView,
+  }))
+)
+const TrackCViralPipelineView = lazy(() =>
+  import('./tracks/track-c/TrackCViralPipelineView').then((m) => ({
+    default: m.TrackCViralPipelineView,
+  }))
+)
 
 interface StudioManifestPayload {
   pascalViewerUrl?: string | null
@@ -203,23 +216,31 @@ export function App() {
       )}
 
       <main className="relative flex-1 min-h-0 w-full overflow-hidden">
-        {track === 'a' && <TrackAEngineeringView sceneData={sceneData} />}
-        {track === 'b' && (
-          <TrackBShowroomView
-            sceneData={sceneData}
-            studioMedia={studioMedia}
-            pascalViewerUrl={pascalViewerUrl}
-            externalLang={lang}
-            onLangChange={setLang}
-          />
-        )}
-        {track === 'c' && (
-          <TrackCViralPipelineView
-            sceneData={sceneData}
-            studioMedia={studioMedia}
-            mcpToolCount={mcpToolCount}
-          />
-        )}
+        <Suspense
+          fallback={
+            <div className="flex h-full w-full items-center justify-center bg-slate-950 text-slate-400 font-mono text-xs">
+              Loading 3D Track View...
+            </div>
+          }
+        >
+          {track === 'a' && <TrackAEngineeringView sceneData={sceneData} />}
+          {track === 'b' && (
+            <TrackBShowroomView
+              sceneData={sceneData}
+              studioMedia={studioMedia}
+              pascalViewerUrl={pascalViewerUrl}
+              externalLang={lang}
+              onLangChange={setLang}
+            />
+          )}
+          {track === 'c' && (
+            <TrackCViralPipelineView
+              sceneData={sceneData}
+              studioMedia={studioMedia}
+              mcpToolCount={mcpToolCount}
+            />
+          )}
+        </Suspense>
       </main>
     </div>
   )

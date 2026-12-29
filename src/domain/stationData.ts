@@ -262,8 +262,8 @@ export const CAMERA_WAYPOINTS: Record<
     target: [1.2, 1.6, -9.2],
   },
   cabinCloseup: {
-    labelZh: '5MWh 液冷舱与泄爆顶盖特写',
-    labelEn: '5MWh Liquid-Cooled Cabin Closeup',
+    labelZh: '12.50MWh 双舱液冷单元与泄爆顶盖特写',
+    labelEn: '12.50MWh Twin Liquid-Cooled Cabin Closeup',
     position: [11.2, 4.8, -17.5],
     target: [5.6, 1.6, -12.5],
   },
@@ -296,7 +296,7 @@ export const DEFAULT_STUDIO_MEDIA: StudioMediaAsset[] = [
     subtitleZh: 'IP55 防沙尘液冷机组满载调峰渲染实景',
     subtitleEn: 'IP55 sand-proof liquid-cooling skid under golden-hour peak shaving',
     prompt:
-      'Photorealistic aerial architectural photograph of a utility-scale 100MWh containerized battery energy storage substation in an arid golden-hour desert, corrugated white steel BESS enclosures, 35kV transformers, crisp gravel fire lanes, 8k industrial photography.',
+      'Photorealistic aerial architectural photograph of a utility-scale 100MWh containerized battery energy storage substation in an arid golden-hour desert, corrugated white steel BESS enclosures, 35kV transformers, crisp gravel fire lanes, 2720x1530 QHD+ industrial photography.',
     imageUrl: './studio/desert-golden-hour.png',
     sourceBadge: 'Pascal AI Studio · 2720×1530 Render',
   },

@@ -23,7 +23,7 @@ export interface McpTraceStep {
 }
 
 export const AGENT_ENGINEERING_PROMPT =
-  'Build a 50MW / 100MWh grid-scale liquid-cooled LFP BESS substation compliant with GB 51048 and NFPA 855: two 50MWh fire compartments (9.16m break), 8x 5.015MWh cabins, 4x 12.5MW PCS + 35kV step-up skids, 35kV GIS control building, FK-5-1-12 fire pump house, and 4.5m perimeter ring fire lane.'
+  'Build a 50MW / 100MWh grid-scale liquid-cooled LFP BESS substation compliant with GB 51048 and NFPA 855: two 50.00MWh fire compartments (9.16m break), 8x 12.50MWh twin liquid-cooled blocks, 4x 12.5MW PCS + 35kV step-up skids, 35kV GIS control building, FK-5-1-12 fire pump house, and 4.5m perimeter ring fire lane.'
 
 export const MCP_TRACE_STEPS: readonly McpTraceStep[] = [
   {
@@ -52,7 +52,7 @@ export const MCP_TRACE_STEPS: readonly McpTraceStep[] = [
     cumulativeCalls: 9,
     toolName: 'validate_design x3',
     durationMs: 67,
-    argsSummary: '5MWh Cabin · 12.5MW PCS Skid · 7.5m CCTV Mast',
+    argsSummary: '12.50MWh Twin Block · 12.5MW PCS Skid · 7.5m CCTV Mast',
     resultSummary: 'valid: true · triangle budget <= 2,400 tris/asset',
     status: 'ok',
   },
@@ -92,8 +92,8 @@ export const MCP_TRACE_STEPS: readonly McpTraceStep[] = [
     cumulativeCalls: 26,
     toolName: 'place_design x8 (BESS-A1..B4)',
     durationMs: 733,
-    argsSummary: '8x 5.015MWh LFP cabins · 4.04m end / 9.16m zone break',
-    resultSummary: '40.12MWh North + 40.12MWh South array seated',
+    argsSummary: '8x 12.50MWh twin LFP blocks · 4.04m end / 9.16m zone break',
+    resultSummary: '50.00MWh North + 50.00MWh South array seated',
     status: 'ok',
   },
   {

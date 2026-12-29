@@ -82,6 +82,11 @@ function ClimateIcon({ climate, className = 'h-4 w-4' }: { climate: ClimatePrese
   return <Waves className={className} />
 }
 
+const SPLIT_COMPARE_AERIAL_POSE = {
+  position: [56, 40, 52] as [number, number, number],
+  target: [2, 1.0, 0] as [number, number, number],
+}
+
 export function TrackBShowroomView({
   sceneData,
   studioMedia,
@@ -314,7 +319,8 @@ export function TrackBShowroomView({
           showComplianceRulers={showClearances}
           showPowerFlow={false}
           cameraWaypoint={waypoint}
-          autoOrbit={autoOrbit && !tourActive}
+          cameraOverride={compareMode ? SPLIT_COMPARE_AERIAL_POSE : null}
+          autoOrbit={autoOrbit && !tourActive && !compareMode}
         />
       </div>
 

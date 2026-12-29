@@ -83,8 +83,8 @@ function createMcpClient() {
 
 const bessCabinDesign = {
   version: 1,
-  name: '5MWh Liquid-Cooled LFP Battery Cabin',
-  description: '20ft high-cube 5.015MWh LFP battery energy storage cabin with liquid cooling chiller, 6 rack doors, explosion relief panels, and status beacon.',
+  name: '12.50MWh Twin Liquid-Cooled LFP Battery Block',
+  description: 'Twin-container 12.50MWh LFP battery energy storage block with dual 60kW liquid cooling chillers, 12 rack doors, explosion relief panels, and status beacon.',
   classification: {
     category: 'storage',
     functionTags: ['cabinet'],
@@ -503,7 +503,7 @@ async function main() {
           design: 'Corrugated steel containers in light slate with cyan HV stripes and concrete utility control rooms',
           treatment: { cladding: ['metal', 'stone'], bands: ['base', 'cornice'], elements: ['entrance'], rhythm: 'regular' },
         },
-        pieces: { kind: 'open', design: 'Eight 5MWh battery cabins, four 12.5MW PCS step-up transformer skids, and four floodlight masts' },
+        pieces: { kind: 'open', design: 'Eight 12.50MWh twin battery blocks, four 12.5MW PCS step-up transformer skids, and four floodlight masts' },
         openings: { kind: 'open', design: 'Double steel equipment doors and blast-resistant SCADA observation windows overlooking the yard' },
         style: { kind: 'open', design: 'Utilitarian modern grid-scale renewable energy infrastructure compliant with NFPA 855 and GB 51048' },
         materials: { kind: 'open', design: 'Powder-coated steel, cast concrete plinths, galvanized security fencing, and porcelain HV bushings' },
@@ -517,7 +517,7 @@ async function main() {
         walls: ['High-voltage 35kV hazard stripes and fire zone numbering plaques'],
         floor: ['4.5m perimeter asphalt fire lane and dielectric crushed gravel yard pads'],
         plants: { none: 'Vegetation-free gravel firebreak required by NFPA 855 around battery enclosures' },
-        objects: ['Eight 5.015MWh liquid-cooled LFP cabins', 'Four 12.5MW Dual-PCS and 35kV step-up transformer skids'],
+        objects: ['Eight 12.50MWh twin liquid-cooled LFP blocks', 'Four 12.5MW Dual-PCS and 35kV step-up transformer skids'],
         smallFurniture: ['SCADA engineering operator console and protection relay panels inside GIS building'],
       },
       rooms: [
@@ -660,14 +660,14 @@ async function main() {
     }
 
     const cabinPlacements = [
-      { code: 'BESS-A1', name: 'BESS-A1 (Zone A · Cluster 1-12 · 5.015MWh)', zone: 'Fire Zone A (North 50MWh)', pos: [-4.5, 0, -12.5], rot: 0 },
-      { code: 'BESS-A2', name: 'BESS-A2 (Zone A · Cluster 13-24 · 5.015MWh)', zone: 'Fire Zone A (North 50MWh)', pos: [5.6, 0, -12.5], rot: 0 },
-      { code: 'BESS-A3', name: 'BESS-A3 (Zone A · Cluster 25-36 · 5.015MWh)', zone: 'Fire Zone A (North 50MWh)', pos: [-4.5, 0, -5.8], rot: 0 },
-      { code: 'BESS-A4', name: 'BESS-A4 (Zone A · Cluster 37-48 · 5.015MWh)', zone: 'Fire Zone A (North 50MWh)', pos: [5.6, 0, -5.8], rot: 0 },
-      { code: 'BESS-B1', name: 'BESS-B1 (Zone B · Cluster 49-60 · 5.015MWh)', zone: 'Fire Zone B (South 50MWh)', pos: [-4.5, 0, 5.8], rot: 0 },
-      { code: 'BESS-B2', name: 'BESS-B2 (Zone B · Cluster 61-72 · 5.015MWh)', zone: 'Fire Zone B (South 50MWh)', pos: [5.6, 0, 5.8], rot: 0 },
-      { code: 'BESS-B3', name: 'BESS-B3 (Zone B · Cluster 73-84 · 5.015MWh)', zone: 'Fire Zone B (South 50MWh)', pos: [-4.5, 0, 12.5], rot: 0 },
-      { code: 'BESS-B4', name: 'BESS-B4 (Zone B · Cluster 85-96 · 5.015MWh)', zone: 'Fire Zone B (South 50MWh)', pos: [5.6, 0, 12.5], rot: 0 },
+      { code: 'BESS-A1', name: 'BESS-A1 (Zone A · Cluster 1-24 · 12.50MWh)', zone: 'Fire Zone A (North 50MWh)', pos: [-4.5, 0, -12.5], rot: 0 },
+      { code: 'BESS-A2', name: 'BESS-A2 (Zone A · Cluster 25-48 · 12.50MWh)', zone: 'Fire Zone A (North 50MWh)', pos: [5.6, 0, -12.5], rot: 0 },
+      { code: 'BESS-A3', name: 'BESS-A3 (Zone A · Cluster 49-72 · 12.50MWh)', zone: 'Fire Zone A (North 50MWh)', pos: [-4.5, 0, -5.8], rot: 0 },
+      { code: 'BESS-A4', name: 'BESS-A4 (Zone A · Cluster 73-96 · 12.50MWh)', zone: 'Fire Zone A (North 50MWh)', pos: [5.6, 0, -5.8], rot: 0 },
+      { code: 'BESS-B1', name: 'BESS-B1 (Zone B · Cluster 97-120 · 12.50MWh)', zone: 'Fire Zone B (South 50MWh)', pos: [-4.5, 0, 5.8], rot: 0 },
+      { code: 'BESS-B2', name: 'BESS-B2 (Zone B · Cluster 121-144 · 12.50MWh)', zone: 'Fire Zone B (South 50MWh)', pos: [5.6, 0, 5.8], rot: 0 },
+      { code: 'BESS-B3', name: 'BESS-B3 (Zone B · Cluster 145-168 · 12.50MWh)', zone: 'Fire Zone B (South 50MWh)', pos: [-4.5, 0, 12.5], rot: 0 },
+      { code: 'BESS-B4', name: 'BESS-B4 (Zone B · Cluster 169-192 · 12.50MWh)', zone: 'Fire Zone B (South 50MWh)', pos: [5.6, 0, 12.5], rot: 0 },
     ]
 
     const placedEquipment = []

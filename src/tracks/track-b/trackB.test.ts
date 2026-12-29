@@ -236,4 +236,32 @@ describe('Track B Turnkey Presales 3D Showroom Model', () => {
     expect(new URL(zhRfq.whatsappHref).searchParams.get('text')).toContain('海辰储能')
     expect(zhRfq.filename).toMatch(/^pascal-custom-3d-showroom-rfq-.*-zh\.md$/)
   })
+
+  it('eliminates stale 5MWh cabin waypoint labels, 8k prompt strings, and unrouted demo mailto domains', () => {
+    expect(CAMERA_WAYPOINTS.cabinCloseup.labelEn).toContain('12.50MWh')
+    expect(CAMERA_WAYPOINTS.cabinCloseup.labelZh).toContain('12.50MWh')
+    expect(CAMERA_WAYPOINTS.cabinCloseup.labelEn).not.toContain('5MWh')
+    expect(JSON.stringify(DEFAULT_STUDIO_MEDIA)).not.toMatch(/\b8k\b/i)
+
+    const enFactSheet = buildBidTechnicalFactSheet({
+      lang: 'en',
+      climate: 'desert',
+      generatedAtIso: '2026-12-29T12:00:00.000Z',
+    })
+    expect(enFactSheet.content).not.toMatch(/\b5MWh\b/)
+
+    const rfq = buildCustomShowroomRfq(
+      {
+        companyName: 'GridPeak Energy',
+        contactEmailOrWechat: 'sales@gridpeak.example',
+        projectScale: '50MW / 100MWh',
+        targetRegionShow: 'Europe · Intersolar Munich',
+        deliverySpeed: '48h-rush',
+        includeBrandSkin: true,
+        notes: '',
+      },
+      'en'
+    )
+    expect(rfq.mailtoHref.startsWith('mailto:?subject=')).toBe(true)
+  })
 })

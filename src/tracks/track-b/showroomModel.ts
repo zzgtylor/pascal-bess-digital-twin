@@ -888,7 +888,7 @@ export const DEFAULT_CUSTOM_RFQ_INPUT: CustomRfqInput = {
   notes: '',
 }
 
-const PRESALES_RFQ_RECIPIENT = 'presales@pascal-bess.io'
+const PRESALES_RFQ_RECIPIENT = ''
 const WHATSAPP_SHARE_BASE = ['https:', '', 'wa.me', ''].join('/')
 
 export function buildCustomShowroomRfq(

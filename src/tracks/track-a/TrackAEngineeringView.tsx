@@ -43,6 +43,7 @@ import {
   formatHoldoutMmSs,
   getClearanceAuditRows,
   HOLDOUT_REQUIRED_SEC,
+  projectSnapshotForReplay,
   SCENARIO_ORDER,
   SCENARIO_PRESETS,
   SLD_FEEDER_TOPOLOGY,
@@ -160,10 +161,15 @@ export function TrackAEngineeringView({ sceneData }: { sceneData: ParsedPascalSc
     [state.scenario, state.replayStepIndex]
   )
 
+  const viewSnapshot = useMemo(
+    () => projectSnapshotForReplay(snapshot, activeReplaySnapshot),
+    [snapshot, activeReplaySnapshot]
+  )
+
   const inspectedId: EquipmentId =
-    state.selectedId ?? snapshot.affectedEquipmentId ?? 'GIS-35KV'
+    state.selectedId ?? viewSnapshot.affectedEquipmentId ?? 'GIS-35KV'
   const inspectedSpec = EQUIPMENT_SPECS[inspectedId]
-  const inspectedTel = snapshot.telemetryById[inspectedId]
+  const inspectedTel = viewSnapshot.telemetryById[inspectedId]
   const activePreset = SCENARIO_PRESETS[state.scenario]
   const holdoutPct = Math.min(
     100,
@@ -241,7 +247,7 @@ export function TrackAEngineeringView({ sceneData }: { sceneData: ParsedPascalSc
                 <span>Total Power</span>
               </div>
               <div className="font-mono text-xs font-bold text-cyan-200">
-                {snapshot.totalActivePowerMw.toFixed(2)} <span className="text-[10px] font-normal">MW</span>
+                {viewSnapshot.totalActivePowerMw.toFixed(2)} <span className="text-[10px] font-normal">MW</span>
               </div>
             </div>
 
@@ -347,7 +353,7 @@ export function TrackAEngineeringView({ sceneData }: { sceneData: ParsedPascalSc
           <div className="flex-1 min-h-0 overflow-y-auto p-2.5 space-y-2.5">
             <div className="grid grid-cols-2 gap-1.5">
               {(['GIS-35KV', 'FIRE-PUMP'] as const).map((id) => {
-                const tel = snapshot.telemetryById[id]
+                const tel = viewSnapshot.telemetryById[id]
                 const selected = inspectedId === id
                 const isGis = id === 'GIS-35KV'
                 return (
@@ -377,10 +383,10 @@ export function TrackAEngineeringView({ sceneData }: { sceneData: ParsedPascalSc
                           <span className="text-slate-400">QF01 (Zone A)</span>
                           <span
                             className={
-                              snapshot.gisBreakers.qf01Closed ? 'text-emerald-300' : 'text-red-300 font-bold'
+                              viewSnapshot.gisBreakers.qf01Closed ? 'text-emerald-300' : 'text-red-300 font-bold'
                             }
                           >
-                            {snapshot.gisBreakers.qf01Closed ? 'CLOSED' : 'TRIP 86L'}
+                            {viewSnapshot.gisBreakers.qf01Closed ? 'CLOSED' : 'TRIP 86L'}
                           </span>
                         </div>
                         <div className="flex items-center justify-between">
@@ -394,22 +400,22 @@ export function TrackAEngineeringView({ sceneData }: { sceneData: ParsedPascalSc
                           <span className="text-slate-400">FK-5-1-12</span>
                           <span
                             className={
-                              snapshot.fireSystem.fk5112Released
+                              viewSnapshot.fireSystem.fk5112Released
                                 ? 'text-rose-300 font-bold'
                                 : 'text-emerald-300'
                             }
                           >
-                            {snapshot.fireSystem.fk5112Released ? 'RELEASED' : 'STANDBY'}
+                            {viewSnapshot.fireSystem.fk5112Released ? 'RELEASED' : 'STANDBY'}
                           </span>
                         </div>
                         <div className="flex items-center justify-between">
                           <span className="text-slate-400">Water Mist</span>
                           <span
                             className={
-                              snapshot.fireSystem.waterMistActive ? 'text-cyan-300 font-bold' : 'text-slate-300'
+                              viewSnapshot.fireSystem.waterMistActive ? 'text-cyan-300 font-bold' : 'text-slate-300'
                             }
                           >
-                            {snapshot.fireSystem.waterMistActive ? '12MPa ON' : 'READY'}
+                            {viewSnapshot.fireSystem.waterMistActive ? '12MPa ON' : 'READY'}
                           </span>
                         </div>
                       </div>
@@ -422,12 +428,12 @@ export function TrackAEngineeringView({ sceneData }: { sceneData: ParsedPascalSc
             {SLD_FEEDER_TOPOLOGY.map((feeder) => {
               const feederClosed =
                 feeder.feederId === 'QF01'
-                  ? snapshot.gisBreakers.qf01Closed
-                  : snapshot.gisBreakers.qf02Closed
+                  ? viewSnapshot.gisBreakers.qf01Closed
+                  : viewSnapshot.gisBreakers.qf02Closed
               const feederMw =
                 feeder.feederId === 'QF01'
-                  ? snapshot.gisBreakers.northFeederMw
-                  : snapshot.gisBreakers.southFeederMw
+                  ? viewSnapshot.gisBreakers.northFeederMw
+                  : viewSnapshot.gisBreakers.southFeederMw
               return (
                 <div
                   key={feeder.feederId}
@@ -447,7 +453,7 @@ export function TrackAEngineeringView({ sceneData }: { sceneData: ParsedPascalSc
                   </div>
 
                   {feeder.branches.map((branch) => {
-                    const pcsTel = snapshot.telemetryById[branch.pcsId]
+                    const pcsTel = viewSnapshot.telemetryById[branch.pcsId]
                     const pcsSel = inspectedId === branch.pcsId
                     return (
                       <div
@@ -484,7 +490,7 @@ export function TrackAEngineeringView({ sceneData }: { sceneData: ParsedPascalSc
 
                         <div className="grid grid-cols-2 gap-1.5 pl-2 border-l-2 border-slate-800">
                           {branch.cabinIds.map((cabinId) => {
-                            const cTel = snapshot.telemetryById[cabinId]
+                            const cTel = viewSnapshot.telemetryById[cabinId]
                             const cSel = inspectedId === cabinId
                             return (
                               <button
@@ -805,7 +811,7 @@ export function TrackAEngineeringView({ sceneData }: { sceneData: ParsedPascalSc
           <div className="flex-1 min-h-[300px] relative">
             <SceneCanvas3D
               sceneData={sceneData}
-              telemetryById={snapshot.telemetryById}
+              telemetryById={viewSnapshot.telemetryById}
               selectedId={state.selectedId}
               onSelect={(id) => dispatch({ type: 'SELECT_EQUIPMENT', id })}
               renderStyle="engineering"
