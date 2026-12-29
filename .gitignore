@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.tmp-frames-b/
+.tmp-frames-c/
+mcp-tools-dump.json
+mcp-resources.json
+agent-guide.md
+design-schema.txt

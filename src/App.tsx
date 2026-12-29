@@ -1,0 +1,202 @@
+import { useEffect, useState } from 'react'
+import { parsePascalScene } from './domain/pascalSceneParser'
+import { DEFAULT_STUDIO_MEDIA } from './domain/stationData'
+import type {
+  ParsedPascalScene,
+  PortfolioTrackId,
+  StudioMediaAsset,
+} from './domain/types'
+import { TrackAEngineeringView } from './tracks/track-a/TrackAEngineeringView'
+import { TrackBShowroomView } from './tracks/track-b/TrackBShowroomView'
+import { TrackCViralPipelineView } from './tracks/track-c/TrackCViralPipelineView'
+
+interface StudioManifestPayload {
+  pascalViewerUrl?: string | null
+  pascalEditorUrl?: string | null
+  assets?: StudioMediaAsset[]
+}
+
+function readInitialTrack(): PortfolioTrackId {
+  const params = new URLSearchParams(window.location.search)
+  const raw = (params.get('track') ?? params.get('mode') ?? 'a').toLowerCase()
+  if (raw === 'b' || raw === 'showroom') return 'b'
+  if (raw === 'c' || raw === 'viral') return 'c'
+  return 'a'
+}
+
+function readKioskFlag(): boolean {
+  const params = new URLSearchParams(window.location.search)
+  return params.get('kiosk') === '1'
+}
+
+export function App() {
+  const [track, setTrack] = useState<PortfolioTrackId>(readInitialTrack)
+  const [kiosk, setKiosk] = useState<boolean>(readKioskFlag)
+  const [sceneData, setSceneData] = useState<ParsedPascalScene | null>(null)
+  const [studioMedia, setStudioMedia] = useState<StudioMediaAsset[]>(DEFAULT_STUDIO_MEDIA)
+  const [pascalViewerUrl, setPascalViewerUrl] = useState<string | null>(null)
+  const [mcpToolCount, setMcpToolCount] = useState<number>(39)
+  const [loadError, setLoadError] = useState<string | null>(null)
+
+  useEffect(() => {
+    let cancelled = false
+    async function bootstrap() {
+      try {
+        const sceneRes = await fetch('/data/bess-station-build.json')
+        if (!sceneRes.ok) {
+          throw new Error(`Failed to load Pascal scene JSON (${sceneRes.status})`)
+        }
+        const rawScene: unknown = await sceneRes.json()
+        if (cancelled) return
+        setSceneData(parsePascalScene(rawScene))
+
+        const manifestRes = await fetch('/data/bess-mcp-manifest.json').catch(() => null)
+        if (manifestRes && manifestRes.ok) {
+          const m = (await manifestRes.json()) as { toolCallCount?: number }
+          if (!cancelled && typeof m.toolCallCount === 'number') {
+            setMcpToolCount(m.toolCallCount)
+          }
+        }
+
+        const studioRes = await fetch('/data/studio-manifest.json').catch(() => null)
+        if (studioRes && studioRes.ok) {
+          const sm = (await studioRes.json()) as StudioManifestPayload
+          if (!cancelled) {
+            if (Array.isArray(sm.assets) && sm.assets.length > 0) {
+              setStudioMedia(sm.assets)
+            }
+            if (sm.pascalViewerUrl) {
+              setPascalViewerUrl(sm.pascalViewerUrl)
+            }
+          }
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setLoadError(err instanceof Error ? err.message : String(err))
+        }
+      }
+    }
+    void bootstrap()
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  function switchTrack(next: PortfolioTrackId) {
+    setTrack(next)
+    const url = new URL(window.location.href)
+    url.searchParams.set('track', next)
+    window.history.replaceState(null, '', url.toString())
+  }
+
+  if (loadError) {
+    return (
+      <div className="flex h-screen w-screen items-center justify-center bg-slate-950 text-red-300 font-mono text-sm p-6">
+        Scene load failure: {loadError}
+      </div>
+    )
+  }
+
+  if (!sceneData) {
+    return (
+      <div className="flex h-screen w-screen items-center justify-center bg-slate-950 text-slate-300 font-mono text-sm">
+        Loading 50MW / 100MWh Pascal MCP Scene Graph (51 nodes)...
+      </div>
+    )
+  }
+
+  return (
+    <div className="flex flex-col h-screen w-screen bg-slate-950 text-slate-100 overflow-hidden">
+      {!kiosk && (
+        <header className="h-11 shrink-0 border-b border-slate-800/90 bg-slate-950/95 px-3 flex items-center justify-between gap-2 z-50">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+            <span className="font-semibold text-xs tracking-wide text-slate-100 truncate">
+              50MW / 100MWh BESS Digital Twin Portfolio
+            </span>
+            <span className="hidden xl:inline-flex items-center px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-cyan-300">
+              Pascal MCP 1.1.6 · {mcpToolCount} Calls · {sceneData.nodeCount} Nodes · 0 Issues
+            </span>
+          </div>
+
+          <nav className="flex items-center gap-1 bg-slate-900/90 p-0.5 rounded-lg border border-slate-800">
+            <button
+              type="button"
+              data-testid="switch-track-a"
+              onClick={() => switchTrack('a')}
+              className={`px-2.5 py-1 rounded-md text-xs font-medium transition cursor-pointer ${
+                track === 'a'
+                  ? 'bg-cyan-500/20 text-cyan-200 border border-cyan-400/50 shadow-sm'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              A · 敲门拿 Offer (工程 SOP 看板)
+            </button>
+            <button
+              type="button"
+              data-testid="switch-track-b"
+              onClick={() => switchTrack('b')}
+              className={`px-2.5 py-1 rounded-md text-xs font-medium transition cursor-pointer ${
+                track === 'b'
+                  ? 'bg-amber-500/20 text-amber-200 border border-amber-400/50 shadow-sm'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              B · 卖定制服务 (双语售前 3D 展厅)
+            </button>
+            <button
+              type="button"
+              data-testid="switch-track-c"
+              onClick={() => switchTrack('c')}
+              className={`px-2.5 py-1 rounded-md text-xs font-medium transition cursor-pointer ${
+                track === 'c'
+                  ? 'bg-fuchsia-500/20 text-fuchsia-200 border border-fuchsia-400/50 shadow-sm'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              C · 找合作破圈 (MCP → Studio → 孪生)
+            </button>
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setKiosk(true)}
+              className="px-2 py-1 rounded border border-slate-800 bg-slate-900 text-[11px] text-slate-300 hover:border-slate-600 cursor-pointer"
+            >
+              纯净全屏
+            </button>
+          </div>
+        </header>
+      )}
+
+      {kiosk && (
+        <button
+          type="button"
+          onClick={() => setKiosk(false)}
+          className="fixed top-2.5 right-2.5 z-50 px-2 py-1 rounded bg-slate-950/75 border border-slate-700/70 text-[11px] text-slate-300 hover:text-white backdrop-blur cursor-pointer"
+        >
+          显示作品集切换栏
+        </button>
+      )}
+
+      <main className="relative flex-1 min-h-0 w-full overflow-hidden">
+        {track === 'a' && <TrackAEngineeringView sceneData={sceneData} />}
+        {track === 'b' && (
+          <TrackBShowroomView
+            sceneData={sceneData}
+            studioMedia={studioMedia}
+            pascalViewerUrl={pascalViewerUrl}
+          />
+        )}
+        {track === 'c' && (
+          <TrackCViralPipelineView
+            sceneData={sceneData}
+            studioMedia={studioMedia}
+            mcpToolCount={mcpToolCount}
+          />
+        )}
+      </main>
+    </div>
+  )
+}
