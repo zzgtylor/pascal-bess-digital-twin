@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react'
 import type { ClimatePresetId, StudioMediaAsset } from '../../domain/types'
 import { CLIMATE_SCENARIOS, SHOWROOM_COPY, type ShowroomLang } from './showroomModel'
 
-interface StudioMediaArtworkProps {
+export interface StudioMediaArtworkProps {
   asset: StudioMediaAsset
   lang: ShowroomLang
   className?: string
+  imagePositionClass?: string
   preferVideo?: boolean
   showHudOverlay?: boolean
   showVideoControls?: boolean
@@ -334,6 +335,7 @@ export function StudioMediaArtwork({
   asset,
   lang,
   className = '',
+  imagePositionClass = 'object-center',
   preferVideo = false,
   showHudOverlay = true,
   showVideoControls = false,
@@ -362,7 +364,7 @@ export function StudioMediaArtwork({
           alt={lang === 'en' ? asset.titleEn : asset.titleZh}
           onLoad={() => setImgState('loaded')}
           onError={() => setImgState('error')}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
+          className={`absolute inset-0 h-full w-full object-cover ${imagePositionClass} transition-opacity duration-500 ${
             imgState === 'loaded' ? 'opacity-100' : 'opacity-0'
           }`}
         />
@@ -378,7 +380,7 @@ export function StudioMediaArtwork({
           playsInline
           controls={showVideoControls}
           onError={() => setVideoFailed(true)}
-          className="absolute inset-0 h-full w-full object-cover"
+          className={`absolute inset-0 h-full w-full object-cover ${imagePositionClass}`}
         />
       )}
 

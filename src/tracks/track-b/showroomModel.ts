@@ -14,6 +14,38 @@ import type {
 
 export type ShowroomLang = 'zh' | 'en'
 
+export type RfqProjectScale =
+  | '20MW / 40MWh'
+  | '50MW / 100MWh'
+  | '100MW / 200MWh'
+  | 'Custom Microgrid'
+
+export type RfqTargetRegionShow =
+  | 'MENA · Middle East Energy'
+  | 'Europe · Intersolar Munich'
+  | 'North America · RE+'
+  | 'APAC · SNEC'
+
+export type RfqDeliverySpeed = '48h-rush' | '5d-standard'
+
+export interface CustomRfqInput {
+  companyName: string
+  contactEmailOrWechat: string
+  projectScale: RfqProjectScale
+  targetRegionShow: RfqTargetRegionShow
+  deliverySpeed: RfqDeliverySpeed
+  includeBrandSkin: boolean
+  notes: string
+}
+
+export interface CustomShowroomRfqResult {
+  subject: string
+  body: string
+  mailtoHref: string
+  whatsappHref: string
+  filename: string
+}
+
 export interface ClimateKpiPill {
   labelZh: string
   labelEn: string
@@ -125,6 +157,31 @@ export interface ShowroomCopyBundle {
   audienceTags: readonly [string, string, string]
   exportSpecButton: string
   exportSuccessToast: string
+  rfqCtaButton: string
+  rfqModalBadge: string
+  rfqModalTitle: string
+  rfqModalSubtitle: string
+  rfqCompanyLabel: string
+  rfqCompanyPlaceholder: string
+  rfqApplyBrandButton: string
+  brandPreviewBadgePrefix: string
+  rfqContactLabel: string
+  rfqContactPlaceholder: string
+  rfqScaleLabel: string
+  rfqRegionShowLabel: string
+  rfqDeliverySpeedLabel: string
+  rfqDelivery48hLabel: string
+  rfqDelivery5dLabel: string
+  rfqBrandSkinLabel: string
+  rfqNotesLabel: string
+  rfqNotesPlaceholder: string
+  rfqPreviewHeading: string
+  rfqCopyButton: string
+  rfqCopiedButton: string
+  rfqEmailButton: string
+  rfqWhatsappButton: string
+  rfqDownloadButton: string
+  rfqDownloadToast: string
   closeLabel: string
 }
 
@@ -234,15 +291,15 @@ export const WAYPOINT_PITCH_CARDS: Record<CameraWaypointId, WaypointPitchCard> =
     badgeEn: 'High-Density Battery Matrix',
     headlineZh: '单分区 ≤50MWh 合规模块阵列与端侧维护通道',
     headlineEn: '≤50MWh Code-Compliant Zone Array & Craneless Field Access',
-    summaryZh: '20尺标准海运尺寸整舱预制出厂，现场仅需吊装落位与交直流母排快插，单站调试并网周期缩短至 18 天。',
-    summaryEn: '20ft ISO high-cube factory pre-commissioned cabins ship fully integrated, slashing on-site civil & commissioning time to 18 days.',
-    primaryMetricLabelZh: '单舱额定容量',
-    primaryMetricLabelEn: 'Per-Cabin Energy',
-    primaryMetricValue: '5.015 MWh (314Ah)',
+    summaryZh: '20尺标准海运双舱组块整舱预制出厂（单分区 4 × 12.50MWh = 50.00MWh），现场仅需吊装落位与母排快插，单站并网调试周期缩短至 18 天。',
+    summaryEn: '20ft ISO factory pre-commissioned 12.50MWh Twin-Block units (4 × 12.50 MWh = 50.00 MWh per zone) ship integrated, slashing commissioning to 18 days.',
+    primaryMetricLabelZh: '单组块额定容量',
+    primaryMetricLabelEn: 'Twin-Block Energy',
+    primaryMetricValue: '12.50 MWh (0.5P 2h)',
     secondaryMetricLabelZh: '端向/侧向净距',
     secondaryMetricLabelEn: 'End / Side Spacing',
     secondaryMetricValue: '4.04m / 4.26m',
-    standardBadge: 'UL 9540A · 20ft ISO Container',
+    standardBadge: 'UL 9540A · 20ft ISO Twin-Block',
     spotlightEquipmentId: 'BESS-A1',
   },
   cabinCloseup: {
@@ -250,10 +307,10 @@ export const WAYPOINT_PITCH_CARDS: Record<CameraWaypointId, WaypointPitchCard> =
     stepNumber: '03 / 06',
     badgeZh: '精准均温液冷技术',
     badgeEn: 'Precision Liquid Thermal Control',
-    headlineZh: '5.015MWh 液冷舱：电芯温差 ΔT ≤ 2.5°C 延寿 20%',
-    headlineEn: '5.015MWh Cabin: Cell ΔT ≤ 2.5°C Extending Calendar Life by 20%',
-    summaryZh: '内置 60kW 变频乙二醇冷机与仿生微流道冷板，顶部标配 NFPA 68 定向泄爆板与舱级全氟己酮洁净气体喷头。',
-    summaryEn: '60kW inverter glycol chiller with micro-channel cold plates, roof-mounted NFPA 68 deflagration vents, and FK-5-1-12 clean-agent nozzles.',
+    headlineZh: '12.50MWh 液冷双舱组块：电芯温差 ΔT ≤ 2.5°C 延寿 20%',
+    headlineEn: '12.50MWh Twin-Block: Cell ΔT ≤ 2.5°C Extending Calendar Life by 20%',
+    summaryZh: '双 60kW 变频乙二醇冷机与仿生微流道冷板协同（2 × 6.25MWh），顶部标配 NFPA 68 定向泄爆板与舱级全氟己酮洁净气体喷头。',
+    summaryEn: 'Dual 60kW inverter glycol chillers with micro-channel cold plates (2 × 6.25 MWh), roof-mounted NFPA 68 deflagration vents, and FK-5-1-12 clean-agent nozzles.',
     primaryMetricLabelZh: '全局电芯温差',
     primaryMetricLabelEn: 'Cell Temp Spread',
     primaryMetricValue: 'ΔT ≤ 2.5°C',
@@ -335,8 +392,8 @@ export const COMMERCIAL_COMPARISON_ROWS: readonly CommercialComparisonRow[] = [
     dimensionEn: 'Total Project Cost',
     legacyUnityUeZh: '¥80,000 – ¥200,000 / 套（外包团队按人天计费 + 变更增项费）',
     legacyUnityUeEn: '$12,000 – $28,000 (¥80k–¥200k agency build + costly change orders)',
-    pascalTurnkeyZh: '仅传统外包 1/10 成本（含可交互 WebGL 展厅 + 多工况大片 + 视频）',
-    pascalTurnkeyEn: '1/10th Traditional Cost (includes interactive WebGL twin + 8K stills + video)',
+    pascalTurnkeyZh: '仅传统外包 1/10 成本（含可交互 WebGL 展厅 + 2720×1530 超写实大片 + 视频）',
+    pascalTurnkeyEn: '1/10th Traditional Cost (includes interactive WebGL twin + 2720×1530 QHD+ stills + video)',
   },
   {
     id: 'deployment-device',
@@ -389,8 +446,8 @@ export const DELIVERY_MILESTONES: readonly DeliveryMilestone[] = [
     windowLabelEn: 'Hour 24–36',
     titleZh: 'Pascal AI Studio 多气候大片渲染',
     titleEn: 'Multi-Climate Photoreal Studio Suite',
-    deliverableZh: '输出中东沙尘、欧洲雨夜、沿海盐雾 8K 投标渲染图与展台循环宣讲视频。',
-    deliverableEn: 'Render 8K MENA desert, Nordic rainy night, and coastal C5-M stills plus booth loop video.',
+    deliverableZh: '输出中东沙尘、欧洲雨夜、沿海盐雾 2720×1530 超写实投标渲染图与展台循环宣讲视频。',
+    deliverableEn: 'Render 2720×1530 QHD+ MENA desert, Nordic rainy night, and coastal C5-M stills plus booth loop video.',
   },
   {
     windowLabelZh: '36 – 48 小时',
@@ -411,7 +468,7 @@ export const SHOWROOM_COPY: Record<ShowroomLang, ShowroomCopyBundle> = {
     compareToggleOff: '实景对比: 实时 3D ↔ Studio 超写实',
     compareToggleOn: '退出分屏对比',
     compareLive3dLabel: '实时 WebGL 可交互 3D 数字孪生',
-    compareStudioLabel: 'Pascal AI Studio 8K 超写实渲染',
+    compareStudioLabel: 'Pascal AI Studio 2720×1530 超写实渲染',
     compareDragHint: '拖动中央滑块对比三维结构与摄影级光影',
     guidedTourStart: '自动导览巡礼',
     guidedTourPause: '暂停导览',
@@ -426,7 +483,7 @@ export const SHOWROOM_COPY: Record<ShowroomLang, ShowroomCopyBundle> = {
     studioDockTitle: 'Pascal AI Studio 多气候实景画廊',
     studioDockExpand: '全屏画廊 / 视频',
     studioVideoBadge: '含动态视频',
-    studioFallbackBadge: '8K 建筑光影母版',
+    studioFallbackBadge: '2720×1530 超写实光影母版',
     studioLightboxTitle: 'Pascal AI Studio 超写实多气候视觉母版',
     studioPromptLabel: 'AI 建筑摄影光学提示词与机位参数',
     studioLaunchSplit: '与实时 3D 分屏对比此工况',
@@ -457,6 +514,31 @@ export const SHOWROOM_COPY: Record<ShowroomLang, ShowroomCopyBundle> = {
     ],
     exportSpecButton: '一键导出投标技术规格书与定制简报 (.md)',
     exportSuccessToast: '已导出 50MW/100MWh 投标技术规格书 (.md)',
+    rfqCtaButton: '定制询价',
+    rfqModalBadge: '48H 交钥匙 3D 展厅 · 在线定制询价单',
+    rfqModalTitle: '定制您的专属储能 3D 数字展厅询价单',
+    rfqModalSubtitle: '填写企业名称、电站规模与目标海外展会，实时生成可一键发送邮件、WhatsApp 或下载归档的双语定制需求单。',
+    rfqCompanyLabel: '企业 / 品牌名称（支持实时展厅冠名预览）',
+    rfqCompanyPlaceholder: '例如：海辰储能 HiTHIUM / 贵司品牌名',
+    rfqApplyBrandButton: '在 3D 展厅顶栏应用品牌预览',
+    brandPreviewBadgePrefix: '专属品牌预览：',
+    rfqContactLabel: '联系邮箱 / 微信 / WhatsApp',
+    rfqContactPlaceholder: '例如：sales@company.com 或微信号',
+    rfqScaleLabel: '目标储能系统规模',
+    rfqRegionShowLabel: '目标出海区域与展会',
+    rfqDeliverySpeedLabel: '期望交付周期',
+    rfqDelivery48hLabel: '48 小时极速交付（展会/投标救急）',
+    rfqDelivery5dLabel: '5 个工作日标准定制',
+    rfqBrandSkinLabel: '包含专属集装箱 VI 涂装、Logo 铭牌与企业配色皮肤',
+    rfqNotesLabel: '补充工程图纸或展台大屏需求（选填）',
+    rfqNotesPlaceholder: '例如：已有 DWG 总平图，需适配慕尼黑 Intersolar 展位 4K 触控屏离线包...',
+    rfqPreviewHeading: '实时生成的定制询价单摘要',
+    rfqCopyButton: '复制询价单',
+    rfqCopiedButton: '已复制询价内容',
+    rfqEmailButton: '发送邮件询价',
+    rfqWhatsappButton: 'WhatsApp 询价',
+    rfqDownloadButton: '下载询价单 (.md)',
+    rfqDownloadToast: '已导出定制 3D 展厅询价单 (.md)',
     closeLabel: '关闭',
   },
   en: {
@@ -467,7 +549,7 @@ export const SHOWROOM_COPY: Record<ShowroomLang, ShowroomCopyBundle> = {
     compareToggleOff: 'Compare: Live 3D ↔ Studio Photoreal',
     compareToggleOn: 'Exit Split Compare',
     compareLive3dLabel: 'LIVE WEBGL 3D DIGITAL TWIN',
-    compareStudioLabel: 'PASCAL AI STUDIO 8K PHOTOREAL',
+    compareStudioLabel: 'PASCAL AI STUDIO 2720×1530 QHD+ PHOTOREAL',
     compareDragHint: 'Drag center curtain to compare live 3D geometry vs photoreal studio render',
     guidedTourStart: 'Guided Tour',
     guidedTourPause: 'Pause Tour',
@@ -482,7 +564,7 @@ export const SHOWROOM_COPY: Record<ShowroomLang, ShowroomCopyBundle> = {
     studioDockTitle: 'Pascal AI Studio Photoreal Showcase',
     studioDockExpand: 'Gallery & Video',
     studioVideoBadge: 'Video Reel',
-    studioFallbackBadge: '8K Architectural Plate',
+    studioFallbackBadge: '2720×1530 QHD+ Plate',
     studioLightboxTitle: 'Pascal AI Studio Multi-Climate Photoreal Plates & Video',
     studioPromptLabel: 'Pascal AI Studio Architectural Camera & Lighting Prompt',
     studioLaunchSplit: 'Compare This Plate with Live 3D',
@@ -500,7 +582,7 @@ export const SHOWROOM_COPY: Record<ShowroomLang, ShowroomCopyBundle> = {
     assetLiveInsulation: 'DC Earth Insulation',
     quoteDrawerBadge: 'FOR BESS INTEGRATOR PRESALES & TRADE SHOWS (INTERSOLAR · RE+ · SNEC)',
     quoteDrawerTitle: '48-Hour Turnkey Custom 3D Showroom Proposal',
-    quoteDrawerSubtitle: 'Replace 8-week, $20k+ legacy Unity/UE outsourcing with a zero-install WebGL showroom & 8K multi-climate render suite at 1/10th the cost.',
+    quoteDrawerSubtitle: 'Replace 8-week, $20k+ legacy Unity/UE outsourcing with a zero-install WebGL showroom & 2720×1530 QHD+ multi-climate render suite at 1/10th the cost.',
     tableColDimension: 'Comparison Dimension',
     tableColLegacy: 'Traditional Unity / UE3D Outsourcing',
     tableColPascal: 'Pascal Max + WebGL 48h Turnkey Showroom',
@@ -513,6 +595,31 @@ export const SHOWROOM_COPY: Record<ShowroomLang, ShowroomCopyBundle> = {
     ],
     exportSpecButton: 'Export Bid Technical Fact Sheet (.md)',
     exportSuccessToast: 'Downloaded 50MW/100MWh Bid Technical Fact Sheet (.md)',
+    rfqCtaButton: 'Get Custom Quote',
+    rfqModalBadge: '48H TURNKEY 3D SHOWROOM · CUSTOM RFQ BUILDER',
+    rfqModalTitle: 'Configure Your Custom 3D BESS Showroom Quote',
+    rfqModalSubtitle: 'Enter your brand, system scale, and target exhibition to generate an instant bilingual RFQ for email, WhatsApp, or markdown export.',
+    rfqCompanyLabel: 'Company / Brand Name (Live Showroom Header Preview)',
+    rfqCompanyPlaceholder: 'e.g. Hyperion Grid Storage / Your Brand',
+    rfqApplyBrandButton: 'Apply Brand Preview to Showroom',
+    brandPreviewBadgePrefix: 'Custom Preview for',
+    rfqContactLabel: 'Work Email / WhatsApp / WeChat',
+    rfqContactPlaceholder: 'e.g. presales@company.com or +1 415 555 0192',
+    rfqScaleLabel: 'Target BESS Project Scale',
+    rfqRegionShowLabel: 'Target Region & Trade Show',
+    rfqDeliverySpeedLabel: 'Turnaround Schedule',
+    rfqDelivery48hLabel: '48h Rush Turnkey (Show / Bid Deadline)',
+    rfqDelivery5dLabel: '5-Day Standard Custom Build',
+    rfqBrandSkinLabel: 'Include Custom Container VI Livery, Logo & Brand Color Skin',
+    rfqNotesLabel: 'CAD Layout, Booth LED Screen, or Tender Notes (Optional)',
+    rfqNotesPlaceholder: 'e.g. DWG layout ready, need offline 4K booth touchscreen bundle for Intersolar Munich...',
+    rfqPreviewHeading: 'Live Generated Custom RFQ Summary',
+    rfqCopyButton: 'Copy Inquiry',
+    rfqCopiedButton: 'Inquiry Copied',
+    rfqEmailButton: 'Send Email',
+    rfqWhatsappButton: 'WhatsApp Inquiry',
+    rfqDownloadButton: 'Download RFQ (.md)',
+    rfqDownloadToast: 'Downloaded Custom 3D Showroom RFQ (.md)',
     closeLabel: 'Close',
   },
 }
@@ -648,9 +755,9 @@ export function buildBidTechnicalFactSheet(options: {
       `> Generated: \`${generatedAtIso}\` · Active Climate Profile: **${scenario.headlineEn} (${scenario.tempBadge})**`,
       '',
       '## 1. Executive Station Architecture',
-      '- **Reference Station Rating**: 50 MW / 100 MWh Utility-Scale Liquid-Cooled LFP Battery Energy Storage System (0.5C 2-Hour Dispatch)',
-      `- **Modeled High-Density Twin Block**: ${cabinCount} × 5.015 MWh 20ft Liquid-Cooled Battery Cabins + ${pcsCount} × 12.5 MW Grid-Forming Dual-PCS & 35kV Step-Up Skids + 35kV SF6-Free GIS Building + FK-5-1-12 & Water-Mist Fire Pump House`,
-      '- **Cell & Thermal Performance**: 314Ah LFP Prismatic (12 Clusters × 1P416S per cabin), 60kW 50% Ethylene Glycol Liquid Chiller holding **ΔT ≤ 2.5°C**',
+      '- **Reference Station Rating**: 50 MW / 100.00 MWh Utility-Scale Liquid-Cooled LFP Battery Energy Storage System (0.5P 2-Hour Dispatch)',
+      `- **Modeled High-Density Twin-Block Array**: ${cabinCount} × 12.50 MWh = 100.00 MWh 20ft Liquid-Cooled Twin-Block Battery Units (0.5P 2-Hour Dispatch) + ${pcsCount} × 12.5 MW Grid-Forming Dual-PCS & 35kV Step-Up Skids + 35kV SF6-Free GIS Building + FK-5-1-12 & Water-Mist Fire Pump House`,
+      '- **Cell & Thermal Performance**: 314Ah LFP Prismatic (24 Clusters × 1P416S per 12.50 MWh Twin-Block), 2 × 60kW 50% Ethylene Glycol Liquid Chillers holding **ΔT ≤ 2.5°C**',
       '- **Grid-Forming Capability**: Virtual Synchronous Generator (VSG), SCR ≥ 1.2 weak-grid stability, < 20 ms Fast Frequency Response (FFR), Black-Start ready',
       '- **Protection & Communication**: IEC 61850 MMS + GOOSE (< 10 ms fiber trip), H2/CO off-gas voting, NFPA 68 roof deflagration vents, FK-5-1-12 clean agent',
       '',
@@ -665,7 +772,7 @@ export function buildBidTechnicalFactSheet(options: {
       clearanceLines,
       spotlightSection,
       '',
-      '## 5. Multi-Climate Pascal AI Studio Photoreal Plates',
+      '## 5. Multi-Climate Pascal AI Studio Photoreal Plates (2720×1530 QHD+)',
       studioLines,
       '',
       '## 6. 48-Hour Turnkey Custom 3D Showroom vs. Traditional Unity/UE Outsourcing',
@@ -720,9 +827,9 @@ export function buildBidTechnicalFactSheet(options: {
     `> 生成时间：\`${generatedAtIso}\` · 当前激活气候工况：**${scenario.headlineZh} (${scenario.tempBadge})**`,
     '',
     '## 一、电站总体技术架构',
-    '- **标准并网规模**：50 MW / 100 MWh 电网级磷酸铁锂液冷储能系统（0.5C 两小时调峰调频）',
-    `- **三维数字孪生示范单元**：${cabinCount} 台 5.015MWh 20尺标准液冷电池舱 + ${pcsCount} 台 12.5MW 构网型双支路 PCS 升压一体撬 + 35kV 环保无氟 GIS 开关楼 + 全氟己酮/细水雾消防泵房`,
-    '- **电芯与精准温控**：314Ah 储能专用电芯（单舱 12 簇 × 1P416S），60kW 变频乙二醇液冷机组维持全站 **ΔT ≤ 2.5°C**',
+    '- **标准并网规模**：50 MW / 100.00 MWh 电网级磷酸铁锂液冷储能系统（0.5P 两小时调峰调频）',
+    `- **三维数字孪生示范单元**：${cabinCount} × 12.50 MWh = 100.00 MWh 20尺双舱液冷电池组块（12.50MWh Twin-Block，0.5P 2小时系统）+ ${pcsCount} 台 12.5MW 构网型双支路 PCS 升压一体撬 + 35kV 环保无氟 GIS 开关楼 + 全氟己酮/细水雾消防泵房`,
+    '- **电芯与精准温控**：314Ah 储能专用电芯（单组块 24 簇 × 1P416S），2 × 60kW 变频乙二醇液冷机组维持全站 **ΔT ≤ 2.5°C**',
     '- **构网型并网能力**：支持 VSG 虚拟同步机惯量支撑（SCR ≥ 1.2 极弱电网稳定运行）、< 20ms 快速一次调频与黑启动',
     '- **安全消防联锁**：IEC 61850 GOOSE (< 10ms 光纤联跳)、H2/CO 复合气体早期探测、NFPA 68 顶部定向泄爆板、全氟己酮 + 12MPa 高压细水雾',
     '',
@@ -737,7 +844,7 @@ export function buildBidTechnicalFactSheet(options: {
     clearanceLinesZh,
     spotlightSectionZh,
     '',
-    '## 五、Pascal AI Studio 多气候超写实视觉资产清单',
+    '## 五、Pascal AI Studio 多气候超写实视觉资产清单 (2720×1530)',
     studioLinesZh,
     '',
     '## 六、48 小时交钥匙 3D 定制展厅 vs 传统 Unity/UE 外包对比',
@@ -755,4 +862,121 @@ export function buildBidTechnicalFactSheet(options: {
   ].join('\n')
 
   return { filename, content: contentZh }
+}
+
+export const RFQ_PROJECT_SCALES: readonly RfqProjectScale[] = [
+  '20MW / 40MWh',
+  '50MW / 100MWh',
+  '100MW / 200MWh',
+  'Custom Microgrid',
+] as const
+
+export const RFQ_TARGET_REGION_SHOWS: readonly RfqTargetRegionShow[] = [
+  'MENA · Middle East Energy',
+  'Europe · Intersolar Munich',
+  'North America · RE+',
+  'APAC · SNEC',
+] as const
+
+export const DEFAULT_CUSTOM_RFQ_INPUT: CustomRfqInput = {
+  companyName: '',
+  contactEmailOrWechat: '',
+  projectScale: '50MW / 100MWh',
+  targetRegionShow: 'Europe · Intersolar Munich',
+  deliverySpeed: '48h-rush',
+  includeBrandSkin: true,
+  notes: '',
+}
+
+const PRESALES_RFQ_RECIPIENT = 'presales@pascal-bess.io'
+const WHATSAPP_SHARE_BASE = ['https:', '', 'wa.me', ''].join('/')
+
+export function buildCustomShowroomRfq(
+  input: CustomRfqInput,
+  lang: ShowroomLang
+): CustomShowroomRfqResult {
+  const trimmedCompany = input.companyName.trim()
+  const trimmedContact = input.contactEmailOrWechat.trim()
+  const trimmedNotes = input.notes.trim()
+
+  const slug =
+    trimmedCompany
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '') || 'bess-integrator'
+  const filename = `pascal-custom-3d-showroom-rfq-${slug}-${lang}.md`
+
+  if (lang === 'en') {
+    const companyDisplay = trimmedCompany || 'Prospective BESS Integrator'
+    const contactDisplay = trimmedContact || 'To be confirmed'
+    const speedShort = input.deliverySpeed === '48h-rush' ? '48h Rush' : '5d Standard'
+    const speedDetail =
+      input.deliverySpeed === '48h-rush'
+        ? '48-Hour Rush Turnkey Delivery (Trade Show / Tender Deadline)'
+        : '5-Business-Day Standard Custom Build'
+    const brandSkinDetail = input.includeBrandSkin
+      ? 'Yes — Custom Container VI Livery, Corporate Colorway & 3D Logo Nameplates'
+      : 'No — Standard Neutral White Utility Enclosure'
+    const notesDetail =
+      trimmedNotes || 'Standard zero-login WebGL twin + 2720×1530 QHD+ multi-climate render pack.'
+
+    const subject = `[Pascal 3D Showroom RFQ] ${companyDisplay} · ${input.projectScale} · ${input.targetRegionShow} (${speedShort})`
+    const body = [
+      '# Custom 3D BESS Digital Showroom — Presales RFQ',
+      '',
+      `- **Company / Brand**: ${companyDisplay}`,
+      `- **Primary Contact**: ${contactDisplay}`,
+      `- **Target Project Scale**: ${input.projectScale}`,
+      `- **Target Region & Exhibition**: ${input.targetRegionShow}`,
+      `- **Requested Turnaround**: ${speedDetail}`,
+      `- **Custom Brand Livery & VI Skin**: ${brandSkinDetail}`,
+      '- **Turnkey Baseline Included**: Interactive WebGL 3D showroom (8 × 12.50 MWh = 100.00 MWh 0.5P 2-Hour reference twin) + 3 × 2720×1530 QHD+ multi-climate Pascal AI Studio plates + bilingual EN/中文 guided tour & spec export',
+      `- **Engineering & Booth Notes**: ${notesDetail}`,
+      '',
+    ].join('\n')
+
+    const mailtoHref = `mailto:${PRESALES_RFQ_RECIPIENT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    const whatsappHref = `${WHATSAPP_SHARE_BASE}?text=${encodeURIComponent(`${subject}\n\n${body}`)}`
+
+    return { subject, body, mailtoHref, whatsappHref, filename }
+  }
+
+  const companyDisplayZh = trimmedCompany || '储能集成商意向客户'
+  const contactDisplayZh = trimmedContact || '待补充联系方式'
+  const speedShortZh = input.deliverySpeed === '48h-rush' ? '48h 极速交付' : '5天标准定制'
+  const speedDetailZh =
+    input.deliverySpeed === '48h-rush'
+      ? '48 小时极速交钥匙交付（海外展会 / 紧急投标排期）'
+      : '5 个工作日标准定制排期'
+  const brandSkinDetailZh = input.includeBrandSkin
+    ? '包含 — 专属集装箱 VI 涂装、企业标准色号与 3D 品牌 Logo 铭牌植入'
+    : '不包含 — 采用标准工业白中性集装箱涂装'
+  const notesDetailZh =
+    trimmedNotes || '按标准免登录 WebGL 3D 数字展厅 + 2720×1530 多气候超写实视觉包配置评估。'
+
+  const subjectZh = `【Pascal 3D 定制展厅询价】${companyDisplayZh} · ${input.projectScale} · ${input.targetRegionShow}（${speedShortZh}）`
+  const bodyZh = [
+    '# 储能 3D 数字展厅定制服务 — 售前询价单 (RFQ)',
+    '',
+    `- **企业 / 品牌名称**：${companyDisplayZh}`,
+    `- **联系方式 (邮箱 / 微信 / WhatsApp)**：${contactDisplayZh}`,
+    `- **目标储能系统规模**：${input.projectScale}`,
+    `- **目标出海区域与展会**：${input.targetRegionShow}`,
+    `- **期望交付排期**：${speedDetailZh}`,
+    `- **专属 VI 品牌涂装定制**：${brandSkinDetailZh}`,
+    '- **标准交钥匙交付基线**：免登录 WebGL 实时 3D 交互展厅（8 × 12.50 MWh = 100.00 MWh 0.5P 2小时母版架构）+ 3 套 2720×1530 超写实多气候母版渲染 + 中英双语自动巡礼与投标技术规格书一键导出',
+    `- **补充工程图纸与展台需求**：${notesDetailZh}`,
+    '',
+  ].join('\n')
+
+  const mailtoHrefZh = `mailto:${PRESALES_RFQ_RECIPIENT}?subject=${encodeURIComponent(subjectZh)}&body=${encodeURIComponent(bodyZh)}`
+  const whatsappHrefZh = `${WHATSAPP_SHARE_BASE}?text=${encodeURIComponent(`${subjectZh}\n\n${bodyZh}`)}`
+
+  return {
+    subject: subjectZh,
+    body: bodyZh,
+    mailtoHref: mailtoHrefZh,
+    whatsappHref: whatsappHrefZh,
+    filename,
+  }
 }

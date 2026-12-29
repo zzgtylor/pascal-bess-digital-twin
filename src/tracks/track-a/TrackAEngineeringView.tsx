@@ -3,8 +3,13 @@ import {
   Activity,
   AlertTriangle,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
   Cpu,
+  Download,
   Eye,
+  FastForward,
   Flame,
   Gauge,
   Lock,
@@ -31,12 +36,19 @@ import type {
   SopChecklistItem,
 } from '../../domain/types'
 import {
+  buildFaultDrillReportMarkdown,
   createInitialTrackAState,
+  deriveReplayStepSnapshot,
   evaluateTrackASnapshot,
+  formatHoldoutMmSs,
   getClearanceAuditRows,
+  HOLDOUT_REQUIRED_SEC,
   SCENARIO_ORDER,
   SCENARIO_PRESETS,
   SLD_FEEDER_TOPOLOGY,
+  STATION_CAPACITY_SUMMARY,
+  type TrackAEvaluatedSnapshot,
+  type TrackAState,
   trackAReducer,
 } from './trackAEngine'
 
@@ -95,6 +107,20 @@ function phaseBadge(phase: SopChecklistItem['phase']): { label: string; cls: str
   }
 }
 
+function downloadFaultDrillReport(state: TrackAState, snapshot: TrackAEvaluatedSnapshot) {
+  const markdown = buildFaultDrillReportMarkdown(state, snapshot)
+  const blob = new Blob([markdown], { type: 'text/markdown;charset=utf-8' })
+  const url = URL.createObjectURL(blob)
+  const anchor = document.createElement('a')
+  const safeStamp = snapshot.timestampIso.replace(/[:.]/g, '-')
+  anchor.href = url
+  anchor.download = `bess-fault-drill-${state.scenario.toLowerCase()}-${safeStamp}.md`
+  document.body.appendChild(anchor)
+  anchor.click()
+  document.body.removeChild(anchor)
+  URL.revokeObjectURL(url)
+}
+
 export function TrackAEngineeringView({ sceneData }: { sceneData: ParsedPascalScene }) {
   const [state, dispatch] = useReducer(trackAReducer, undefined, createInitialTrackAState)
 
@@ -113,17 +139,36 @@ export function TrackAEngineeringView({ sceneData }: { sceneData: ParsedPascalSc
         tick: state.tick,
         completedSopIds: state.completedSopIds,
         fieldPurgeActive: state.fieldPurgeActive,
+        holdoutElapsedSec: state.holdoutElapsedSec,
       }),
-    [state.scenario, state.tick, state.completedSopIds, state.fieldPurgeActive]
+    [
+      state.scenario,
+      state.tick,
+      state.completedSopIds,
+      state.fieldPurgeActive,
+      state.holdoutElapsedSec,
+    ]
   )
 
   const clearanceRows = useMemo(() => getClearanceAuditRows(), [])
+
+  const activeReplaySnapshot = useMemo(
+    () =>
+      state.replayStepIndex !== null
+        ? deriveReplayStepSnapshot(state.scenario, state.replayStepIndex)
+        : null,
+    [state.scenario, state.replayStepIndex]
+  )
 
   const inspectedId: EquipmentId =
     state.selectedId ?? snapshot.affectedEquipmentId ?? 'GIS-35KV'
   const inspectedSpec = EQUIPMENT_SPECS[inspectedId]
   const inspectedTel = snapshot.telemetryById[inspectedId]
   const activePreset = SCENARIO_PRESETS[state.scenario]
+  const holdoutPct = Math.min(
+    100,
+    Math.round((state.holdoutElapsedSec / HOLDOUT_REQUIRED_SEC) * 100)
+  )
 
   return (
     <div className="h-full min-h-[680px] w-full flex flex-col bg-slate-950 text-slate-100 overflow-hidden">
@@ -150,7 +195,7 @@ export function TrackAEngineeringView({ sceneData }: { sceneData: ParsedPascalSc
                 50MW / 100MWh 液冷储能电站工程安全与应急 SOP 数字孪生
               </span>
               <span className="text-[10px] font-mono text-slate-400">
-                IEC 61850 GOOSE · GB 51048 · NFPA 855 · GB/T 36276 ({sceneData.nodeCount} BIM Nodes)
+                {STATION_CAPACITY_SUMMARY.headerArchitectureSubtitle} · {sceneData.nodeCount} BIM Nodes
               </span>
             </div>
 
@@ -282,16 +327,19 @@ export function TrackAEngineeringView({ sceneData }: { sceneData: ParsedPascalSc
 
       <div className="flex-1 min-h-0 grid grid-cols-12">
         <aside className="col-span-12 lg:col-span-3 flex flex-col min-h-0 border-r border-slate-800 bg-slate-950">
-          <div className="shrink-0 border-b border-slate-800 px-3 py-2 flex items-center justify-between">
-            <div>
+          <div className="shrink-0 border-b border-slate-800 px-3 py-2 flex items-center justify-between gap-2">
+            <div className="min-w-0">
               <h2 className="text-xs font-semibold text-slate-100">
-                电气一次主接线矩阵 (35kV SLD & Matrix)
+                电气一次主接线矩阵 (35kV SLD &amp; Matrix)
               </h2>
-              <p className="text-[10px] text-slate-400 font-mono">
-                8 Cabins · 4 PCS-TX Skids · GIS · Fire Station
+              <p className="text-[10px] text-cyan-300/90 font-mono truncate">
+                {STATION_CAPACITY_SUMMARY.sldSubtitle}
+              </p>
+              <p className="text-[9px] text-slate-400 font-mono">
+                Zone A 50.00MWh + Zone B 50.00MWh ≤ GB 51048 50MWh/Zone
               </p>
             </div>
-            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-cyan-300">
+            <span className="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-cyan-300">
               {inspectedId}
             </span>
           </div>
@@ -612,7 +660,7 @@ export function TrackAEngineeringView({ sceneData }: { sceneData: ParsedPascalSc
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-slate-200 flex items-center gap-1.5">
                 <ShieldAlert className="h-3.5 w-3.5 text-amber-400" />
-                <span>故障注入与现场排风消缺试验台 (Fault Injection & Field Recovery Bench)</span>
+                <span>故障注入与现场排风消缺试验台 (Fault Injection &amp; Field Recovery Bench)</span>
               </span>
               <span className="font-mono text-[10px] text-slate-400">{activePreset.badgeCode}</span>
             </div>
@@ -652,54 +700,104 @@ export function TrackAEngineeringView({ sceneData }: { sceneData: ParsedPascalSc
 
             {state.scenario !== 'NONE' && (
               <div
-                className={`rounded border p-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${
+                className={`rounded border p-2 space-y-2 ${
                   snapshot.fieldPurgeActive
                     ? 'border-emerald-500/70 bg-emerald-950/35'
                     : 'border-rose-500/60 bg-rose-950/30'
                 }`}
               >
-                <div className="space-y-0.5">
-                  <div className="flex items-center gap-1.5 text-[11px] font-semibold">
-                    <Wind className="h-3.5 w-3.5 text-cyan-300 shrink-0" />
-                    <span className="text-slate-100">{activePreset.purgeActionDetailZh}</span>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div className="space-y-0.5">
+                    <div className="flex items-center gap-1.5 text-[11px] font-semibold">
+                      <Wind className="h-3.5 w-3.5 text-cyan-300 shrink-0" />
+                      <span className="text-slate-100">{activePreset.purgeActionDetailZh}</span>
+                    </div>
+                    <div className="font-mono text-[10px] text-slate-300">
+                      Permissive Targets: H2 &lt; 25 ppm · R_iso &gt; 650 kΩ · ΔT &lt; 2.5°C |{' '}
+                      <span
+                        className={
+                          snapshot.resetGateUnlocked
+                            ? 'text-emerald-300 font-bold'
+                            : 'text-rose-300 font-bold'
+                        }
+                      >
+                        {snapshot.resetGateUnlocked
+                          ? 'RESET GATE UNLOCKED'
+                          : 'HARDWARE INTERLOCK ACTIVE'}
+                      </span>
+                    </div>
                   </div>
-                  <div className="font-mono text-[10px] text-slate-300">
-                    Permissive Targets: H2 &lt; 25 ppm · R_iso &gt; 650 kΩ · ΔT &lt; 2.5°C |{' '}
-                    <span
-                      className={
-                        snapshot.resetGateUnlocked
-                          ? 'text-emerald-300 font-bold'
-                          : 'text-rose-300 font-bold'
-                      }
-                    >
-                      {snapshot.resetGateUnlocked
-                        ? 'RESET GATE UNLOCKED'
-                        : 'HARDWARE INTERLOCK ACTIVE'}
-                    </span>
-                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => dispatch({ type: 'TOGGLE_FIELD_PURGE' })}
+                    className={`shrink-0 inline-flex items-center gap-1.5 rounded border px-2.5 py-1.5 text-[11px] font-mono font-semibold transition cursor-pointer ${
+                      snapshot.fieldPurgeActive
+                        ? 'border-emerald-400 bg-emerald-900/70 text-emerald-100 hover:bg-emerald-900'
+                        : 'border-cyan-400 bg-cyan-950/90 text-cyan-100 hover:bg-cyan-900/80'
+                    }`}
+                  >
+                    {snapshot.fieldPurgeActive ? (
+                      <>
+                        <RotateCcw className="h-3.5 w-3.5" />
+                        <span>恢复故障现场态 (Revert Purge)</span>
+                      </>
+                    ) : (
+                      <>
+                        <Unlock className="h-3.5 w-3.5" />
+                        <span>Simulate Field Purge &amp; Fault Clearance</span>
+                      </>
+                    )}
+                  </button>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => dispatch({ type: 'TOGGLE_FIELD_PURGE' })}
-                  className={`shrink-0 inline-flex items-center gap-1.5 rounded border px-2.5 py-1.5 text-[11px] font-mono font-semibold transition cursor-pointer ${
-                    snapshot.fieldPurgeActive
-                      ? 'border-emerald-400 bg-emerald-900/70 text-emerald-100 hover:bg-emerald-900'
-                      : 'border-cyan-400 bg-cyan-950/90 text-cyan-100 hover:bg-cyan-900/80'
-                  }`}
-                >
-                  {snapshot.fieldPurgeActive ? (
-                    <>
-                      <RotateCcw className="h-3.5 w-3.5" />
-                      <span>恢复故障现场态 (Revert Purge)</span>
-                    </>
-                  ) : (
-                    <>
-                      <Unlock className="h-3.5 w-3.5" />
-                      <span>Simulate Field Purge &amp; Fault Clearance</span>
-                    </>
-                  )}
-                </button>
+                {state.scenario === 'THERMAL_RUNAWAY' && snapshot.fieldPurgeActive && (
+                  <div className="rounded border border-cyan-500/50 bg-slate-950/85 p-2 space-y-1.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5 font-mono text-[10px]">
+                        <Clock className="h-3.5 w-3.5 text-amber-300 shrink-0" />
+                        <span className="font-semibold text-slate-200">
+                          30-MIN CONTINUOUS SAFETY HOLDOUT
+                        </span>
+                        <span
+                          className={`px-1.5 py-0.2 rounded border font-bold ${
+                            snapshot.holdoutComplete
+                              ? 'border-emerald-500/70 bg-emerald-950 text-emerald-200'
+                              : 'border-amber-500/70 bg-amber-950 text-amber-200'
+                          }`}
+                        >
+                          {formatHoldoutMmSs(state.holdoutElapsedSec)} / 30:00
+                        </span>
+                      </div>
+
+                      <button
+                        type="button"
+                        disabled={snapshot.holdoutComplete}
+                        onClick={() => dispatch({ type: 'FAST_FORWARD_HOLDOUT' })}
+                        className="inline-flex items-center gap-1 rounded border border-amber-400/80 bg-amber-950/90 hover:bg-amber-900/80 disabled:opacity-50 disabled:cursor-not-allowed px-2 py-1 text-[10px] font-mono font-semibold text-amber-100 cursor-pointer"
+                      >
+                        <FastForward className="h-3 w-3 text-amber-300" />
+                        <span>[SIMULATION] 演示快进 +30min 观察期</span>
+                      </button>
+                    </div>
+
+                    <div
+                      role="progressbar"
+                      aria-label="30-minute safety holdout timer"
+                      aria-valuenow={state.holdoutElapsedSec}
+                      aria-valuemin={0}
+                      aria-valuemax={HOLDOUT_REQUIRED_SEC}
+                      className="h-2 w-full overflow-hidden rounded-full bg-slate-800 border border-slate-700"
+                    >
+                      <div
+                        className={`h-full transition-all ${
+                          snapshot.holdoutComplete ? 'bg-emerald-400' : 'bg-amber-400'
+                        }`}
+                        style={{ width: `${holdoutPct}%` }}
+                      />
+                    </div>
+                  </div>
+                )}
               </div>
             )}
           </div>
@@ -804,12 +902,30 @@ export function TrackAEngineeringView({ sceneData }: { sceneData: ParsedPascalSc
 
           {state.rightTab === 'protection_sop' ? (
             <div className="flex-1 min-h-0 overflow-y-auto p-3 space-y-3">
+              <div className="rounded border border-slate-800 bg-slate-900/70 px-2.5 py-2 flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded border border-cyan-500/50 bg-cyan-950/70 text-cyan-200">
+                  IEC 61850 EVENT REPLAY (SIMULATION)
+                </span>
+                <button
+                  type="button"
+                  onClick={() => downloadFaultDrillReport(state, snapshot)}
+                  className="inline-flex items-center gap-1 rounded border border-sky-400/70 bg-sky-950/80 hover:bg-sky-900/80 px-2 py-1 text-[10px] font-mono font-semibold text-sky-100 cursor-pointer"
+                >
+                  <Download className="h-3 w-3 text-sky-300" />
+                  <span>导出故障演练报告 (.md)</span>
+                </button>
+              </div>
+
               <section className="rounded border border-slate-800 bg-slate-900/50 p-2.5 space-y-2">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <h3 className="text-xs font-semibold text-slate-100">
                     毫秒级保护动作时序 (Protection Sequence Log)
                   </h3>
-                  <span className="font-mono text-[10px] text-cyan-300">IEC 61850-8-1 GOOSE</span>
+                  <span className="font-mono text-[10px] text-cyan-300">
+                    {activeReplaySnapshot
+                      ? `REPLAY t+${activeReplaySnapshot.tOffsetMs}ms`
+                      : 'LIVE · IEC 61850-8-1'}
+                  </span>
                 </div>
 
                 {snapshot.protectionTimeline.length === 0 ? (
@@ -820,31 +936,156 @@ export function TrackAEngineeringView({ sceneData }: { sceneData: ParsedPascalSc
                     </div>
                     <p className="text-[10px] text-slate-300 font-mono">
                       GOOSE Trip Matrix &lt; 10ms · Bender ISO1685 IMD · 86-Lockout · FK-5-1-12 Armed.
-                      可在中栏注入故障工况验证毫秒级动作链与硬件防误闭锁。
+                      可在中栏注入故障工况点击毫秒级事件回放 3D 动作设备与开关状态。
                     </p>
                   </div>
                 ) : (
-                  <ol className="space-y-1.5 border-l-2 border-cyan-500/40 pl-2.5 ml-1">
-                    {snapshot.protectionTimeline.map((ev) => (
-                      <li
-                        key={`${ev.tOffsetMs}-${ev.actor}`}
-                        className="rounded border border-slate-800 bg-slate-950/80 p-2 space-y-0.5"
-                      >
-                        <div className="flex items-center justify-between font-mono text-[10px]">
-                          <span className="text-cyan-300 font-bold">
-                            t+{ev.tOffsetMs}ms · {ev.actor}
-                          </span>
-                          <span className="text-slate-400">{ev.standardRef}</span>
+                  <div className="space-y-2">
+                    {activeReplaySnapshot && (
+                      <div className="rounded border border-cyan-400/70 bg-cyan-950/35 p-2.5 space-y-2">
+                        <div className="flex flex-wrap items-center justify-between gap-1.5">
+                          <div className="flex items-center gap-1.5 font-mono text-[10px]">
+                            <span className="px-1.5 py-0.5 rounded bg-cyan-500/20 border border-cyan-400/60 text-cyan-200 font-bold">
+                              STEP {activeReplaySnapshot.stepIndex + 1}/{activeReplaySnapshot.totalSteps} · t+{activeReplaySnapshot.tOffsetMs}ms
+                            </span>
+                            <span className="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-sky-200 font-bold">
+                              {activeReplaySnapshot.focusEquipmentId}
+                            </span>
+                          </div>
+
+                          <div className="flex items-center gap-1 font-mono text-[10px]">
+                            <button
+                              type="button"
+                              disabled={activeReplaySnapshot.stepIndex <= 0}
+                              onClick={() =>
+                                dispatch({
+                                  type: 'SELECT_REPLAY_STEP',
+                                  index: activeReplaySnapshot.stepIndex - 1,
+                                })
+                              }
+                              className="inline-flex items-center gap-0.5 rounded border border-slate-700 bg-slate-900 hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed px-1.5 py-0.5 text-slate-200 cursor-pointer"
+                            >
+                              <ChevronLeft className="h-3 w-3" />
+                              <span>Prev</span>
+                            </button>
+                            <button
+                              type="button"
+                              disabled={
+                                activeReplaySnapshot.stepIndex >= activeReplaySnapshot.totalSteps - 1
+                              }
+                              onClick={() =>
+                                dispatch({
+                                  type: 'SELECT_REPLAY_STEP',
+                                  index: activeReplaySnapshot.stepIndex + 1,
+                                })
+                              }
+                              className="inline-flex items-center gap-0.5 rounded border border-slate-700 bg-slate-900 hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed px-1.5 py-0.5 text-slate-200 cursor-pointer"
+                            >
+                              <span>Next</span>
+                              <ChevronRight className="h-3 w-3" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => dispatch({ type: 'SELECT_REPLAY_STEP', index: null })}
+                              className="rounded border border-emerald-500/60 bg-emerald-950/80 hover:bg-emerald-900/70 px-1.5 py-0.5 text-emerald-200 cursor-pointer"
+                            >
+                              Return to Live
+                            </button>
+                          </div>
                         </div>
-                        <div className="text-[11px] text-slate-200 leading-snug">
-                          {ev.actionZh}
+
+                        <div className="grid grid-cols-3 gap-1.5 rounded bg-slate-950/85 border border-slate-800 p-1.5 font-mono text-[10px]">
+                          <div>
+                            <span className="text-slate-400 block text-[9px]">Station Power</span>
+                            <span className="text-cyan-200 font-bold text-xs">
+                              {activeReplaySnapshot.stationActivePowerMw.toFixed(2)} MW
+                            </span>
+                          </div>
+                          <div>
+                            <span className="text-slate-400 block text-[9px]">35kV QF01 / QF02</span>
+                            <span
+                              className={`font-bold text-[10px] ${
+                                activeReplaySnapshot.qf01Closed ? 'text-emerald-300' : 'text-red-300'
+                              }`}
+                            >
+                              {activeReplaySnapshot.qf01Closed ? 'CLOSED' : '86-OPEN'} / CLOSED
+                            </span>
+                          </div>
+                          <div>
+                            <span className="text-slate-400 block text-[9px]">DC KM / FK-5-1-12</span>
+                            <span
+                              className={`font-bold text-[10px] ${
+                                activeReplaySnapshot.fk5112Released
+                                  ? 'text-rose-300'
+                                  : activeReplaySnapshot.dcContactorClosed
+                                    ? 'text-emerald-300'
+                                    : 'text-amber-300'
+                              }`}
+                            >
+                              {activeReplaySnapshot.dcContactorClosed ? 'KM:ON' : 'KM:OPEN'} ·{' '}
+                              {activeReplaySnapshot.fk5112Released ? 'AGENT ON' : 'ARMED'}
+                            </span>
+                          </div>
                         </div>
-                        <div className="text-[10px] text-slate-400 leading-snug">
-                          {ev.actionEn}
+
+                        <div className="space-y-0.5 text-[10px] font-mono">
+                          <div className="text-slate-300">
+                            <span className="text-slate-400">Acting Relay: </span>
+                            <span className="text-sky-200">{activeReplaySnapshot.actingRelay}</span>
+                          </div>
+                          <div className="text-slate-200">
+                            <span className="text-slate-400">Switchgear: </span>
+                            <span>{activeReplaySnapshot.breakerContactorStateZh}</span>
+                          </div>
                         </div>
-                      </li>
-                    ))}
-                  </ol>
+                      </div>
+                    )}
+
+                    <ol className="space-y-1.5 border-l-2 border-cyan-500/40 pl-2.5 ml-1">
+                      {snapshot.protectionTimeline.map((ev, idx) => {
+                        const stepSnap = deriveReplayStepSnapshot(state.scenario, idx)
+                        const isSelected = state.replayStepIndex === idx
+                        return (
+                          <li key={`${ev.tOffsetMs}-${ev.actor}`}>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                dispatch({
+                                  type: 'SELECT_REPLAY_STEP',
+                                  index: isSelected ? null : idx,
+                                })
+                              }
+                              className={`w-full text-left rounded border p-2 space-y-0.5 transition cursor-pointer ${
+                                isSelected
+                                  ? 'border-cyan-400 bg-cyan-950/50'
+                                  : 'border-slate-800 bg-slate-950/80 hover:border-slate-700'
+                              }`}
+                            >
+                              <div className="flex flex-wrap items-center justify-between gap-1 font-mono text-[10px]">
+                                <span className="text-cyan-300 font-bold">
+                                  t+{ev.tOffsetMs}ms · {ev.actor}
+                                </span>
+                                <span className="flex items-center gap-1">
+                                  {stepSnap && (
+                                    <span className="px-1.5 py-0.2 rounded bg-slate-900 border border-slate-700 text-sky-300">
+                                      {stepSnap.focusEquipmentId} · {stepSnap.stationActivePowerMw.toFixed(1)}MW
+                                    </span>
+                                  )}
+                                  <span className="text-slate-400">{ev.standardRef}</span>
+                                </span>
+                              </div>
+                              <div className="text-[11px] text-slate-200 leading-snug">
+                                {ev.actionZh}
+                              </div>
+                              <div className="text-[10px] text-slate-400 leading-snug">
+                                {ev.actionEn}
+                              </div>
+                            </button>
+                          </li>
+                        )
+                      })}
+                    </ol>
+                  </div>
                 )}
               </section>
 
@@ -892,7 +1133,11 @@ export function TrackAEngineeringView({ sceneData }: { sceneData: ParsedPascalSc
                                 checked={item.completed}
                                 disabled={isLocked || isAuto}
                                 onChange={() =>
-                                  dispatch({ type: 'TOGGLE_SOP_ITEM', itemId: item.id })
+                                  dispatch({
+                                    type: 'TOGGLE_SOP_ITEM',
+                                    itemId: item.id,
+                                    enforceHoldout: true,
+                                  })
                                 }
                                 className="mt-0.5 h-4 w-4 rounded border-slate-600 accent-emerald-500 disabled:opacity-50"
                               />
@@ -939,7 +1184,7 @@ export function TrackAEngineeringView({ sceneData }: { sceneData: ParsedPascalSc
                           {item.phase === 'reset_gate' && !isLocked && !item.completed && (
                             <div className="ml-6 rounded border border-emerald-500/60 bg-emerald-950/60 px-2.5 py-1 text-[10px] font-mono text-emerald-200 flex items-center gap-1.5">
                               <Unlock className="h-3.5 w-3.5 text-emerald-300 shrink-0" />
-                              <span>硬件复归门禁允许：现场遥测已满足安全阈值，可勾选完成闭环签核</span>
+                              <span>硬件复归门禁允许：现场遥测与连续观察期均已达标，可勾选完成闭环签核</span>
                             </div>
                           )}
                         </div>
@@ -975,7 +1220,7 @@ export function TrackAEngineeringView({ sceneData }: { sceneData: ParsedPascalSc
                     三维防火间距合规审计 (GB 51048 / NFPA 855)
                   </h3>
                   <p className="text-[10px] text-slate-400 font-mono">
-                    点击任意条目自动开启 3D 空间标尺并飞跃至对应核验机位
+                    点击任意条目自动开启 3D 空间标尺、飞跃核验机位并展开三维坐标溯源
                   </p>
                 </div>
                 <button
@@ -1002,7 +1247,7 @@ export function TrackAEngineeringView({ sceneData }: { sceneData: ParsedPascalSc
                       onClick={() =>
                         dispatch({ type: 'INSPECT_CLEARANCE_RULE', ruleId: row.id })
                       }
-                      className={`w-full text-left rounded border p-2.5 transition cursor-pointer space-y-1.5 ${
+                      className={`w-full text-left rounded border p-2.5 transition cursor-pointer space-y-2 ${
                         active
                           ? 'border-sky-400 bg-sky-950/45'
                           : 'border-slate-800 bg-slate-900/50 hover:border-slate-700'
@@ -1053,6 +1298,56 @@ export function TrackAEngineeringView({ sceneData }: { sceneData: ParsedPascalSc
                           <span>Frame {CAMERA_WAYPOINTS[row.waypoint].labelZh}</span>
                         </span>
                       </div>
+
+                      {active && (
+                        <div className="rounded border border-sky-500/50 bg-slate-950/90 p-2 space-y-1.5 font-mono text-[10px]">
+                          <div className="flex items-center justify-between text-[9px] text-sky-300 font-semibold">
+                            <span>3D BIM COORDINATE PROVENANCE (坐标溯源)</span>
+                            <span>TARGET · {row.focusEquipmentId}</span>
+                          </div>
+                          <div className="text-slate-200 space-y-0.5">
+                            <div>
+                              <span className="text-slate-400">fromPoint: </span>
+                              <span className="text-cyan-200">
+                                ({row.fromPoint[0].toFixed(2)}m, {row.fromPoint[1].toFixed(2)}m,{' '}
+                                {row.fromPoint[2].toFixed(2)}m)
+                              </span>
+                              <span className="text-slate-400"> · {row.fromEntityZh}</span>
+                            </div>
+                            <div>
+                              <span className="text-slate-400">toPoint: </span>
+                              <span className="text-cyan-200">
+                                ({row.toPoint[0].toFixed(2)}m, {row.toPoint[1].toFixed(2)}m,{' '}
+                                {row.toPoint[2].toFixed(2)}m)
+                              </span>
+                              <span className="text-slate-400"> · {row.toEntityZh}</span>
+                            </div>
+                          </div>
+                          <div className="rounded bg-slate-900/90 border border-slate-800 px-2 py-1 text-slate-200 space-y-0.5">
+                            <div>
+                              <span className="text-slate-400">Euclidean d = </span>
+                              <span>
+                                √(({Math.abs(row.dxM).toFixed(2)})² + ({Math.abs(row.dyM).toFixed(2)})² + (
+                                {Math.abs(row.dzM).toFixed(2)})²) ={' '}
+                              </span>
+                              <span className="text-sky-300 font-bold">
+                                {row.euclideanM.toFixed(2)}m
+                              </span>
+                            </div>
+                            <div>
+                              <span className="text-slate-400">Safety Margin = </span>
+                              <span className="text-emerald-300 font-semibold">
+                                {row.euclideanM.toFixed(2)}m − {row.requiredMinM.toFixed(2)}m = +
+                                {row.marginM.toFixed(2)}m (+{row.marginPct.toFixed(1)}%)
+                              </span>
+                            </div>
+                          </div>
+                          <div className="font-sans text-[11px] text-slate-300 leading-snug">
+                            <span className="font-mono text-sky-300 mr-1">[{row.standardClause}]</span>
+                            {row.clauseNoteZh}
+                          </div>
+                        </div>
+                      )}
                     </button>
                   )
                 })}

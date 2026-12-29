@@ -2,41 +2,41 @@
   "pascalEditorUrl": "https://editor.pascal.app/editor/project_oQ9kVWbaKbanLXNS",
   "pascalViewerUrl": "https://editor.pascal.app/viewer/project_oQ9kVWbaKbanLXNS",
   "pascalCommunityUrl": "https://editor.pascal.app/community/p/project_oQ9kVWbaKbanLXNS",
-  "bakedGlbUrl": "/models/bess-station.glb",
+  "bakedGlbUrl": "./models/bess-station.glb",
   "assets": [
     {
       "id": "studio-desert",
       "climate": "desert",
       "titleZh": "中东戈壁 48°C 落日满载调峰工况",
       "titleEn": "MENA Gobi Desert 48°C Golden-Hour Peak Shaving",
-      "subtitleZh": "Pascal Max AI Studio 基于 51 节点 MCP 白模实景生成 + h3-max 5s 航拍漫游",
-      "subtitleEn": "Pascal Max AI Studio photoreal render & h3-max 5s flyover from 51-node MCP build",
-      "prompt": "Photorealistic aerial architectural photograph of this utility-scale containerized battery energy storage power station in an arid Gobi desert at golden hour sunset, white corrugated steel BESS enclosures, 35kV step-up transformers, gravel fire lanes, warm sunlight, 8k industrial architecture photography",
-      "imageUrl": "/studio/desert-golden-hour.png",
-      "videoUrl": "/studio/aerial-flyover.mp4",
-      "sourceBadge": "Pascal AI Studio · Max Render + h3-max Video"
+      "subtitleZh": "Pascal Max AI Studio 2720×1530 实景渲染 + h3-max 5s 航拍漫游",
+      "subtitleEn": "Pascal Max AI Studio 2720×1530 photoreal render & h3-max 5s flyover",
+      "prompt": "Photorealistic aerial architectural photograph of this utility-scale containerized battery energy storage power station in an arid Gobi desert at golden hour sunset, white corrugated steel BESS enclosures, 35kV step-up transformers, gravel fire lanes, warm sunlight, industrial architecture photography",
+      "imageUrl": "./studio/desert-golden-hour.png",
+      "videoUrl": "./studio/aerial-flyover.mp4",
+      "sourceBadge": "Pascal Studio · 2720×1530 + h3-max 5s"
     },
     {
       "id": "studio-rainy-night",
       "climate": "rainyNight",
       "titleZh": "北欧雨夜 7.5m 泛光灯应急巡检工况",
       "titleEn": "Nordic Rainy Night Floodlit Emergency Inspection",
-      "subtitleZh": "湿滑沥青环形消防车道反射与高对比度工业夜景实景生成",
-      "subtitleEn": "Perimeter LED floodlight masts reflecting on wet asphalt 4.5m fire lanes",
+      "subtitleZh": "湿滑沥青环形消防车道反射与高对比度工业夜景 (2720×1530)",
+      "subtitleEn": "Perimeter LED floodlight masts reflecting on wet asphalt 4.5m fire lanes (2720×1530)",
       "prompt": "Photorealistic night architectural photograph of this industrial battery energy storage substation in rain, perimeter LED floodlight masts illuminating wet asphalt fire lanes and white BESS containers, reflections on wet concrete, high-contrast industrial photography",
-      "imageUrl": "/studio/rainy-night-inspection.png",
-      "sourceBadge": "Pascal AI Studio · Max Render"
+      "imageUrl": "./studio/rainy-night-inspection.png",
+      "sourceBadge": "Pascal Studio · 2720×1530 Render"
     },
     {
       "id": "studio-coastal-dawn",
       "climate": "coastalDawn",
       "titleZh": "沿海电网 C5-M 重防腐晨雾并网工况",
       "titleEn": "Coastal C5-M Marine Substation Dawn Grid Tie",
-      "subtitleZh": "35kV GIS 开关站与模块化液冷电池阵列清晨薄雾实景生成",
-      "subtitleEn": "35kV GIS control building and modular liquid-cooled battery array in coastal mist",
+      "subtitleZh": "35kV GIS 开关站与模块化双舱液冷阵列清晨薄雾实景 (2720×1530)",
+      "subtitleEn": "35kV GIS control building and twin-block liquid-cooled array in coastal mist (2720×1530)",
       "prompt": "Photorealistic dawn architectural photograph of this coastal grid-scale battery energy storage facility in cool morning mist, 35kV GIS control building and modular liquid-cooled battery containers, modern clean energy infrastructure",
-      "imageUrl": "/studio/coastal-dawn-grid.png",
-      "sourceBadge": "Pascal AI Studio · Max Render"
+      "imageUrl": "./studio/coastal-dawn-grid.png",
+      "sourceBadge": "Pascal Studio · 2720×1530 Render"
     }
   ]
 }

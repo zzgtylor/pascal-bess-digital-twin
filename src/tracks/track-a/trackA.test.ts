@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import {
+  buildFaultDrillReportMarkdown,
   createInitialTrackAState,
+  deriveReplayStepSnapshot,
   evaluateTrackASnapshot,
   getClearanceAuditRows,
+  HOLDOUT_REQUIRED_SEC,
   trackAReducer,
 } from './trackAEngine'
 
@@ -180,5 +183,135 @@ describe('Track A Engineering & Safety SOP Digital Twin Engine', () => {
     expect(snap.telemetryById['PCS-TX-A2'].acBreakerClosed).toBe(false)
     expect(snap.totalActivePowerMw).toBeCloseTo(snap.gisBreakers.southFeederMw, 2)
     expect(snap.totalActivePowerMw).toBeLessThan(25)
+  })
+
+  it('enforces 30-minute (1800s) continuous holdout timer on SOP-TR-04 during THERMAL_RUNAWAY purge and unlocks on FAST_FORWARD_HOLDOUT', () => {
+    let state = trackAReducer(createInitialTrackAState(), {
+      type: 'INJECT_SCENARIO',
+      scenario: 'THERMAL_RUNAWAY',
+    })
+    state = trackAReducer(state, { type: 'TOGGLE_SOP_ITEM', itemId: 'tr-2', enforceHoldout: true })
+    state = trackAReducer(state, { type: 'TOGGLE_SOP_ITEM', itemId: 'tr-3', enforceHoldout: true })
+    state = trackAReducer(state, { type: 'TOGGLE_FIELD_PURGE' })
+
+    expect(state.fieldPurgeActive).toBe(true)
+    expect(state.holdoutElapsedSec).toBe(0)
+
+    const initialPurgeSnap = evaluateTrackASnapshot({
+      scenario: state.scenario,
+      tick: state.tick,
+      completedSopIds: state.completedSopIds,
+      fieldPurgeActive: state.fieldPurgeActive,
+      holdoutElapsedSec: state.holdoutElapsedSec,
+    })
+    const tr4AtZero = initialPurgeSnap.sopChecklist.find((item) => item.id === 'tr-4')
+    expect(initialPurgeSnap.resetGateUnlocked).toBe(false)
+    expect(tr4AtZero?.lockedReasonZh).toContain('00:00 / 30:00')
+
+    const prematureToggle = trackAReducer(state, {
+      type: 'TOGGLE_SOP_ITEM',
+      itemId: 'tr-4',
+      enforceHoldout: true,
+    })
+    expect(prematureToggle.completedSopIds).not.toContain('tr-4')
+
+    state = trackAReducer(state, { type: 'TICK' })
+    state = trackAReducer(state, { type: 'TICK' })
+    expect(state.holdoutElapsedSec).toBe(2)
+
+    const midHoldoutSnap = evaluateTrackASnapshot({
+      scenario: state.scenario,
+      tick: state.tick,
+      completedSopIds: state.completedSopIds,
+      fieldPurgeActive: state.fieldPurgeActive,
+      holdoutElapsedSec: state.holdoutElapsedSec,
+    })
+    const tr4AtTwoSec = midHoldoutSnap.sopChecklist.find((item) => item.id === 'tr-4')
+    expect(tr4AtTwoSec?.lockedReasonZh).toContain('00:02 / 30:00')
+    expect(midHoldoutSnap.resetGateUnlocked).toBe(false)
+
+    state = trackAReducer(state, { type: 'TOGGLE_FIELD_PURGE' })
+    expect(state.fieldPurgeActive).toBe(false)
+    expect(state.holdoutElapsedSec).toBe(0)
+
+    state = trackAReducer(state, { type: 'TOGGLE_FIELD_PURGE' })
+    state = trackAReducer(state, { type: 'FAST_FORWARD_HOLDOUT' })
+    expect(state.holdoutElapsedSec).toBe(HOLDOUT_REQUIRED_SEC)
+
+    const unlockedSnap = evaluateTrackASnapshot({
+      scenario: state.scenario,
+      tick: state.tick,
+      completedSopIds: state.completedSopIds,
+      fieldPurgeActive: state.fieldPurgeActive,
+      holdoutElapsedSec: state.holdoutElapsedSec,
+    })
+    const tr4Unlocked = unlockedSnap.sopChecklist.find((item) => item.id === 'tr-4')
+    expect(tr4Unlocked?.lockedReasonZh).toBeNull()
+    expect(unlockedSnap.resetGateUnlocked).toBe(true)
+
+    state = trackAReducer(state, { type: 'TOGGLE_SOP_ITEM', itemId: 'tr-4', enforceHoldout: true })
+    expect(state.completedSopIds).toContain('tr-4')
+
+    const revertedAfterSign = trackAReducer(state, { type: 'TOGGLE_FIELD_PURGE' })
+    expect(revertedAfterSign.holdoutElapsedSec).toBe(0)
+    expect(revertedAfterSign.completedSopIds).not.toContain('tr-4')
+  })
+
+  it('derives millisecond fault replay snapshots across THERMAL_RUNAWAY steps and exports calibrated 100.00 MWh drill report markdown', () => {
+    const step0 = deriveReplayStepSnapshot('THERMAL_RUNAWAY', 0)
+    const step1 = deriveReplayStepSnapshot('THERMAL_RUNAWAY', 1)
+    const step2 = deriveReplayStepSnapshot('THERMAL_RUNAWAY', 2)
+    const step4 = deriveReplayStepSnapshot('THERMAL_RUNAWAY', 4)
+
+    expect(step0?.tOffsetMs).toBe(0)
+    expect(step0?.focusEquipmentId).toBe('BESS-A2')
+    expect(step0?.stationActivePowerMw).toBeCloseTo(46.8, 1)
+    expect(step0?.qf01Closed).toBe(true)
+
+    expect(step1?.tOffsetMs).toBe(18)
+    expect(step1?.focusEquipmentId).toBe('PCS-TX-A1')
+    expect(step1?.stationActivePowerMw).toBeCloseTo(41.0, 0)
+    expect(step1?.dcContactorClosed).toBe(false)
+
+    expect(step2?.tOffsetMs).toBe(82)
+    expect(step2?.focusEquipmentId).toBe('GIS-35KV')
+    expect(step2?.qf01Closed).toBe(false)
+    expect(step2?.stationActivePowerMw).toBeCloseTo(23.4, 1)
+
+    expect(step4?.tOffsetMs).toBe(650)
+    expect(step4?.focusEquipmentId).toBe('FIRE-PUMP')
+    expect(step4?.fk5112Released).toBe(true)
+    expect(step4?.stationActivePowerMw).toBeCloseTo(23.4, 1)
+
+    let state = trackAReducer(createInitialTrackAState(), {
+      type: 'INJECT_SCENARIO',
+      scenario: 'THERMAL_RUNAWAY',
+    })
+    state = trackAReducer(state, { type: 'SELECT_REPLAY_STEP', index: 2 })
+    expect(state.replayStepIndex).toBe(2)
+    expect(state.selectedId).toBe('GIS-35KV')
+    expect(state.cameraWaypoint).toBe('gisControl')
+
+    state = trackAReducer(state, { type: 'TOGGLE_SOP_ITEM', itemId: 'tr-2', enforceHoldout: true })
+    const snap = evaluateTrackASnapshot({
+      scenario: state.scenario,
+      tick: state.tick,
+      completedSopIds: state.completedSopIds,
+      fieldPurgeActive: state.fieldPurgeActive,
+      holdoutElapsedSec: state.holdoutElapsedSec,
+    })
+
+    const reportMd = buildFaultDrillReportMarkdown(state, snap)
+    expect(reportMd).toContain('100.00 MWh')
+    expect(reportMd).toContain('12.50MWh')
+    expect(reportMd).toContain('2.14h')
+    expect(reportMd).toContain(snap.timestampIso)
+    expect(reportMd).toContain('t+82ms')
+    expect(reportMd).toContain('SOP-TR-02')
+    expect(reportMd).toContain('SOP-TR-04')
+    expect(reportMd).toContain('HARDWARE INTERLOCK ACTIVE')
+
+    const rows = getClearanceAuditRows()
+    expect(rows.every((r) => r.euclideanM === r.measuredM)).toBe(true)
   })
 })

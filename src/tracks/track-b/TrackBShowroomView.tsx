@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   Award,
+  Building2,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   CloudRain,
   Columns2,
   Compass,
+  Copy,
   Download,
   Expand,
   ExternalLink,
@@ -15,12 +17,15 @@ import {
   Flame,
   Globe,
   Layers,
+  Mail,
   Maximize2,
+  MessageSquare,
   Minimize2,
   Pause,
   Play,
   RotateCw,
   Ruler,
+  Send,
   ShieldCheck,
   Sparkles,
   Sun,
@@ -43,16 +48,23 @@ import {
   CLIMATE_ORDER,
   CLIMATE_SCENARIOS,
   COMMERCIAL_COMPARISON_ROWS,
+  DEFAULT_CUSTOM_RFQ_INPUT,
   DELIVERY_MILESTONES,
+  RFQ_PROJECT_SCALES,
+  RFQ_TARGET_REGION_SHOWS,
   SHOWROOM_COPY,
   TOUR_INTERVAL_MS,
   TOUR_WAYPOINT_ORDER,
   WAYPOINT_PITCH_CARDS,
   buildBidTechnicalFactSheet,
+  buildCustomShowroomRfq,
   normalizeStudioMediaList,
   parseShowroomQueryParams,
   resolveActiveStudioAsset,
   stepCameraWaypoint,
+  type CustomRfqInput,
+  type RfqProjectScale,
+  type RfqTargetRegionShow,
   type ShowroomLang,
 } from './showroomModel'
 
@@ -97,12 +109,16 @@ export function TrackBShowroomView({
   const [showClearances, setShowClearances] = useState<boolean>(false)
   const [selectedId, setSelectedId] = useState<EquipmentId | null>(null)
   const [compareMode, setCompareMode] = useState<boolean>(false)
-  const [splitPct, setSplitPct] = useState<number>(52)
+  const [splitPct, setSplitPct] = useState<number>(36)
   const [cinemaMode, setCinemaMode] = useState<boolean>(false)
   const [lightboxOpen, setLightboxOpen] = useState<boolean>(false)
   const [selectedMediaId, setSelectedMediaId] = useState<string | null>(null)
   const [quoteDrawerOpen, setQuoteDrawerOpen] = useState<boolean>(false)
-  const [exportToastVisible, setExportToastVisible] = useState<boolean>(false)
+  const [rfqModalOpen, setRfqModalOpen] = useState<boolean>(false)
+  const [rfqInput, setRfqInput] = useState<CustomRfqInput>(DEFAULT_CUSTOM_RFQ_INPUT)
+  const [brandPreviewEnabled, setBrandPreviewEnabled] = useState<boolean>(true)
+  const [rfqCopied, setRfqCopied] = useState<boolean>(false)
+  const [toastMessage, setToastMessage] = useState<string | null>(null)
   const [tick, setTick] = useState<number>(1)
 
   const rootRef = useRef<HTMLDivElement | null>(null)
@@ -117,6 +133,30 @@ export function TrackBShowroomView({
     [normalizedMedia, climate, selectedMediaId]
   )
   const snapshot = useMemo(() => computeStationSnapshot('NONE', tick), [tick])
+  const rfqPacket = useMemo(() => buildCustomShowroomRfq(rfqInput, lang), [rfqInput, lang])
+  const activeBrandPreview = brandPreviewEnabled ? rfqInput.companyName.trim() : ''
+
+  const showTransientToast = useCallback((message: string) => {
+    setToastMessage(message)
+    window.setTimeout(() => {
+      setToastMessage((curr) => (curr === message ? null : curr))
+    }, 3600)
+  }, [])
+
+  const enterStationAlignedSplitCompare = useCallback(() => {
+    setTourActive(false)
+    setWaypoint('overview')
+    setSplitPct(36)
+    setCompareMode(true)
+  }, [])
+
+  const handleToggleCompareMode = useCallback(() => {
+    if (compareMode) {
+      setCompareMode(false)
+    } else {
+      enterStationAlignedSplitCompare()
+    }
+  }, [compareMode, enterStationAlignedSplitCompare])
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -214,8 +254,41 @@ export function TrackBShowroomView({
     anchor.click()
     document.body.removeChild(anchor)
     URL.revokeObjectURL(url)
-    setExportToastVisible(true)
-    window.setTimeout(() => setExportToastVisible(false), 3600)
+    showTransientToast(copy.exportSuccessToast)
+  }
+
+  const handleCopyRfq = async () => {
+    const fullInquiry = `${rfqPacket.subject}\n\n${rfqPacket.body}`
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(fullInquiry)
+      } else {
+        const tempArea = document.createElement('textarea')
+        tempArea.value = fullInquiry
+        document.body.appendChild(tempArea)
+        tempArea.select()
+        document.execCommand('copy')
+        document.body.removeChild(tempArea)
+      }
+      setRfqCopied(true)
+      showTransientToast(copy.rfqCopiedButton)
+      window.setTimeout(() => setRfqCopied(false), 2400)
+    } catch {
+      setRfqCopied(false)
+    }
+  }
+
+  const handleDownloadRfqMarkdown = () => {
+    const blob = new Blob([rfqPacket.body], { type: 'text/markdown;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    const anchor = document.createElement('a')
+    anchor.href = url
+    anchor.download = rfqPacket.filename
+    document.body.appendChild(anchor)
+    anchor.click()
+    document.body.removeChild(anchor)
+    URL.revokeObjectURL(url)
+    showTransientToast(copy.rfqDownloadToast)
   }
 
   const inspectedEquipmentId = selectedId
@@ -263,14 +336,15 @@ export function TrackBShowroomView({
               lang={lang}
               preferVideo={false}
               showHudOverlay={false}
+              imagePositionClass="object-[38%_52%]"
               className="h-full w-full"
             />
           </div>
 
-          <div className="absolute top-56 left-4 rounded-full border border-sky-400/40 bg-slate-950/85 px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-sky-200 shadow-lg backdrop-blur-md">
+          <div className="absolute top-64 left-4 rounded-full border border-sky-400/40 bg-slate-950/85 px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-sky-200 shadow-lg backdrop-blur-md">
             {copy.compareLive3dLabel}
           </div>
-          <div className="absolute top-56 right-4 rounded-full border border-amber-400/45 bg-slate-950/85 px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-amber-200 shadow-lg backdrop-blur-md">
+          <div className="absolute top-64 right-4 rounded-full border border-amber-400/45 bg-slate-950/85 px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-amber-200 shadow-lg backdrop-blur-md">
             {copy.compareStudioLabel} · {scenario.tempBadge}
           </div>
 
@@ -323,6 +397,25 @@ export function TrackBShowroomView({
                   {copy.liveGridBadge} · {snapshot.totalActivePowerMw.toFixed(1)} MW · SOC{' '}
                   {snapshot.averageSocPct.toFixed(0)}%
                 </span>
+                {activeBrandPreview && (
+                  <span
+                    data-testid="custom-brand-preview-badge"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-cyan-300/55 bg-cyan-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-cyan-100 shadow-sm"
+                  >
+                    <Building2 className="h-3 w-3 text-cyan-300" />
+                    <span>
+                      {copy.brandPreviewBadgePrefix} {activeBrandPreview}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setBrandPreviewEnabled(false)}
+                      aria-label={copy.closeLabel}
+                      className="ml-0.5 cursor-pointer rounded-full p-0.5 text-cyan-200/80 hover:bg-cyan-400/20 hover:text-white"
+                    >
+                      <X className="h-2.5 w-2.5" />
+                    </button>
+                  </span>
+                )}
               </div>
               <h1 className="text-sm font-bold tracking-tight text-white sm:text-base">
                 {copy.stationTitle}
@@ -333,7 +426,7 @@ export function TrackBShowroomView({
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={() => setCompareMode((v) => !v)}
+              onClick={handleToggleCompareMode}
               className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold shadow-lg backdrop-blur-xl transition ${
                 compareMode
                   ? 'border-amber-300 bg-amber-400/20 text-amber-100'
@@ -406,6 +499,16 @@ export function TrackBShowroomView({
             >
               <Award className="h-3.5 w-3.5" />
               <span>{copy.commercialCtaLabel}</span>
+            </button>
+
+            <button
+              type="button"
+              data-testid="open-rfq-modal-header"
+              onClick={() => setRfqModalOpen(true)}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-emerald-300/80 bg-gradient-to-r from-emerald-400 to-teal-400 px-3.5 py-2 text-xs font-bold text-slate-950 shadow-[0_0_24px_rgba(16,185,129,0.4)] transition hover:brightness-110"
+            >
+              <Send className="h-3.5 w-3.5" />
+              <span>{copy.rfqCtaButton}</span>
             </button>
 
             <div
@@ -833,7 +936,7 @@ export function TrackBShowroomView({
                   type="button"
                   onClick={() => {
                     setLightboxOpen(false)
-                    setCompareMode(true)
+                    enterStationAlignedSplitCompare()
                   }}
                   className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-amber-300/60 bg-amber-400/15 px-3 py-1.5 text-xs font-semibold text-amber-200 transition hover:bg-amber-400/25"
                 >
@@ -1035,26 +1138,330 @@ export function TrackBShowroomView({
               <div className="text-xs text-slate-400">
                 {lang === 'en' ? scenario.headlineEn : scenario.headlineZh} · 50MW / 100MWh
               </div>
-              <button
-                type="button"
-                onClick={handleExportFactSheet}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 px-4 py-2.5 text-xs font-bold text-slate-950 shadow-lg transition hover:brightness-110"
-              >
-                <Download className="h-4 w-4" />
-                <span>{copy.exportSpecButton}</span>
-              </button>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleExportFactSheet}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-white/15 bg-slate-800 px-3.5 py-2.5 text-xs font-semibold text-slate-100 shadow transition hover:border-cyan-300/60 hover:text-white"
+                >
+                  <Download className="h-4 w-4 text-cyan-300" />
+                  <span>{copy.exportSpecButton}</span>
+                </button>
+                <button
+                  type="button"
+                  data-testid="open-rfq-modal-drawer"
+                  onClick={() => {
+                    setQuoteDrawerOpen(false)
+                    setRfqModalOpen(true)
+                  }}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-emerald-300/80 bg-gradient-to-r from-emerald-400 to-teal-400 px-4 py-2.5 text-xs font-bold text-slate-950 shadow-[0_0_24px_rgba(16,185,129,0.38)] transition hover:brightness-110"
+                >
+                  <Send className="h-4 w-4" />
+                  <span>{copy.rfqCtaButton}</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
       )}
 
-      {exportToastVisible && (
+      {rfqModalOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={copy.rfqModalTitle}
+          data-testid="custom-rfq-modal"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/82 p-4 backdrop-blur-lg sm:p-6"
+        >
+          <div className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-emerald-400/30 bg-slate-950 shadow-2xl">
+            <div className="flex items-start justify-between gap-4 border-b border-white/10 bg-gradient-to-r from-emerald-500/15 via-slate-900 to-slate-950 px-6 py-4">
+              <div>
+                <span className="font-mono text-[10px] font-bold tracking-widest text-emerald-300 uppercase">
+                  {copy.rfqModalBadge}
+                </span>
+                <h2 className="mt-1 text-lg font-bold text-white sm:text-xl">
+                  {copy.rfqModalTitle}
+                </h2>
+                <p className="mt-0.5 text-xs text-slate-300">{copy.rfqModalSubtitle}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setRfqModalOpen(false)}
+                aria-label={copy.closeLabel}
+                className="cursor-pointer rounded-xl border border-white/15 p-2 text-slate-300 hover:border-white/40 hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="grid flex-1 grid-cols-1 gap-5 overflow-y-auto p-6 lg:grid-cols-12">
+              <div className="space-y-4 lg:col-span-6">
+                <div>
+                  <label
+                    htmlFor="rfq-company-name"
+                    className="block text-xs font-semibold text-slate-200"
+                  >
+                    {copy.rfqCompanyLabel}
+                  </label>
+                  <div className="mt-1.5 flex flex-col gap-2 sm:flex-row">
+                    <input
+                      id="rfq-company-name"
+                      data-testid="rfq-company-input"
+                      type="text"
+                      value={rfqInput.companyName}
+                      onChange={(e) => {
+                        const nextName = e.target.value
+                        setRfqInput((prev) => ({ ...prev, companyName: nextName }))
+                        setBrandPreviewEnabled(true)
+                      }}
+                      placeholder={copy.rfqCompanyPlaceholder}
+                      className="flex-1 rounded-xl border border-white/15 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none"
+                    />
+                    <button
+                      type="button"
+                      data-testid="rfq-apply-brand-preview"
+                      onClick={() => {
+                        setBrandPreviewEnabled(true)
+                        if (rfqInput.companyName.trim()) {
+                          setRfqModalOpen(false)
+                        }
+                      }}
+                      className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-cyan-400/50 bg-cyan-500/15 px-3 py-2 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/25"
+                    >
+                      <Building2 className="h-3.5 w-3.5 text-cyan-300" />
+                      <span>{copy.rfqApplyBrandButton}</span>
+                    </button>
+                  </div>
+                  {rfqInput.companyName.trim() && (
+                    <div className="mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-cyan-400/35 bg-cyan-950/60 px-2.5 py-0.5 text-[11px] font-medium text-cyan-200">
+                      <Sparkles className="h-3 w-3 text-cyan-300" />
+                      <span>
+                        {copy.brandPreviewBadgePrefix} {rfqInput.companyName.trim()}
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="rfq-contact"
+                    className="block text-xs font-semibold text-slate-200"
+                  >
+                    {copy.rfqContactLabel}
+                  </label>
+                  <input
+                    id="rfq-contact"
+                    type="text"
+                    value={rfqInput.contactEmailOrWechat}
+                    onChange={(e) =>
+                      setRfqInput((prev) => ({
+                        ...prev,
+                        contactEmailOrWechat: e.target.value,
+                      }))
+                    }
+                    placeholder={copy.rfqContactPlaceholder}
+                    className="mt-1.5 w-full rounded-xl border border-white/15 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="rfq-project-scale"
+                      className="block text-xs font-semibold text-slate-200"
+                    >
+                      {copy.rfqScaleLabel}
+                    </label>
+                    <select
+                      id="rfq-project-scale"
+                      value={rfqInput.projectScale}
+                      onChange={(e) =>
+                        setRfqInput((prev) => ({
+                          ...prev,
+                          projectScale: e.target.value as RfqProjectScale,
+                        }))
+                      }
+                      className="mt-1.5 w-full rounded-xl border border-white/15 bg-slate-900 px-3 py-2 text-xs text-white focus:border-emerald-400 focus:outline-none"
+                    >
+                      {RFQ_PROJECT_SCALES.map((scale) => (
+                        <option key={scale} value={scale}>
+                          {scale}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="rfq-region-show"
+                      className="block text-xs font-semibold text-slate-200"
+                    >
+                      {copy.rfqRegionShowLabel}
+                    </label>
+                    <select
+                      id="rfq-region-show"
+                      value={rfqInput.targetRegionShow}
+                      onChange={(e) =>
+                        setRfqInput((prev) => ({
+                          ...prev,
+                          targetRegionShow: e.target.value as RfqTargetRegionShow,
+                        }))
+                      }
+                      className="mt-1.5 w-full rounded-xl border border-white/15 bg-slate-900 px-3 py-2 text-xs text-white focus:border-emerald-400 focus:outline-none"
+                    >
+                      {RFQ_TARGET_REGION_SHOWS.map((regionShow) => (
+                        <option key={regionShow} value={regionShow}>
+                          {regionShow}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <span className="block text-xs font-semibold text-slate-200">
+                    {copy.rfqDeliverySpeedLabel}
+                  </span>
+                  <div className="mt-1.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setRfqInput((prev) => ({ ...prev, deliverySpeed: '48h-rush' }))
+                      }
+                      className={`cursor-pointer rounded-xl border px-3 py-2 text-left text-xs font-semibold transition ${
+                        rfqInput.deliverySpeed === '48h-rush'
+                          ? 'border-emerald-400 bg-emerald-500/20 text-emerald-100'
+                          : 'border-white/12 bg-slate-900 text-slate-300 hover:border-white/30'
+                      }`}
+                    >
+                      {copy.rfqDelivery48hLabel}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setRfqInput((prev) => ({ ...prev, deliverySpeed: '5d-standard' }))
+                      }
+                      className={`cursor-pointer rounded-xl border px-3 py-2 text-left text-xs font-semibold transition ${
+                        rfqInput.deliverySpeed === '5d-standard'
+                          ? 'border-emerald-400 bg-emerald-500/20 text-emerald-100'
+                          : 'border-white/12 bg-slate-900 text-slate-300 hover:border-white/30'
+                      }`}
+                    >
+                      {copy.rfqDelivery5dLabel}
+                    </button>
+                  </div>
+                </div>
+
+                <label className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-white/12 bg-slate-900/80 px-3.5 py-2.5 text-xs text-slate-200 transition hover:border-emerald-400/50">
+                  <input
+                    type="checkbox"
+                    checked={rfqInput.includeBrandSkin}
+                    onChange={(e) =>
+                      setRfqInput((prev) => ({
+                        ...prev,
+                        includeBrandSkin: e.target.checked,
+                      }))
+                    }
+                    className="h-4 w-4 accent-emerald-400"
+                  />
+                  <span>{copy.rfqBrandSkinLabel}</span>
+                </label>
+
+                <div>
+                  <label
+                    htmlFor="rfq-notes"
+                    className="block text-xs font-semibold text-slate-200"
+                  >
+                    {copy.rfqNotesLabel}
+                  </label>
+                  <textarea
+                    id="rfq-notes"
+                    rows={3}
+                    value={rfqInput.notes}
+                    onChange={(e) =>
+                      setRfqInput((prev) => ({ ...prev, notes: e.target.value }))
+                    }
+                    placeholder={copy.rfqNotesPlaceholder}
+                    className="mt-1.5 w-full rounded-xl border border-white/15 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-col justify-between rounded-2xl border border-white/12 bg-slate-900/85 p-4 lg:col-span-6">
+                <div>
+                  <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+                    <span className="text-xs font-bold tracking-wide text-emerald-300 uppercase">
+                      {copy.rfqPreviewHeading}
+                    </span>
+                    <span className="font-mono text-[10px] text-slate-400">
+                      {rfqPacket.filename}
+                    </span>
+                  </div>
+                  <div className="mt-2.5 rounded-xl border border-white/10 bg-slate-950/90 p-3">
+                    <div className="text-xs font-bold text-amber-200">{rfqPacket.subject}</div>
+                    <pre
+                      data-testid="rfq-summary-preview"
+                      className="mt-2 max-h-64 overflow-y-auto font-mono text-[11px] leading-relaxed whitespace-pre-wrap text-slate-300"
+                    >
+                      {rfqPacket.body}
+                    </pre>
+                  </div>
+                </div>
+
+                <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  <button
+                    type="button"
+                    data-testid="rfq-copy-button"
+                    onClick={handleCopyRfq}
+                    className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-white/20 bg-slate-800 px-3.5 py-2.5 text-xs font-semibold text-white transition hover:border-emerald-300/60 hover:bg-slate-700"
+                  >
+                    <Copy className="h-3.5 w-3.5 text-emerald-300" />
+                    <span>{rfqCopied ? copy.rfqCopiedButton : copy.rfqCopyButton}</span>
+                  </button>
+
+                  <a
+                    href={rfqPacket.mailtoHref}
+                    data-testid="rfq-email-link"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-sky-400/50 bg-sky-500/20 px-3.5 py-2.5 text-xs font-semibold text-sky-100 transition hover:bg-sky-500/30"
+                  >
+                    <Mail className="h-3.5 w-3.5 text-sky-300" />
+                    <span>{copy.rfqEmailButton}</span>
+                  </a>
+
+                  <a
+                    href={rfqPacket.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-testid="rfq-whatsapp-link"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-300/80 bg-gradient-to-r from-emerald-400 to-teal-400 px-3.5 py-2.5 text-xs font-bold text-slate-950 shadow-lg transition hover:brightness-110"
+                  >
+                    <MessageSquare className="h-3.5 w-3.5" />
+                    <span>{copy.rfqWhatsappButton}</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    data-testid="rfq-download-button"
+                    onClick={handleDownloadRfqMarkdown}
+                    className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-amber-300/60 bg-amber-400/15 px-3.5 py-2.5 text-xs font-semibold text-amber-100 transition hover:bg-amber-400/25"
+                  >
+                    <Download className="h-3.5 w-3.5 text-amber-300" />
+                    <span>{copy.rfqDownloadButton}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {toastMessage && (
         <div
           role="status"
           className="fixed right-6 bottom-6 z-50 flex items-center gap-2 rounded-2xl border border-emerald-400/50 bg-emerald-950/95 px-4 py-3 text-xs font-semibold text-emerald-100 shadow-2xl backdrop-blur-xl"
         >
           <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-          <span>{copy.exportSuccessToast}</span>
+          <span>{toastMessage}</span>
         </div>
       )}
     </div>

@@ -10,10 +10,12 @@ import {
   TOUR_WAYPOINT_ORDER,
   WAYPOINT_PITCH_CARDS,
   buildBidTechnicalFactSheet,
+  buildCustomShowroomRfq,
   normalizeStudioMediaList,
   parseShowroomQueryParams,
   resolveActiveStudioAsset,
   stepCameraWaypoint,
+  type CustomRfqInput,
 } from './showroomModel'
 
 describe('Track B Turnkey Presales 3D Showroom Model', () => {
@@ -151,5 +153,87 @@ describe('Track B Turnkey Presales 3D Showroom Model', () => {
     expect(zhDoc.content).toContain('沿海高盐雾 C5-M 重防腐晨曦一次调频工况')
     expect(zhDoc.content).toContain('PCS-TX-A1')
     expect(zhDoc.content).toContain('48 小时交钥匙 3D 定制展厅 vs 传统 Unity/UE 外包对比')
+  })
+
+  it('reports honest 2720×1530 studio resolution with zero 8K claims and aligns 8 × 12.50 MWh = 100.00 MWh twin-block capacity', () => {
+    const serializedCopyAndTables = JSON.stringify({
+      copy: SHOWROOM_COPY,
+      comparison: COMMERCIAL_COMPARISON_ROWS,
+      milestones: DELIVERY_MILESTONES,
+    })
+    expect(serializedCopyAndTables).not.toMatch(/8K/i)
+    expect(SHOWROOM_COPY.en.compareStudioLabel).toContain('2720×1530')
+    expect(SHOWROOM_COPY.zh.compareStudioLabel).toContain('2720×1530')
+    expect(SHOWROOM_COPY.en.studioFallbackBadge).toContain('2720×1530')
+    expect(SHOWROOM_COPY.zh.studioFallbackBadge).toContain('2720×1530')
+
+    expect(WAYPOINT_PITCH_CARDS.zoneA.primaryMetricValue).toContain('12.50 MWh')
+    expect(WAYPOINT_PITCH_CARDS.cabinCloseup.headlineEn).toContain('12.50MWh Twin-Block')
+    expect(WAYPOINT_PITCH_CARDS.cabinCloseup.headlineZh).toContain('12.50MWh')
+
+    const enFactSheet = buildBidTechnicalFactSheet({
+      lang: 'en',
+      climate: 'desert',
+      generatedAtIso: '2026-12-29T12:00:00.000Z',
+    })
+    expect(enFactSheet.content).not.toMatch(/8K/i)
+    expect(enFactSheet.content).not.toContain('5.015')
+    expect(enFactSheet.content).toContain('2720×1530')
+    expect(enFactSheet.content).toContain('8 × 12.50 MWh = 100.00 MWh')
+
+    const zhFactSheet = buildBidTechnicalFactSheet({
+      lang: 'zh',
+      climate: 'rainyNight',
+      generatedAtIso: '2026-12-29T12:00:00.000Z',
+    })
+    expect(zhFactSheet.content).not.toMatch(/8K/i)
+    expect(zhFactSheet.content).not.toContain('5.015')
+    expect(zhFactSheet.content).toContain('2720×1530')
+    expect(zhFactSheet.content).toContain('8 × 12.50 MWh = 100.00 MWh')
+  })
+
+  it('builds bilingual Custom 3D Showroom RFQ packets with mailto, wa.me WhatsApp deep link, and markdown filename', () => {
+    const sampleInput: CustomRfqInput = {
+      companyName: 'Hyperion Grid Storage',
+      contactEmailOrWechat: 'bids@hyperion-grid.io',
+      projectScale: '100MW / 200MWh',
+      targetRegionShow: 'MENA · Middle East Energy',
+      deliverySpeed: '48h-rush',
+      includeBrandSkin: true,
+      notes: 'DWG substation layout ready; booth 4K touch wall needed for Dubai.',
+    }
+
+    const whatsappPrefix = ['https:', '', 'wa.me', '?text='].join('/')
+
+    const enRfq = buildCustomShowroomRfq(sampleInput, 'en')
+    expect(enRfq.subject).toContain('Hyperion Grid Storage')
+    expect(enRfq.subject).toContain('100MW / 200MWh')
+    expect(enRfq.body).toContain('MENA · Middle East Energy')
+    expect(enRfq.body).toContain('48-Hour Rush Turnkey Delivery')
+    expect(enRfq.body).toContain('2720×1530')
+    expect(enRfq.body).toContain('8 × 12.50 MWh = 100.00 MWh')
+    expect(enRfq.mailtoHref.startsWith('mailto:')).toBe(true)
+    expect(decodeURIComponent(enRfq.mailtoHref)).toContain('Hyperion Grid Storage')
+    expect(enRfq.whatsappHref.startsWith(whatsappPrefix)).toBe(true)
+    expect(new URL(enRfq.whatsappHref).hostname).toBe('wa.me')
+    expect(new URL(enRfq.whatsappHref).searchParams.get('text')).toContain('bids@hyperion-grid.io')
+    expect(enRfq.filename).toBe('pascal-custom-3d-showroom-rfq-hyperion-grid-storage-en.md')
+
+    const zhRfq = buildCustomShowroomRfq(
+      {
+        ...sampleInput,
+        companyName: '海辰储能',
+        deliverySpeed: '5d-standard',
+        includeBrandSkin: false,
+      },
+      'zh'
+    )
+    expect(zhRfq.subject).toContain('海辰储能')
+    expect(zhRfq.body).toContain('5 个工作日标准定制排期')
+    expect(zhRfq.body).toContain('标准工业白中性集装箱涂装')
+    expect(zhRfq.mailtoHref.startsWith('mailto:')).toBe(true)
+    expect(zhRfq.whatsappHref.startsWith(whatsappPrefix)).toBe(true)
+    expect(new URL(zhRfq.whatsappHref).searchParams.get('text')).toContain('海辰储能')
+    expect(zhRfq.filename).toMatch(/^pascal-custom-3d-showroom-rfq-.*-zh\.md$/)
   })
 })

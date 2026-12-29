@@ -48,7 +48,7 @@ export function App() {
     let cancelled = false
     async function bootstrap() {
       try {
-        const sceneRes = await fetch('/data/bess-station-build.json')
+        const sceneRes = await fetch('./data/bess-station-build.json')
         if (!sceneRes.ok) {
           throw new Error(`Failed to load Pascal scene JSON (${sceneRes.status})`)
         }
@@ -56,7 +56,7 @@ export function App() {
         if (cancelled) return
         setSceneData(parsePascalScene(rawScene))
 
-        const manifestRes = await fetch('/data/bess-mcp-manifest.json').catch(() => null)
+        const manifestRes = await fetch('./data/bess-mcp-manifest.json').catch(() => null)
         if (manifestRes && manifestRes.ok) {
           const m = (await manifestRes.json()) as { toolCallCount?: number }
           if (!cancelled && typeof m.toolCallCount === 'number') {
@@ -64,7 +64,7 @@ export function App() {
           }
         }
 
-        const studioRes = await fetch('/data/studio-manifest.json').catch(() => null)
+        const studioRes = await fetch('./data/studio-manifest.json').catch(() => null)
         if (studioRes && studioRes.ok) {
           const sm = (await studioRes.json()) as StudioManifestPayload
           if (!cancelled) {
@@ -175,7 +175,7 @@ export function App() {
 
           <div className="flex items-center gap-2">
             <a
-              href="/models/bess-station.glb"
+              href="./models/bess-station.glb"
               download="bess-50mw-100mwh-pascal.glb"
               className="hidden md:inline-flex px-2 py-1 rounded border border-slate-800 bg-slate-900 text-[11px] font-mono text-emerald-300 hover:border-emerald-500/60"
             >
