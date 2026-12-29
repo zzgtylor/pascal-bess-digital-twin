@@ -162,4 +162,23 @@ describe('Track A Engineering & Safety SOP Digital Twin Engine', () => {
     expect(state.cameraWaypoint).toBe('fireLane')
     expect(state.rightTab).toBe('spatial_compliance')
   })
+
+  it('reports 0.00 MW on North Feeder QF01 and ~23.4 MW total station power when QF01 86-lockout trips on THERMAL_RUNAWAY', () => {
+    const state = trackAReducer(createInitialTrackAState(), {
+      type: 'INJECT_SCENARIO',
+      scenario: 'THERMAL_RUNAWAY',
+    })
+    const snap = evaluateTrackASnapshot({
+      scenario: state.scenario,
+      tick: 0,
+      completedSopIds: state.completedSopIds,
+      fieldPurgeActive: false,
+    })
+    expect(snap.gisBreakers.qf01Closed).toBe(false)
+    expect(snap.gisBreakers.northFeederMw).toBe(0)
+    expect(snap.telemetryById['PCS-TX-A2'].powerKw).toBe(0)
+    expect(snap.telemetryById['PCS-TX-A2'].acBreakerClosed).toBe(false)
+    expect(snap.totalActivePowerMw).toBeCloseTo(snap.gisBreakers.southFeederMw, 2)
+    expect(snap.totalActivePowerMw).toBeLessThan(25)
+  })
 })

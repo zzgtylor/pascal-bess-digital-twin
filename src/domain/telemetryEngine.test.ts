@@ -54,4 +54,20 @@ describe('BESS Digital Twin Domain & Pascal Scene Contract', () => {
     expect(reEntryGate?.completed).toBe(false)
     expect(reEntryGate?.lockedReasonEn).toContain('DO NOT OPEN')
   })
+
+  it('de-energizes the entire North 35kV feeder (PCS-TX-A1, PCS-TX-A2, BESS-A1..A4) when QF01 trips on THERMAL_RUNAWAY', () => {
+    const runaway = computeStationSnapshot('THERMAL_RUNAWAY', 0)
+    for (const northUnit of ['BESS-A1', 'BESS-A2', 'BESS-A3', 'BESS-A4', 'PCS-TX-A1', 'PCS-TX-A2'] as const) {
+      expect(runaway.telemetryById[northUnit].powerKw).toBe(0)
+      expect(runaway.telemetryById[northUnit].acBreakerClosed).toBe(false)
+    }
+    const southPowerMw =
+      (runaway.telemetryById['BESS-B1'].powerKw +
+        runaway.telemetryById['BESS-B2'].powerKw +
+        runaway.telemetryById['BESS-B3'].powerKw +
+        runaway.telemetryById['BESS-B4'].powerKw) /
+      1000
+    expect(runaway.totalActivePowerMw).toBeCloseTo(southPowerMw, 2)
+    expect(runaway.totalActivePowerMw).toBeCloseTo(23.4, 0)
+  })
 })
