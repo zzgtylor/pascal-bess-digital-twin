@@ -83,9 +83,9 @@ function buildProtectionTimeline(scenario: FaultScenarioId): ProtectionEvent[] {
         },
         {
           tOffsetMs: 82,
-          actor: 'PCS-TX-A1 & GIS-35KV QF01',
-          actionZh: 'PCS-TX-A1 紧急停机，35kV 进线断路器 QF01 联跳隔离北区故障馈线',
-          actionEn: 'PCS-TX-A1 emergency stop; 35kV GIS breaker QF01 tripped to isolate North feeder',
+          actor: 'PCS-TX-A1/A2 & GIS-35KV QF01',
+          actionZh: '35kV 北一馈线断路器 QF01 86 闭锁联跳，PCS-TX-A1/A2 停机隔离整个北区 Zone A (0.0 MW)，南区 Zone B QF02 (~23.4 MW) 持续支撑 35kV 母线',
+          actionEn: '35kV breaker QF01 86-lockout tripped; PCS-TX-A1/A2 stopped to isolate entire North Zone A (0.0 MW) while South Zone B QF02 (~23.4 MW) sustains the 35kV bus',
           standardRef: 'IEEE C37.2 86-Lockout Relay',
         },
         {
@@ -361,6 +361,14 @@ export function computeStationSnapshot(
         activeAlarmCode = 'INT-QF01-TRIP'
         activeAlarmTextZh = '受 35kV 北一馈线 QF01 联跳保护隔离，液冷边界防护维持运行'
         activeAlarmTextEn = 'Isolated by 35kV North Feeder QF01 inter-trip; boundary cooling maintained'
+      } else if (id === 'BESS-A3' || id === 'BESS-A4' || id === 'PCS-TX-A2') {
+        severity = 'warning'
+        powerKw = 0
+        dcContactorClosed = false
+        acBreakerClosed = false
+        activeAlarmCode = 'INT-QF01-TRIP'
+        activeAlarmTextZh = '受上游 35kV 北一馈线 QF01 86 闭锁跳闸解列隔离，站用辅电乙二醇液冷继续运行'
+        activeAlarmTextEn = 'Isolated by upstream 35kV North Feeder QF01 86-lockout trip; auxiliary station-service glycol cooling remains active'
       } else if (id === 'FIRE-PUMP') {
         severity = 'alarm'
         fireAgentReleased = true
@@ -370,8 +378,8 @@ export function computeStationSnapshot(
       } else if (id === 'GIS-35KV') {
         severity = 'warning'
         activeAlarmCode = 'PRT-86-LOCKOUT'
-        activeAlarmTextZh = '35kV QF01 馈线断路器 86 锁定继电器动作，南区与 A3/A4 继续支撑母线'
-        activeAlarmTextEn = '35kV breaker QF01 86-lockout active; Zone B & A3/A4 sustaining grid bus'
+        activeAlarmTextZh = '35kV 北一馈线 QF01 86 锁定继电器动作隔离整个北区 Zone A (0.0 MW)，南区 Zone B QF02 (~23.4 MW) 继续支撑 35kV 母线'
+        activeAlarmTextEn = '35kV North Feeder QF01 86-lockout isolated entire North Zone A (0.0 MW); South Zone B QF02 (~23.4 MW) sustaining 35kV bus'
       }
     }
 

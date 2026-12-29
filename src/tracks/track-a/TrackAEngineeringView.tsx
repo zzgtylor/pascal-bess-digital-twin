@@ -717,7 +717,7 @@ export function TrackAEngineeringView({ sceneData }: { sceneData: ParsedPascalSc
               cameraWaypoint={state.cameraWaypoint}
             />
 
-            <div className="absolute top-2.5 left-2.5 right-2.5 flex flex-wrap items-center justify-between gap-1.5 pointer-events-none">
+            <div className="absolute top-2.5 left-2.5 right-2.5 z-20 flex flex-wrap items-center justify-between gap-1.5 pointer-events-none">
               <div className="flex flex-wrap items-center gap-1 pointer-events-auto bg-slate-950/85 border border-slate-800 rounded p-1 backdrop-blur">
                 {WAYPOINT_ORDER.map((wp) => (
                   <button

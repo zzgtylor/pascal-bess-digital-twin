@@ -29,9 +29,15 @@ function readKioskFlag(): boolean {
   return params.get('kiosk') === '1'
 }
 
+function readInitialLang(): 'zh' | 'en' {
+  const params = new URLSearchParams(window.location.search)
+  return params.get('lang')?.toLowerCase() === 'en' ? 'en' : 'zh'
+}
+
 export function App() {
   const [track, setTrack] = useState<PortfolioTrackId>(readInitialTrack)
   const [kiosk, setKiosk] = useState<boolean>(readKioskFlag)
+  const [lang, setLang] = useState<'zh' | 'en'>(readInitialLang)
   const [sceneData, setSceneData] = useState<ParsedPascalScene | null>(null)
   const [studioMedia, setStudioMedia] = useState<StudioMediaAsset[]>(DEFAULT_STUDIO_MEDIA)
   const [pascalViewerUrl, setPascalViewerUrl] = useState<string | null>(null)
@@ -86,6 +92,9 @@ export function App() {
     setTrack(next)
     const url = new URL(window.location.href)
     url.searchParams.set('track', next)
+    if (lang === 'en') {
+      url.searchParams.set('lang', 'en')
+    }
     window.history.replaceState(null, '', url.toString())
   }
 
@@ -130,7 +139,9 @@ export function App() {
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              A · 敲门拿 Offer (工程 SOP 看板)
+              {lang === 'en'
+                ? 'A · Engineering & Safety SOP'
+                : 'A · 敲门拿 Offer (工程 SOP 看板)'}
             </button>
             <button
               type="button"
@@ -142,7 +153,9 @@ export function App() {
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              B · 卖定制服务 (双语售前 3D 展厅)
+              {lang === 'en'
+                ? 'B · Executive 3D Showroom'
+                : 'B · 卖定制服务 (双语售前 3D 展厅)'}
             </button>
             <button
               type="button"
@@ -154,7 +167,9 @@ export function App() {
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              C · 找合作破圈 (MCP → Studio → 孪生)
+              {lang === 'en'
+                ? 'C · MCP-to-Twin Pipeline'
+                : 'C · 找合作破圈 (MCP → Studio → 孪生)'}
             </button>
           </nav>
 
@@ -164,14 +179,14 @@ export function App() {
               download="bess-50mw-100mwh-pascal.glb"
               className="hidden md:inline-flex px-2 py-1 rounded border border-slate-800 bg-slate-900 text-[11px] font-mono text-emerald-300 hover:border-emerald-500/60"
             >
-              下载 GLB (3.5MB)
+              {lang === 'en' ? 'Download GLB (3.5MB)' : '下载 GLB (3.5MB)'}
             </a>
             <button
               type="button"
               onClick={() => setKiosk(true)}
               className="px-2 py-1 rounded border border-slate-800 bg-slate-900 text-[11px] text-slate-300 hover:border-slate-600 cursor-pointer"
             >
-              纯净全屏
+              {lang === 'en' ? 'Fullscreen Kiosk' : '纯净全屏'}
             </button>
           </div>
         </header>
@@ -183,7 +198,7 @@ export function App() {
           onClick={() => setKiosk(false)}
           className="fixed top-2.5 right-2.5 z-50 px-2 py-1 rounded bg-slate-950/75 border border-slate-700/70 text-[11px] text-slate-300 hover:text-white backdrop-blur cursor-pointer"
         >
-          显示作品集切换栏
+          {lang === 'en' ? 'Show Portfolio Bar' : '显示作品集切换栏'}
         </button>
       )}
 
@@ -194,6 +209,8 @@ export function App() {
             sceneData={sceneData}
             studioMedia={studioMedia}
             pascalViewerUrl={pascalViewerUrl}
+            externalLang={lang}
+            onLangChange={setLang}
           />
         )}
         {track === 'c' && (

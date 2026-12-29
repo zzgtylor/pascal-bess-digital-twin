@@ -106,6 +106,14 @@ async function main() {
     await page.waitForTimeout(1200)
     await page.screenshot({ path: path.join(DELIVERABLES, 'track-b-showroom-en.png') })
 
+    await page.getByRole('button', { name: /Compare: Live 3D/i }).click()
+    await page.waitForTimeout(500)
+    await page.screenshot({ path: path.join(DELIVERABLES, 'track-b-split-compare-en.png') })
+    await page.getByRole('button', { name: /Exit Split Compare/i }).click()
+    await page.getByRole('button', { name: /03.*Cabin Closeup/i }).click()
+    await page.waitForTimeout(1200)
+    await page.screenshot({ path: path.join(DELIVERABLES, 'track-b-cabin-closeup-en.png') })
+
     await page.goto(`${baseUrl}/?track=b&kiosk=1&tour=1`, { waitUntil: 'networkidle' })
     await page.waitForSelector('canvas', { timeout: 15000 })
     await page.waitForTimeout(800)

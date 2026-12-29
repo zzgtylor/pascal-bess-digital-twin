@@ -60,6 +60,8 @@ export interface TrackBShowroomViewProps {
   sceneData: ParsedPascalScene
   studioMedia: StudioMediaAsset[]
   pascalViewerUrl?: string | null
+  externalLang?: ShowroomLang
+  onLangChange?: (lang: ShowroomLang) => void
 }
 
 function ClimateIcon({ climate, className = 'h-4 w-4' }: { climate: ClimatePresetId; className?: string }) {
@@ -72,6 +74,8 @@ export function TrackBShowroomView({
   sceneData,
   studioMedia,
   pascalViewerUrl,
+  externalLang,
+  onLangChange,
 }: TrackBShowroomViewProps) {
   const initialQuery = useMemo(
     () =>
@@ -81,7 +85,10 @@ export function TrackBShowroomView({
     []
   )
 
-  const [lang, setLang] = useState<ShowroomLang>(initialQuery.lang)
+  const [internalLang, setInternalLang] = useState<ShowroomLang>(
+    externalLang ?? initialQuery.lang
+  )
+  const lang: ShowroomLang = externalLang ?? internalLang
   const [climate, setClimate] = useState<ClimatePresetId>(initialQuery.climate ?? 'desert')
   const [waypoint, setWaypoint] = useState<CameraWaypointId>('overview')
   const [tourActive, setTourActive] = useState<boolean>(initialQuery.autoTour)
@@ -160,7 +167,8 @@ export function TrackBShowroomView({
   }, [compareMode, handleSplitPointerMove])
 
   const handleToggleLanguage = (nextLang: ShowroomLang) => {
-    setLang(nextLang)
+    setInternalLang(nextLang)
+    onLangChange?.(nextLang)
     if (typeof window !== 'undefined') {
       const url = new URL(window.location.href)
       url.searchParams.set('lang', nextLang)
@@ -259,10 +267,10 @@ export function TrackBShowroomView({
             />
           </div>
 
-          <div className="absolute top-20 left-4 rounded-full border border-sky-400/40 bg-slate-950/85 px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-sky-200 shadow-lg backdrop-blur-md">
+          <div className="absolute top-56 left-4 rounded-full border border-sky-400/40 bg-slate-950/85 px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-sky-200 shadow-lg backdrop-blur-md">
             {copy.compareLive3dLabel}
           </div>
-          <div className="absolute top-20 right-4 rounded-full border border-amber-400/45 bg-slate-950/85 px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-amber-200 shadow-lg backdrop-blur-md">
+          <div className="absolute top-56 right-4 rounded-full border border-amber-400/45 bg-slate-950/85 px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-amber-200 shadow-lg backdrop-blur-md">
             {copy.compareStudioLabel} · {scenario.tempBadge}
           </div>
 
@@ -848,6 +856,8 @@ export function TrackBShowroomView({
                   asset={activeStudioAsset}
                   lang={lang}
                   preferVideo={true}
+                  showHudOverlay={false}
+                  showVideoControls={true}
                   className="h-full min-h-[360px] w-full"
                 />
               </div>

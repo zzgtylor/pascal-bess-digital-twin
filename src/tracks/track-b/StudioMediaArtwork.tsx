@@ -8,6 +8,7 @@ interface StudioMediaArtworkProps {
   className?: string
   preferVideo?: boolean
   showHudOverlay?: boolean
+  showVideoControls?: boolean
 }
 
 function ArchitecturalClimateSvg({ climate }: { climate: ClimatePresetId }) {
@@ -335,6 +336,7 @@ export function StudioMediaArtwork({
   className = '',
   preferVideo = false,
   showHudOverlay = true,
+  showVideoControls = false,
 }: StudioMediaArtworkProps) {
   const [imgState, setImgState] = useState<'loading' | 'loaded' | 'error'>('loading')
   const [videoFailed, setVideoFailed] = useState(false)
@@ -374,7 +376,7 @@ export function StudioMediaArtwork({
           loop
           muted
           playsInline
-          controls
+          controls={showVideoControls}
           onError={() => setVideoFailed(true)}
           className="absolute inset-0 h-full w-full object-cover"
         />

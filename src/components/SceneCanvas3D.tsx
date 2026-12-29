@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Html, Line, OrbitControls, RoundedBox } from '@react-three/drei'
 import * as THREE from 'three'
@@ -239,10 +239,49 @@ function PrimitiveShape({
   )
 }
 
+function DistanceScaledPin({
+  position,
+  worldPosition,
+  selected,
+  severity,
+  hasFocalUnit,
+  children,
+}: {
+  position: [number, number, number]
+  worldPosition: [number, number, number]
+  selected: boolean
+  severity: OperationalSeverity
+  hasFocalUnit: boolean
+  children: ReactNode
+}) {
+  const divRef = useRef<HTMLDivElement | null>(null)
+  const pinWorldPos = useMemo(
+    () => new THREE.Vector3(worldPosition[0], worldPosition[1], worldPosition[2]),
+    [worldPosition[0], worldPosition[1], worldPosition[2]]
+  )
+
+  useFrame(({ camera }) => {
+    const el = divRef.current
+    if (!el) return
+    const d = camera.position.distanceTo(pinWorldPos)
+    const clamped = Math.min(1.04, Math.max(0.76, 26 / Math.max(d, 1)))
+    el.style.transform = `scale(${clamped})`
+    el.style.opacity =
+      d < 8.5 && !selected && severity === 'normal' && hasFocalUnit ? '0.25' : '1'
+  })
+
+  return (
+    <Html position={position} center zIndexRange={[4, 0]}>
+      <div ref={divRef}>{children}</div>
+    </Html>
+  )
+}
+
 function ProceduralAssetGroup({
   item,
   telemetry,
   selected,
+  hasFocalUnit,
   renderStyle,
   climate,
   onSelect,
@@ -250,6 +289,7 @@ function ProceduralAssetGroup({
   item: ParsedProceduralItem
   telemetry?: EquipmentTelemetry
   selected: boolean
+  hasFocalUnit: boolean
   renderStyle: RenderStyleMode
   climate: ClimatePresetId
   onSelect: (id: EquipmentId | null) => void
@@ -309,7 +349,13 @@ function ProceduralAssetGroup({
       )}
 
       {eqId && renderStyle !== 'whitebox' && (
-        <Html position={[0, 3.55, 0]} center distanceFactor={28} zIndexRange={[10, 0]}>
+        <DistanceScaledPin
+          position={[0, 3.55, 0]}
+          worldPosition={[item.position[0], item.position[1] + 3.55, item.position[2]]}
+          selected={selected}
+          severity={severity}
+          hasFocalUnit={hasFocalUnit}
+        >
           <button
             type="button"
             onClick={(e) => {
@@ -335,7 +381,7 @@ function ProceduralAssetGroup({
                 ? ` · ${(telemetry.powerKw / 1000).toFixed(1)}MW`
                 : ''}
           </button>
-        </Html>
+        </DistanceScaledPin>
       )}
     </group>
   )
@@ -463,7 +509,7 @@ function ComplianceRulersOverlay() {
         return (
           <group key={rule.id}>
             <Line points={[rule.fromPoint, rule.toPoint]} color="#38bdf8" lineWidth={2.5} />
-            <Html position={mid} center distanceFactor={26} zIndexRange={[20, 0]}>
+            <Html position={mid} center zIndexRange={[6, 0]}>
               <div className="px-2 py-0.5 rounded bg-sky-950/95 border border-sky-400 text-sky-100 text-[10px] font-mono whitespace-nowrap shadow">
                 {rule.measuredM.toFixed(2)}m ≥ {rule.requiredMinM.toFixed(1)}m
               </div>
@@ -492,19 +538,27 @@ export function SceneCanvas3D({
   const whitebox = renderStyle === 'whitebox'
   const wetGround = renderStyle === 'showroom' && climate === 'rainyNight'
 
+  const hasFocalUnit = useMemo(
+    () =>
+      selectedId !== null ||
+      Object.values(telemetryById).some((t) => t.severity !== 'normal'),
+    [selectedId, telemetryById]
+  )
+
   const buildingPins: Array<{ id: EquipmentId; pos: [number, number, number] }> = [
     { id: 'GIS-35KV', pos: [-17.75, 4.75, -9.5] },
     { id: 'FIRE-PUMP', pos: [-18.5, 4.15, 9.5] },
   ]
 
   return (
-    <Canvas
-      shadows
-      dpr={[1, 2]}
-      gl={{ preserveDrawingBuffer: true, antialias: true }}
-      camera={{ position: [32, 24, 30], fov: 42, near: 0.2, far: 240 }}
-      onPointerMissed={() => onSelect(null)}
-    >
+    <div className="relative h-full w-full overflow-hidden isolate">
+      <Canvas
+        shadows
+        dpr={[1, 2]}
+        gl={{ preserveDrawingBuffer: true, antialias: true }}
+        camera={{ position: [32, 24, 30], fov: 42, near: 0.2, far: 240 }}
+        onPointerMissed={() => onSelect(null)}
+      >
       <color attach="background" args={[theme.bg]} />
       <fog attach="fog" args={[theme.fog, 48, 135]} />
 
@@ -614,6 +668,7 @@ export function SceneCanvas3D({
           item={item}
           telemetry={item.equipmentId ? telemetryById[item.equipmentId] : undefined}
           selected={item.equipmentId !== null && item.equipmentId === selectedId}
+          hasFocalUnit={hasFocalUnit}
           renderStyle={renderStyle}
           climate={climate}
           onSelect={onSelect}
@@ -626,7 +681,14 @@ export function SceneCanvas3D({
           const sev = t?.severity ?? 'normal'
           const sel = selectedId === bp.id
           return (
-            <Html key={bp.id} position={bp.pos} center distanceFactor={28} zIndexRange={[10, 0]}>
+            <DistanceScaledPin
+              key={bp.id}
+              position={bp.pos}
+              worldPosition={bp.pos}
+              selected={sel}
+              severity={sev}
+              hasFocalUnit={hasFocalUnit}
+            >
               <button
                 type="button"
                 onClick={(e) => {
@@ -645,7 +707,7 @@ export function SceneCanvas3D({
               >
                 {bp.id}
               </button>
-            </Html>
+            </DistanceScaledPin>
           )
         })}
 
@@ -664,6 +726,7 @@ export function SceneCanvas3D({
         minDistance={6}
         maxDistance={85}
       />
-    </Canvas>
+      </Canvas>
+    </div>
   )
 }
