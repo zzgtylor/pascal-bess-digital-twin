@@ -203,7 +203,7 @@ describe('Track B Turnkey Presales 3D Showroom Model', () => {
       notes: 'DWG substation layout ready; booth 4K touch wall needed for Dubai.',
     }
 
-    const whatsappPrefix = ['https:', '', 'wa.me', '?text='].join('/')
+    const whatsappPrefix = ['https:', '', 'wa.me', '16468015872?text='].join('/')
 
     const enRfq = buildCustomShowroomRfq(sampleInput, 'en')
     expect(enRfq.subject).toContain('Hyperion Grid Storage')
@@ -212,10 +212,11 @@ describe('Track B Turnkey Presales 3D Showroom Model', () => {
     expect(enRfq.body).toContain('48-Hour Rush Turnkey Delivery')
     expect(enRfq.body).toContain('2720×1530')
     expect(enRfq.body).toContain('8 × 12.50 MWh = 100.00 MWh')
-    expect(enRfq.mailtoHref.startsWith('mailto:')).toBe(true)
+    expect(enRfq.mailtoHref.startsWith('mailto:fiee973939@gmail.com?subject=')).toBe(true)
     expect(decodeURIComponent(enRfq.mailtoHref)).toContain('Hyperion Grid Storage')
     expect(enRfq.whatsappHref.startsWith(whatsappPrefix)).toBe(true)
     expect(new URL(enRfq.whatsappHref).hostname).toBe('wa.me')
+    expect(new URL(enRfq.whatsappHref).pathname).toBe('/16468015872')
     expect(new URL(enRfq.whatsappHref).searchParams.get('text')).toContain('bids@hyperion-grid.io')
     expect(enRfq.filename).toBe('pascal-custom-3d-showroom-rfq-hyperion-grid-storage-en.md')
 
@@ -231,7 +232,7 @@ describe('Track B Turnkey Presales 3D Showroom Model', () => {
     expect(zhRfq.subject).toContain('海辰储能')
     expect(zhRfq.body).toContain('5 个工作日标准定制排期')
     expect(zhRfq.body).toContain('标准工业白中性集装箱涂装')
-    expect(zhRfq.mailtoHref.startsWith('mailto:')).toBe(true)
+    expect(zhRfq.mailtoHref.startsWith('mailto:fiee973939@gmail.com?subject=')).toBe(true)
     expect(zhRfq.whatsappHref.startsWith(whatsappPrefix)).toBe(true)
     expect(new URL(zhRfq.whatsappHref).searchParams.get('text')).toContain('海辰储能')
     expect(zhRfq.filename).toMatch(/^pascal-custom-3d-showroom-rfq-.*-zh\.md$/)
@@ -262,6 +263,8 @@ describe('Track B Turnkey Presales 3D Showroom Model', () => {
       },
       'en'
     )
-    expect(rfq.mailtoHref.startsWith('mailto:?subject=')).toBe(true)
+    const expectedWhatsappPrefix = ['https:', '', 'wa.me', '16468015872?text='].join('/')
+    expect(rfq.mailtoHref.startsWith('mailto:fiee973939@gmail.com?subject=')).toBe(true)
+    expect(rfq.whatsappHref.startsWith(expectedWhatsappPrefix)).toBe(true)
   })
 })

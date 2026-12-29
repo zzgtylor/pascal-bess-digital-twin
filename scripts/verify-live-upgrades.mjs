@@ -182,15 +182,15 @@ async function main() {
       }
     })
     console.log('[Verify Track B Custom RFQ]', JSON.stringify({
-      mailtoStartsClean: rfqCheck.mailtoHref?.startsWith('mailto:?subject='),
-      hasWa: Boolean(rfqCheck.waHref),
+      mailtoRouted: rfqCheck.mailtoHref?.startsWith('mailto:fiee973939@gmail.com?subject='),
+      waRouted: rfqCheck.waHref?.startsWith('https://wa.me/16468015872?text='),
       hasBrandPreview: rfqCheck.hasBrandPreview,
     }))
-    if (!rfqCheck.mailtoHref?.startsWith('mailto:?subject=')) {
-      failures.push(`Expected clean mailto:?subject=, got ${rfqCheck.mailtoHref}`)
+    if (!rfqCheck.mailtoHref?.startsWith('mailto:fiee973939@gmail.com?subject=')) {
+      failures.push(`Expected mailto:fiee973939@gmail.com?subject=, got ${rfqCheck.mailtoHref}`)
     }
-    if (!rfqCheck.waHref || !rfqCheck.hasBrandPreview) {
-      failures.push('Track B RFQ missing wa.me link or live brand preview')
+    if (!rfqCheck.waHref?.startsWith('https://wa.me/16468015872?text=') || !rfqCheck.hasBrandPreview) {
+      failures.push(`Track B RFQ missing routed wa.me/16468015872 link or live brand preview: ${rfqCheck.waHref}`)
     }
 
     if (CAPTURE) {
