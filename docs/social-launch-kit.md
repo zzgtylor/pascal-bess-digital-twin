@@ -37,7 +37,7 @@ Most 3D industrial demos break the moment an engineer asks about fire clearances
 
 Instead of black-box meshes, each industrial unit is a Pascal v1 parametric JSON recipe validated under a 2,400-triangle budget via `validate_design`:
 
-* 8x 5.015 MWh 20ft LFP cabins (60 kW glycol chiller, 12 rack doors, 4 NFPA 68 roof vents, status beacon)
+* 8x 12.50 MWh twin liquid-cooled LFP blocks (`100.00 MWh` total across two `50.00 MWh` fire zones, 60 kW glycol chiller, 12 rack doors, 4 NFPA 68 roof vents, status beacon)
 * 4x 12.5 MW dual-PCS + 35 kV step-up transformer skids
 * 35 kV GIS building, FK-5-1-12 fire pump room, and 4x 7.5 m thermal CCTV masts
 
@@ -54,11 +54,12 @@ Clone it, rerun the 39-call MCP generator locally, or fork the pattern for data 
 `npm install && npm run mcp:build && npm run dev`
 
 Three built-in modes in one repo:
-* `?track=a` Engineering compliance & locked SOPs
-* `?track=b` Multi-climate presales showroom
-* `?track=c` Agent-to-3D MCP pipeline & 30s reel
+* `?track=a` Engineering compliance, IEC 61850 replay, and locked SOPs
+* `?track=b&lang=en` Multi-climate presales showroom and custom RFQ builder
+* `?track=c&autoplay=1` Agent-to-3D MCP pipeline and 30s reel
 
-Repo link: `<GITHUB_REPO_URL>`
+Live web twin: https://zzgtylor.github.io/pascal-bess-digital-twin/?track=c&autoplay=1
+GitHub repo: https://github.com/zzgtylor/pascal-bess-digital-twin
 Live Pascal 3D scene: https://editor.pascal.app/viewer/project_oQ9kVWbaKbanLXNS
 
 ## 中文发布文案（X / 小红书技术向）
@@ -75,7 +76,7 @@ Live Pascal 3D scene: https://editor.pascal.app/viewer/project_oQ9kVWbaKbanLXNS
 
 整套开源仓库用同一份 51 节点 Pascal 场景图跑通了三个阶段：
 
-1. Agent -> Pascal MCP 白模建站：自动划分南北两个防火分区（中央隔离带 9.16 m、舱变间距 6.07 m、环形消防车道 4.50 m），通过 `validate_design` 校验 5.015 MWh 液冷电池舱、12.5 MW 升压变流一体撬与 7.5 m 监控灯杆的参数化几何配方（单资产不超过 2,400 三角面），`verify_scene` 零告警、零碰撞导出。
+1. Agent 调用 Pascal MCP 白模建站：自动划分南北两个 50.00 MWh 防火分区（中央隔离带 9.16 m、舱变间距 6.07 m、环形消防车道 4.50 m），通过 `validate_design` 校验 8 组 12.50 MWh 双舱液冷电池单元、12.5 MW 升压变流一体撬与 7.5 m 监控灯杆的参数化几何配方（单资产不超过 2,400 三角面），`verify_scene` 零告警、零碰撞导出。
 2. Pascal Max Studio 实景对比帘：同一视角下拖拽对比实时 WebGL 场景与戈壁 48°C 高温黄昏、北欧雨夜泛光巡检渲染图。
 3. IEC 61850 毫秒级故障数字孪生：一键注入 `BESS-A2` 电芯热失控（138.6°C / H2 340 ppm），实时复现 `18 ms` 高压直流接触器分断、`82 ms` 35 kV 进线 `QF01` 联跳隔离、`650 ms` 全氟己酮（FK-5-1-12）喷放全过程。
 
@@ -86,4 +87,4 @@ Live Pascal 3D scene: https://editor.pascal.app/viewer/project_oQ9kVWbaKbanLXNS
 `npm run dev`
 `npm test`
 
-打开 `?track=c&autoplay=1` 即可自动播放完整 30 秒三阶段对比演示。欢迎做 AI Agent、MCP 工具链、储能 EMS 与工业数字孪生的朋友交流合作。
+打开 https://zzgtylor.github.io/pascal-bess-digital-twin/?track=c&autoplay=1 即可在线自动播放完整 30 秒三阶段对比演示。开源仓库地址见 https://github.com/zzgtylor/pascal-bess-digital-twin 。欢迎做 AI Agent、MCP 工具链、储能 EMS 与工业数字孪生的朋友交流合作。

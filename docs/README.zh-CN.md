@@ -4,6 +4,10 @@
 
 语言: [English](../README.md) | 简体中文
 
+在线交互演示: [方向 A 工程故障 SOP 看板](https://zzgtylor.github.io/pascal-bess-digital-twin/?track=a) | [方向 B 双语售前 3D 展厅](https://zzgtylor.github.io/pascal-bess-digital-twin/?track=b&lang=en) | [方向 C 30 秒 MCP 对比管线](https://zzgtylor.github.io/pascal-bess-digital-twin/?track=c&autoplay=1)
+
+云端 Pascal 3D 场景: [Pascal Cloud Viewer](https://editor.pascal.app/viewer/project_oQ9kVWbaKbanLXNS) | [Pascal Community Page](https://editor.pascal.app/community/p/project_oQ9kVWbaKbanLXNS)
+
 ## 项目概览
 
 `scripts/build-bess-mcp.mjs` 通过标准输入输出启动 `npx -y @pascal-app/cli mcp connect` JSON-RPC 2.0 会话，执行 39 次确定性 MCP 工具调用，从零构建 52 m x 38 m 储能站区围栏、35 kV GIS 中控楼与全氟己酮消防泵房，校验 3 类参数化工业设备配方（单资产三角面预算不超过 2,400），布置 16 台户外设备，通过 `verify_scene` 零告警与 `check_collisions` 零碰撞校验，并导出包含 51 个节点的场景图 `public/data/bess-station-build.json`。
@@ -45,8 +49,8 @@
 
 | URL 参数 | 目标场景 | 源码目录 | 核心能力 |
 | :--- | :--- | :--- | :--- |
-| `?track=a` | 工程合规校核与 SCADA 故障演练 | `src/tracks/track-a/` | GB 51048 与 NFPA 855 三维间距标尺、3 类故障注入、毫秒级联跳时序与硬件防误闭锁 SOP |
-| `?track=b` | 售前定制展厅与多气候工况切换 | `src/tracks/track-b/` | 6 个预设机位漫游，支持戈壁 48°C 高温、北欧雨夜泛光巡检、沿海 C5 防腐晨曦三种工况 |
+| `?track=a` | 工程合规校核与 SCADA 故障演练 | `src/tracks/track-a/` | GB 51048 与 NFPA 855 三维间距标尺、IEC 61850 毫秒级事件单步回放、30 分钟静置观察倒计时、演练报告导出与硬件防误闭锁 SOP |
+| `?track=b` | 售前定制展厅与多气候工况切换 | `src/tracks/track-b/` | 6 机位漫游、三气候 2720x1530 Studio 实景分屏对比帘、定制询价单生成器与 `.md` 投标技术规格书导出 |
 | `?track=c` | 开源 Agent-to-3D MCP 管线与对比帘 | `src/tracks/track-c/` | 三阶段切换（MCP 白模终端流、Studio 前后拖拽对比帘、一键触发 `BESS-A2` 热失控联跳） |
 | `?track=c&autoplay=1` | 30 秒确定性录屏演示模式 | `src/tracks/track-c/` | 自动按 0 至 9 秒白模建站、9 至 19 秒双工况对比帘、19 至 30 秒 `CRIT-TR-999` 毫秒级跳闸推进 |
 

@@ -4,6 +4,8 @@ An open-source 50 MW, 100 MWh grid-scale liquid-cooled battery energy storage di
 
 Language: English | [简体中文](docs/README.zh-CN.md)
 
+Live web digital twin: [Track A Engineering SOP](https://zzgtylor.github.io/pascal-bess-digital-twin/?track=a) | [Track B Presales Showroom](https://zzgtylor.github.io/pascal-bess-digital-twin/?track=b&lang=en) | [Track C 30s MCP Pipeline](https://zzgtylor.github.io/pascal-bess-digital-twin/?track=c&autoplay=1)
+
 Live hosted Pascal 3D scene: [Pascal Cloud Viewer](https://editor.pascal.app/viewer/project_oQ9kVWbaKbanLXNS) | [Pascal Community Page](https://editor.pascal.app/community/p/project_oQ9kVWbaKbanLXNS)
 
 ## What this repository builds
@@ -62,8 +64,8 @@ Open `http://127.0.0.1:5173` with a query string to inspect each built-in track.
 
 | URL query | Track purpose | Source directory | Key capabilities |
 | :--- | :--- | :--- | :--- |
-| `?track=a` | Engineering compliance and SCADA fault operations | `src/tracks/track-a/` | GB 51048 and NFPA 855 3D clearance rulers, three IEC 61850 fault drills, millisecond protection timelines, and hardware-interlocked SOP checklists |
-| `?track=b` | Presales custom showroom and climate configurator | `src/tracks/track-b/` | Live 3D camera tours across six substation waypoints paired with Desert 48°C, Nordic Rainy Night, and Coastal C5 Dawn Studio plates |
+| `?track=a` | Engineering compliance and SCADA fault operations | `src/tracks/track-a/` | GB 51048 and NFPA 855 3D clearance rulers, IEC 61850 millisecond event replay, 30-minute holdout countdown, fault drill Markdown export, and hardware-interlocked SOP checklists |
+| `?track=b` | Presales custom showroom and climate configurator | `src/tracks/track-b/` | Live 3D camera tours across six substation waypoints, 2720x1530 Studio split compare across three climates, and a custom showroom RFQ inquiry builder |
 | `?track=c` | Open-source Agent-to-3D MCP pipeline and split-curtain morph | `src/tracks/track-c/` | 3-stage switcher across MCP whitebox JSON-RPC trace, draggable Studio split curtain, and 1-click `BESS-A2` thermal runaway isolation |
 | `?track=c&autoplay=1` | Deterministic 30-second capture reel | `src/tracks/track-c/` | Automated 30-second sequence sweeping whitebox trace (0s to 9s), Studio split curtain (9s to 19s), and `CRIT-TR-999` trip cascade (19s to 30s) |
 
@@ -81,7 +83,7 @@ Every coordinate in `public/data/bess-station-build.json` and `src/domain/statio
 
 The compound holds 14 monitored primary assets and 4 perimeter lighting masts:
 
-* Eight 20-foot liquid-cooled LFP battery cabins (`BESS-A1` through `BESS-A4` in North Fire Zone A, `BESS-B1` through `BESS-B4` in South Fire Zone B), rated at `5,015 kWh` and `1,331.2 V DC` each.
+* Eight twin-container liquid-cooled LFP battery blocks (`BESS-A1` through `BESS-A4` in North Fire Zone A, `BESS-B1` through `BESS-B4` in South Fire Zone B), rated at `12,500 kWh` (`12.50 MWh`) and `1,331.2 V DC` each, totaling `100.00 MWh` across two `50.00 MWh` fire compartments.
 * Four integrated power conversion skids (`PCS-TX-A1`, `PCS-TX-A2`, `PCS-TX-B1`, `PCS-TX-B2`), each pairing two `6.25 MW` grid-forming inverters with a `12.5 MVA` 35 kV oil-immersed transformer.
 * One `35 kV` SF6-free GIS and SCADA control building (`GIS-35KV`, `9.5 m x 10.0 m x 4.2 m`).
 * One perfluorohexanone (`FK-5-1-12`) and high-pressure water-mist fire pump house (`FIRE-PUMP`, `8.0 m x 8.0 m x 3.6 m`).
