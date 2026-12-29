@@ -8,6 +8,8 @@ Live web digital twin: [Track A Engineering SOP](https://zzgtylor.github.io/pasc
 
 Live hosted Pascal 3D scene: [Pascal Cloud Viewer](https://editor.pascal.app/viewer/project_oQ9kVWbaKbanLXNS) | [Pascal Community Page](https://editor.pascal.app/community/p/project_oQ9kVWbaKbanLXNS)
 
+Author & Custom 3D Twin Inquiries: X [@ZzgTylor](https://x.com/ZzgTylor) | Email [fiee973939@gmail.com](mailto:fiee973939@gmail.com) | WhatsApp / Tel [+1 (646) 801-5872](https://wa.me/16468015872)
+
 ## What this repository builds
 
 `scripts/build-bess-mcp.mjs` spawns `npx -y @pascal-app/cli mcp connect` over standard input and output using JSON-RPC 2.0. In 39 deterministic MCP tool calls, the script constructs a 52 m by 38 m fenced substation compound, validates three parametric equipment recipes under a 2,400-triangle budget per asset, places 16 industrial units, verifies zero scene issues and zero plan collisions, and exports a 51-node Pascal scene graph to `public/data/bess-station-build.json`.

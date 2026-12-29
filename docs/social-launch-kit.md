@@ -61,6 +61,7 @@ Three built-in modes in one repo:
 Live web twin: https://zzgtylor.github.io/pascal-bess-digital-twin/?track=c&autoplay=1
 GitHub repo: https://github.com/zzgtylor/pascal-bess-digital-twin
 Live Pascal 3D scene: https://editor.pascal.app/viewer/project_oQ9kVWbaKbanLXNS
+Author & custom BESS twin inquiries: https://x.com/ZzgTylor | fiee973939@gmail.com | WhatsApp +1 (646) 801-5872 (https://wa.me/16468015872)
 
 ## 中文发布文案（X / 小红书技术向）
 
@@ -87,4 +88,9 @@ Live Pascal 3D scene: https://editor.pascal.app/viewer/project_oQ9kVWbaKbanLXNS
 `npm run dev`
 `npm test`
 
-打开 https://zzgtylor.github.io/pascal-bess-digital-twin/?track=c&autoplay=1 即可在线自动播放完整 30 秒三阶段对比演示。开源仓库地址见 https://github.com/zzgtylor/pascal-bess-digital-twin 。欢迎做 AI Agent、MCP 工具链、储能 EMS 与工业数字孪生的朋友交流合作。
+打开 https://zzgtylor.github.io/pascal-bess-digital-twin/?track=c&autoplay=1 即可在线自动播放完整 30 秒三阶段对比演示。开源仓库地址见 https://github.com/zzgtylor/pascal-bess-digital-twin 。
+
+欢迎做 AI Agent、MCP 工具链、储能 EMS 与工业数字孪生的朋友交流合作：
+* X (Twitter): https://x.com/ZzgTylor
+* 邮箱: fiee973939@gmail.com
+* WhatsApp / 电话: +1 (646) 801-5872 (https://wa.me/16468015872)

@@ -8,6 +8,8 @@
 
 云端 Pascal 3D 场景: [Pascal Cloud Viewer](https://editor.pascal.app/viewer/project_oQ9kVWbaKbanLXNS) | [Pascal Community Page](https://editor.pascal.app/community/p/project_oQ9kVWbaKbanLXNS)
 
+作者与定制合作联系: X [@ZzgTylor](https://x.com/ZzgTylor) | 邮箱 [fiee973939@gmail.com](mailto:fiee973939@gmail.com) | WhatsApp / 电话 [+1 (646) 801-5872](https://wa.me/16468015872)
+
 ## 项目概览
 
 `scripts/build-bess-mcp.mjs` 通过标准输入输出启动 `npx -y @pascal-app/cli mcp connect` JSON-RPC 2.0 会话，执行 39 次确定性 MCP 工具调用，从零构建 52 m x 38 m 储能站区围栏、35 kV GIS 中控楼与全氟己酮消防泵房，校验 3 类参数化工业设备配方（单资产三角面预算不超过 2,400），布置 16 台户外设备，通过 `verify_scene` 零告警与 `check_collisions` 零碰撞校验，并导出包含 51 个节点的场景图 `public/data/bess-station-build.json`。

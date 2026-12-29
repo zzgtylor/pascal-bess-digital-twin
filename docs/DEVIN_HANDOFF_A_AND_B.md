@@ -41,6 +41,7 @@
 - 公网方向 B（发给海外售前客户）：https://zzgtylor.github.io/pascal-bess-digital-twin/?track=b&lang=en
 - 公网方向 C（社媒传播与 30 秒自动演示）：https://zzgtylor.github.io/pascal-bess-digital-twin/?track=c&autoplay=1
 - 云端 Pascal 3D 场站查看器：https://editor.pascal.app/viewer/project_oQ9kVWbaKbanLXNS
+- 作者与商务直连：X https://x.com/ZzgTylor | 邮箱 fiee973939@gmail.com | WhatsApp / 电话 +1 (646) 801-5872 (https://wa.me/16468015872)
 
 本地运行命令（需 Node.js >= 20）：
 

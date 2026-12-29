@@ -267,4 +267,34 @@ describe('Track B Turnkey Presales 3D Showroom Model', () => {
     expect(rfq.mailtoHref.startsWith('mailto:fiee973939@gmail.com?subject=')).toBe(true)
     expect(rfq.whatsappHref.startsWith(expectedWhatsappPrefix)).toBe(true)
   })
+
+  it('includes @ZzgTylor X profile contact in exported Bid Fact Sheet and Custom Showroom RFQ markdown', () => {
+    const enSheet = buildBidTechnicalFactSheet({
+      lang: 'en',
+      climate: 'desert',
+      generatedAtIso: '2026-12-29T12:00:00.000Z',
+    })
+    const zhSheet = buildBidTechnicalFactSheet({
+      lang: 'zh',
+      climate: 'desert',
+      generatedAtIso: '2026-12-29T12:00:00.000Z',
+    })
+    expect(enSheet.content).toContain('@ZzgTylor')
+    expect(enSheet.content).toContain('x.com/ZzgTylor')
+    expect(zhSheet.content).toContain('@ZzgTylor')
+
+    const rfqEn = buildCustomShowroomRfq(
+      {
+        companyName: 'Solaris Storage',
+        contactEmailOrWechat: 'team@solaris.example',
+        projectScale: '50MW / 100MWh',
+        targetRegionShow: 'North America · RE+',
+        deliverySpeed: '48h-rush',
+        includeBrandSkin: true,
+        notes: '',
+      },
+      'en'
+    )
+    expect(rfqEn.body).toContain('@ZzgTylor')
+  })
 })

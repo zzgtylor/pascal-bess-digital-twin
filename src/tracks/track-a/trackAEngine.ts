@@ -1091,6 +1091,11 @@ export function buildFaultDrillReportMarkdown(
     '## 5. GB 51048 / NFPA 855 三维坐标防火间距审计 (3D Clearance Provenance)',
     clearanceSection,
     '',
+    '## 6. 工程作者与技术交流联系卡 (Engineering Author Contact)',
+    '- **Email**: fiee973939@gmail.com',
+    '- **Phone / WhatsApp**: +1 (646) 801-5872 (wa.me/16468015872)',
+    '- **X (Twitter)**: @ZzgTylor (x.com/ZzgTylor)',
+    '',
   ].join('\n')
 }
 

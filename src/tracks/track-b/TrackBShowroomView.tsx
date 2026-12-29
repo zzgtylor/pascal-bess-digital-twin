@@ -50,12 +50,17 @@ import {
   COMMERCIAL_COMPARISON_ROWS,
   DEFAULT_CUSTOM_RFQ_INPUT,
   DELIVERY_MILESTONES,
+  PRESALES_PHONE_DISPLAY,
+  PRESALES_RFQ_RECIPIENT,
+  PRESALES_X_HANDLE,
+  PRESALES_X_URL,
   RFQ_PROJECT_SCALES,
   RFQ_TARGET_REGION_SHOWS,
   SHOWROOM_COPY,
   TOUR_INTERVAL_MS,
   TOUR_WAYPOINT_ORDER,
   WAYPOINT_PITCH_CARDS,
+  WHATSAPP_SHARE_BASE,
   buildBidTechnicalFactSheet,
   buildCustomShowroomRfq,
   normalizeStudioMediaList,
@@ -1141,8 +1146,29 @@ export function TrackBShowroomView({
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-slate-900/95 px-6 py-4">
-              <div className="text-xs text-slate-400">
-                {lang === 'en' ? scenario.headlineEn : scenario.headlineZh} · 50MW / 100MWh
+              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300 font-mono">
+                <a
+                  href={`mailto:${PRESALES_RFQ_RECIPIENT}`}
+                  className="rounded border border-slate-700 bg-slate-800/80 px-2 py-1 hover:border-sky-400/60 text-sky-200"
+                >
+                  {PRESALES_RFQ_RECIPIENT}
+                </a>
+                <a
+                  href={WHATSAPP_SHARE_BASE}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded border border-slate-700 bg-slate-800/80 px-2 py-1 hover:border-emerald-400/60 text-emerald-200"
+                >
+                  WhatsApp {PRESALES_PHONE_DISPLAY}
+                </a>
+                <a
+                  href={PRESALES_X_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded border border-slate-700 bg-slate-800/80 px-2 py-1 hover:border-cyan-400/60 text-cyan-200"
+                >
+                  X {PRESALES_X_HANDLE}
+                </a>
               </div>
               <div className="flex flex-wrap items-center gap-2.5">
                 <button
@@ -1454,6 +1480,32 @@ export function TrackBShowroomView({
                     <Download className="h-3.5 w-3.5 text-amber-300" />
                     <span>{copy.rfqDownloadButton}</span>
                   </button>
+                </div>
+
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-slate-900/80 px-3 py-2 font-mono text-[11px] text-slate-300">
+                  <a
+                    href={`mailto:${PRESALES_RFQ_RECIPIENT}`}
+                    className="text-sky-300 hover:underline"
+                  >
+                    {PRESALES_RFQ_RECIPIENT}
+                  </a>
+                  <a
+                    href={WHATSAPP_SHARE_BASE}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-emerald-300 hover:underline"
+                  >
+                    {PRESALES_PHONE_DISPLAY}
+                  </a>
+                  <a
+                    href={PRESALES_X_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-testid="rfq-x-link"
+                    className="text-cyan-300 hover:underline"
+                  >
+                    X {PRESALES_X_HANDLE}
+                  </a>
                 </div>
               </div>
             </div>

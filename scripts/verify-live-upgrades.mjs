@@ -168,22 +168,23 @@ async function main() {
     await page.waitForTimeout(300)
 
     const rfqCheck = await page.evaluate(() => {
-      const mailLink = Array.from(document.querySelectorAll('a')).find((a) =>
-        a.getAttribute('href')?.startsWith('mailto:')
-      )
-      const waLink = Array.from(document.querySelectorAll('a')).find((a) =>
-        a.getAttribute('href')?.includes('wa.me')
-      )
+      const mailLink = document.querySelector('[data-testid="rfq-email-link"]')
+      const waLink = document.querySelector('[data-testid="rfq-whatsapp-link"]')
+      const xLink =
+        document.querySelector('[data-testid="rfq-x-link"]') ??
+        document.querySelector('[data-testid="top-contact-x"]')
       const bodyText = document.body.innerText
       return {
         mailtoHref: mailLink?.getAttribute('href') ?? null,
         waHref: waLink?.getAttribute('href') ?? null,
+        xHref: xLink?.getAttribute('href') ?? null,
         hasBrandPreview: bodyText.includes('Hyperion Grid Storage'),
       }
     })
     console.log('[Verify Track B Custom RFQ]', JSON.stringify({
       mailtoRouted: rfqCheck.mailtoHref?.startsWith('mailto:fiee973939@gmail.com?subject='),
       waRouted: rfqCheck.waHref?.startsWith('https://wa.me/16468015872?text='),
+      xRouted: rfqCheck.xHref === 'https://x.com/ZzgTylor',
       hasBrandPreview: rfqCheck.hasBrandPreview,
     }))
     if (!rfqCheck.mailtoHref?.startsWith('mailto:fiee973939@gmail.com?subject=')) {
@@ -191,6 +192,9 @@ async function main() {
     }
     if (!rfqCheck.waHref?.startsWith('https://wa.me/16468015872?text=') || !rfqCheck.hasBrandPreview) {
       failures.push(`Track B RFQ missing routed wa.me/16468015872 link or live brand preview: ${rfqCheck.waHref}`)
+    }
+    if (rfqCheck.xHref !== 'https://x.com/ZzgTylor') {
+      failures.push(`Expected X profile link https://x.com/ZzgTylor, got ${rfqCheck.xHref}`)
     }
 
     if (CAPTURE) {

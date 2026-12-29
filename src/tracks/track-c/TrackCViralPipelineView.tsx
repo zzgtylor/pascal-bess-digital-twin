@@ -44,6 +44,10 @@ export interface TrackCViralPipelineViewProps {
   mcpToolCount?: number
 }
 
+const AUTHOR_X_URL = ['https:', '', 'x.com', 'ZzgTylor'].join('/')
+const AUTHOR_GITHUB_URL = ['https:', '', 'github.com', 'zzgtylor', 'pascal-bess-digital-twin'].join('/')
+const AUTHOR_WHATSAPP_URL = ['https:', '', 'wa.me', '16468015872'].join('/')
+
 const STAGE_TABS: ReadonlyArray<{
   id: PipelineStageId
   label: string
@@ -305,7 +309,38 @@ export function TrackCViralPipelineView({
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <a
+            href={AUTHOR_X_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="track-c-x-link"
+            className="inline-flex items-center rounded-lg border border-sky-400/50 bg-sky-950/70 px-2.5 py-1.5 font-mono text-[11px] font-semibold text-sky-200 hover:border-sky-300"
+          >
+            X @ZzgTylor
+          </a>
+          <a
+            href="mailto:fiee973939@gmail.com"
+            className="hidden md:inline-flex items-center rounded-lg border border-slate-700 bg-slate-900/90 px-2.5 py-1.5 font-mono text-[11px] text-slate-200 hover:border-cyan-400/60"
+          >
+            fiee973939@gmail.com
+          </a>
+          <a
+            href={AUTHOR_WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden lg:inline-flex items-center rounded-lg border border-slate-700 bg-slate-900/90 px-2.5 py-1.5 font-mono text-[11px] text-emerald-300 hover:border-emerald-400/60"
+          >
+            +1 646-801-5872
+          </a>
+          <a
+            href={AUTHOR_GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden xl:inline-flex items-center rounded-lg border border-slate-700 bg-slate-900/90 px-2.5 py-1.5 font-mono text-[11px] text-slate-300 hover:border-slate-500"
+          >
+            GitHub
+          </a>
           {isPlayingReel ? (
             <button
               type="button"

@@ -696,8 +696,11 @@ export function resolveActiveStudioAsset(
   )
 }
 
-const PRESALES_RFQ_RECIPIENT = 'fiee973939@gmail.com'
-const WHATSAPP_SHARE_BASE = ['https:', '', 'wa.me', '16468015872'].join('/')
+export const PRESALES_RFQ_RECIPIENT = 'fiee973939@gmail.com'
+export const PRESALES_PHONE_DISPLAY = '+1 (646) 801-5872'
+export const WHATSAPP_SHARE_BASE = ['https:', '', 'wa.me', '16468015872'].join('/')
+export const PRESALES_X_HANDLE = '@ZzgTylor'
+export const PRESALES_X_URL = ['https:', '', 'x.com', 'ZzgTylor'].join('/')
 
 export function buildBidTechnicalFactSheet(options: {
   lang: ShowroomLang
@@ -793,6 +796,7 @@ export function buildBidTechnicalFactSheet(options: {
       '## 8. Direct Turnkey Customization Contact',
       '- **Email**: fiee973939@gmail.com',
       `- **WhatsApp / Phone**: +1 (646) 801-5872 (${WHATSAPP_SHARE_BASE})`,
+      `- **X (Twitter)**: @ZzgTylor (${PRESALES_X_URL})`,
       '',
     ].join('\n')
 
@@ -869,6 +873,7 @@ export function buildBidTechnicalFactSheet(options: {
     '## 八、48h 定制服务直连联系方式',
     '- **商务邮箱**：fiee973939@gmail.com',
     `- **WhatsApp / 电话**：+1 (646) 801-5872 (${WHATSAPP_SHARE_BASE})`,
+    `- **X (Twitter)**：@ZzgTylor (${PRESALES_X_URL})`,
     '',
   ].join('\n')
 
@@ -940,7 +945,7 @@ export function buildCustomShowroomRfq(
       `- **Custom Brand Livery & VI Skin**: ${brandSkinDetail}`,
       '- **Turnkey Baseline Included**: Interactive WebGL 3D showroom (8 × 12.50 MWh = 100.00 MWh 0.5P 2-Hour reference twin) + 3 × 2720×1530 QHD+ multi-climate Pascal AI Studio plates + bilingual EN/中文 guided tour & spec export',
       `- **Engineering & Booth Notes**: ${notesDetail}`,
-      '- **Direct Turnkey Studio Contact**: fiee973939@gmail.com · WhatsApp +1 (646) 801-5872',
+      '- **Direct Turnkey Studio Contact**: fiee973939@gmail.com · WhatsApp +1 (646) 801-5872 · X @ZzgTylor (x.com/ZzgTylor)',
       '',
     ].join('\n')
 
@@ -975,7 +980,7 @@ export function buildCustomShowroomRfq(
     `- **专属 VI 品牌涂装定制**：${brandSkinDetailZh}`,
     '- **标准交钥匙交付基线**：免登录 WebGL 实时 3D 交互展厅（8 × 12.50 MWh = 100.00 MWh 0.5P 2小时母版架构）+ 3 套 2720×1530 超写实多气候母版渲染 + 中英双语自动巡礼与投标技术规格书一键导出',
     `- **补充工程图纸与展台需求**：${notesDetailZh}`,
-    '- **定制团队直连通道**：fiee973939@gmail.com · WhatsApp +1 (646) 801-5872',
+    '- **定制团队直连通道**：fiee973939@gmail.com · WhatsApp +1 (646) 801-5872 · X @ZzgTylor (x.com/ZzgTylor)',
     '',
   ].join('\n')
 

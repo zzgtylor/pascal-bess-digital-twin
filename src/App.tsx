@@ -23,6 +23,9 @@ const TrackCViralPipelineView = lazy(() =>
   }))
 )
 
+const AUTHOR_X_URL = ['https:', '', 'x.com', 'ZzgTylor'].join('/')
+const AUTHOR_WHATSAPP_URL = ['https:', '', 'wa.me', '16468015872'].join('/')
+
 interface StudioManifestPayload {
   pascalViewerUrl?: string | null
   pascalEditorUrl?: string | null
@@ -186,7 +189,32 @@ export function App() {
             </button>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
+            <a
+              href={AUTHOR_X_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="top-contact-x"
+              className="hidden lg:inline-flex px-2 py-1 rounded border border-slate-800 bg-slate-900 text-[11px] font-mono text-sky-300 hover:border-sky-400/60"
+            >
+              X @ZzgTylor
+            </a>
+            <a
+              href="mailto:fiee973939@gmail.com"
+              data-testid="top-contact-email"
+              className="hidden xl:inline-flex px-2 py-1 rounded border border-slate-800 bg-slate-900 text-[11px] font-mono text-slate-200 hover:border-cyan-400/60"
+            >
+              fiee973939@gmail.com
+            </a>
+            <a
+              href={AUTHOR_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="top-contact-whatsapp"
+              className="hidden 2xl:inline-flex px-2 py-1 rounded border border-slate-800 bg-slate-900 text-[11px] font-mono text-emerald-300 hover:border-emerald-400/60"
+            >
+              +1 646-801-5872
+            </a>
             <a
               href="./models/bess-station.glb"
               download="bess-50mw-100mwh-pascal.glb"
