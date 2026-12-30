@@ -24,7 +24,7 @@ const TrackCViralPipelineView = lazy(() =>
 )
 
 const AUTHOR_X_URL = ['https:', '', 'x.com', 'ZzgTylor'].join('/')
-const AUTHOR_WHATSAPP_URL = ['https:', '', 'wa.me', '16468015872'].join('/')
+const AUTHOR_WHATSAPP_URL = ['https:', '', 'wa.me', '14484426128'].join('/')
 
 interface StudioManifestPayload {
   pascalViewerUrl?: string | null
@@ -213,7 +213,7 @@ export function App() {
               data-testid="top-contact-whatsapp"
               className="hidden 2xl:inline-flex px-2 py-1 rounded border border-slate-800 bg-slate-900 text-[11px] font-mono text-emerald-300 hover:border-emerald-400/60"
             >
-              +1 646-801-5872
+              +1 448-442-6128
             </a>
             <a
               href="./models/bess-station.glb"

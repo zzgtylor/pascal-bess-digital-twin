@@ -203,7 +203,7 @@ describe('Track B Turnkey Presales 3D Showroom Model', () => {
       notes: 'DWG substation layout ready; booth 4K touch wall needed for Dubai.',
     }
 
-    const whatsappPrefix = ['https:', '', 'wa.me', '16468015872?text='].join('/')
+    const whatsappPrefix = ['https:', '', 'wa.me', '14484426128?text='].join('/')
 
     const enRfq = buildCustomShowroomRfq(sampleInput, 'en')
     expect(enRfq.subject).toContain('Hyperion Grid Storage')
@@ -216,7 +216,7 @@ describe('Track B Turnkey Presales 3D Showroom Model', () => {
     expect(decodeURIComponent(enRfq.mailtoHref)).toContain('Hyperion Grid Storage')
     expect(enRfq.whatsappHref.startsWith(whatsappPrefix)).toBe(true)
     expect(new URL(enRfq.whatsappHref).hostname).toBe('wa.me')
-    expect(new URL(enRfq.whatsappHref).pathname).toBe('/16468015872')
+    expect(new URL(enRfq.whatsappHref).pathname).toBe('/14484426128')
     expect(new URL(enRfq.whatsappHref).searchParams.get('text')).toContain('bids@hyperion-grid.io')
     expect(enRfq.filename).toBe('pascal-custom-3d-showroom-rfq-hyperion-grid-storage-en.md')
 
@@ -263,7 +263,7 @@ describe('Track B Turnkey Presales 3D Showroom Model', () => {
       },
       'en'
     )
-    const expectedWhatsappPrefix = ['https:', '', 'wa.me', '16468015872?text='].join('/')
+    const expectedWhatsappPrefix = ['https:', '', 'wa.me', '14484426128?text='].join('/')
     expect(rfq.mailtoHref.startsWith('mailto:fiee973939@gmail.com?subject=')).toBe(true)
     expect(rfq.whatsappHref.startsWith(expectedWhatsappPrefix)).toBe(true)
   })

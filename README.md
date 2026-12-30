@@ -8,7 +8,7 @@ Live web digital twin: [Track A Engineering SOP](https://zzgtylor.github.io/pasc
 
 Live hosted Pascal 3D scene: [Pascal Cloud Viewer](https://editor.pascal.app/viewer/project_oQ9kVWbaKbanLXNS) | [Pascal Community Page](https://editor.pascal.app/community/p/project_oQ9kVWbaKbanLXNS)
 
-Author & Custom 3D Twin Inquiries: X [@ZzgTylor](https://x.com/ZzgTylor) | Email [fiee973939@gmail.com](mailto:fiee973939@gmail.com) | WhatsApp / Tel [+1 (646) 801-5872](https://wa.me/16468015872)
+Author & Custom 3D Twin Inquiries: X [@ZzgTylor](https://x.com/ZzgTylor) | Email [fiee973939@gmail.com](mailto:fiee973939@gmail.com) | WhatsApp / Tel [+1 (448) 442-6128](https://wa.me/14484426128)
 
 ## What this repository builds
 

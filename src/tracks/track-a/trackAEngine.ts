@@ -1093,7 +1093,7 @@ export function buildFaultDrillReportMarkdown(
     '',
     '## 6. 工程作者与技术交流联系卡 (Engineering Author Contact)',
     '- **Email**: fiee973939@gmail.com',
-    '- **Phone / WhatsApp**: +1 (646) 801-5872 (wa.me/16468015872)',
+    '- **Phone / WhatsApp**: +1 (448) 442-6128 (wa.me/14484426128)',
     '- **X (Twitter)**: @ZzgTylor (x.com/ZzgTylor)',
     '',
   ].join('\n')

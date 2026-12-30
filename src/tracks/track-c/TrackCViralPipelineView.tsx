@@ -46,7 +46,7 @@ export interface TrackCViralPipelineViewProps {
 
 const AUTHOR_X_URL = ['https:', '', 'x.com', 'ZzgTylor'].join('/')
 const AUTHOR_GITHUB_URL = ['https:', '', 'github.com', 'zzgtylor', 'pascal-bess-digital-twin'].join('/')
-const AUTHOR_WHATSAPP_URL = ['https:', '', 'wa.me', '16468015872'].join('/')
+const AUTHOR_WHATSAPP_URL = ['https:', '', 'wa.me', '14484426128'].join('/')
 
 const STAGE_TABS: ReadonlyArray<{
   id: PipelineStageId
@@ -331,7 +331,7 @@ export function TrackCViralPipelineView({
             rel="noopener noreferrer"
             className="hidden lg:inline-flex items-center rounded-lg border border-slate-700 bg-slate-900/90 px-2.5 py-1.5 font-mono text-[11px] text-emerald-300 hover:border-emerald-400/60"
           >
-            +1 646-801-5872
+            +1 448-442-6128
           </a>
           <a
             href={AUTHOR_GITHUB_URL}

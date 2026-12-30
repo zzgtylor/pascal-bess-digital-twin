@@ -8,7 +8,7 @@
 
 云端 Pascal 3D 场景: [Pascal Cloud Viewer](https://editor.pascal.app/viewer/project_oQ9kVWbaKbanLXNS) | [Pascal Community Page](https://editor.pascal.app/community/p/project_oQ9kVWbaKbanLXNS)
 
-作者与定制合作联系: X [@ZzgTylor](https://x.com/ZzgTylor) | 邮箱 [fiee973939@gmail.com](mailto:fiee973939@gmail.com) | WhatsApp / 电话 [+1 (646) 801-5872](https://wa.me/16468015872)
+作者与定制合作联系: X [@ZzgTylor](https://x.com/ZzgTylor) | 邮箱 [fiee973939@gmail.com](mailto:fiee973939@gmail.com) | WhatsApp / 电话 [+1 (448) 442-6128](https://wa.me/14484426128)
 
 ## 项目概览
 
